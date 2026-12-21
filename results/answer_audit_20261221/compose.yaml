@@ -1,0 +1,59 @@
+name: colbench
+
+# Лимиты ресурсов — единственное место, общее для обеих СУБД.
+x-limits: &limits
+  cpus: ${CPUS:-4}
+  mem_limit: ${MEM:-4g}
+  memswap_limit: ${MEM:-4g}   # = mem_limit: без свопа
+  stop_grace_period: 5m       # даём PostgreSQL дописать checkpoint при остановке
+
+services:
+  pg:
+    <<: *limits
+    # Официальный образ Citus 14.2.0 (PostgreSQL 18.4, alpine). Версионные теги
+    # citusdata/citus собраны только под amd64; multi-arch (arm64) публикуется лишь
+    # под плавающим тегом alpine, поэтому он закреплён по digest.
+    image: citusdata/citus:alpine@sha256:b195c2e32cf69ec821a823bbc5f8bc7d574b6d243e43f5f3c0504ccc2d697a6a
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a local password}
+    shm_size: 1g   # параллельные запросы используют /dev/shm (по умолчанию 64 МБ — мало)
+    # shared_preload_libraries=citus уже прописан в образе.
+    command: >
+      postgres
+      -c shared_buffers=1GB
+      -c effective_cache_size=3GB
+      -c work_mem=64MB
+      -c maintenance_work_mem=512MB
+      -c max_parallel_workers_per_gather=4
+      -c max_parallel_workers=4
+      -c max_wal_size=8GB
+      -c citus.enable_statistics_collection=off
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./data:/data:ro
+
+  ch:
+    <<: *limits
+    image: clickhouse/clickhouse-server:26.8.44.3   # LTS
+    ulimits:
+      nofile: { soft: 262144, hard: 262144 }
+    configs:
+      - source: ch_eager_load
+        target: /etc/clickhouse-server/config.d/eager_load.yaml
+    volumes:
+      - chdata:/var/lib/clickhouse
+      - ./data:/data:ro
+
+configs:
+  # Как в ClickBench (clickhouse/install): загружать таблицы при старте, а не при
+  # первом запросе, чтобы холодный прогон не включал ленивую загрузку метаданных.
+  ch_eager_load:
+    content: |
+      async_load_databases: false
+      merge_tree:
+        primary_key_lazy_load: 0
+        columns_and_secondary_indices_sizes_lazy_calculation: 0
+
+volumes:
+  pgdata:
+  chdata:

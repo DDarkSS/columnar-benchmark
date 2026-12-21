@@ -1,0 +1,26 @@
+-- SELECT REGEXP_REPLACE(Referer, '^https?://(?:www\.)?([^/]+)/.*$', '\1') AS k, AVG(length(Referer)) AS l, COUNT(*) AS c, MIN(Referer) FROM hits_columnar WHERE Referer <> '' GROUP BY k HAVING COUNT(*) > 100000 ORDER BY l DESC LIMIT 25;
+Limit  (cost=133325.17..133325.23 rows=25 width=104) (actual time=44710.672..44710.674 rows=15.00 loops=1)
+  Buffers: shared hit=19925 read=6386, temp read=31174 written=53986
+  ->  Sort  (cost=133325.17..133379.50 rows=21733 width=104) (actual time=44707.745..44707.746 rows=15.00 loops=1)
+        Sort Key: (avg(length(referer))) DESC
+        Sort Method: quicksort  Memory: 27kB
+        Buffers: shared hit=19925 read=6386, temp read=31174 written=53986
+        ->  HashAggregate  (cost=131679.55..132711.88 rows=21733 width=104) (actual time=44234.514..44707.725 rows=15.00 loops=1)
+              Group Key: regexp_replace(referer, '^https?://(?:www\.)?([^/]+)/.*$'::text, '\1'::text)
+              Filter: (count(*) > 100000)
+              Batches: 5  Memory Usage: 131121kB  Disk Usage: 250712kB
+              Rows Removed by Filter: 403644
+              Buffers: shared hit=19922 read=6386, temp read=31174 written=53986
+              ->  Custom Scan (ColumnarScan) on hits_columnar  (cost=0.00..23021.21 rows=8692667 width=116) (actual time=1.691..42023.544 rows=8682923.00 loops=1)
+                    Filter: (referer <> ''::text)
+                    Rows Removed by Filter: 1317077
+                    Columnar Projected Columns: referer
+                    Buffers: shared hit=19922 read=6386
+Planning:
+  Buffers: shared hit=634
+Planning Time: 1.533 ms
+JIT:
+  Functions: 14
+  Options: Inlining false, Optimization false, Expressions true, Deforming true
+  Timing: Generation 0.455 ms (Deform 0.079 ms), Inlining 0.000 ms, Optimization 0.222 ms, Emission 5.098 ms, Total 5.775 ms
+Execution Time: 44727.556 ms

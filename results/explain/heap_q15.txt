@@ -1,0 +1,35 @@
+-- SELECT SearchEngineID, SearchPhrase, COUNT(*) AS c FROM hits_heap WHERE SearchPhrase <> '' GROUP BY SearchEngineID, SearchPhrase ORDER BY c DESC LIMIT 10;
+Limit  (cost=987715.87..987715.89 rows=10 width=19) (actual time=1516.160..1516.220 rows=10.00 loops=1)
+  Buffers: shared hit=11023 read=878622
+  ->  Sort  (cost=987715.87..988051.71 rows=134338 width=19) (actual time=1406.417..1406.477 rows=10.00 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 26kB
+        Buffers: shared hit=11023 read=878622
+        ->  Finalize HashAggregate  (cost=983469.49..984812.87 rows=134338 width=19) (actual time=1312.536..1369.416 rows=881741.00 loops=1)
+              Group Key: searchengineid, searchphrase
+              Batches: 1  Memory Usage: 122905kB
+              Buffers: shared hit=11020 read=878622
+              ->  Gather  (cost=924360.77..979439.35 rows=537352 width=19) (actual time=1079.542..1123.131 rows=967204.00 loops=1)
+                    Workers Planned: 4
+                    Workers Launched: 4
+                    Buffers: shared hit=11014 read=878622
+                    ->  Partial HashAggregate  (cost=923360.77..924704.15 rows=134338 width=19) (actual time=1069.937..1082.484 rows=193440.80 loops=5)
+                          Group Key: searchengineid, searchphrase
+                          Batches: 1  Memory Usage: 24601kB
+                          Buffers: shared hit=11014 read=878622
+                          Worker 0:  Batches: 1  Memory Usage: 24601kB
+                          Worker 1:  Batches: 1  Memory Usage: 24601kB
+                          Worker 2:  Batches: 1  Memory Usage: 24601kB
+                          Worker 3:  Batches: 1  Memory Usage: 24601kB
+                          ->  Parallel Seq Scan on hits_heap  (cost=0.00..920784.68 rows=343478 width=11) (actual time=94.632..983.270 rows=274826.60 loops=5)
+                                Filter: (searchphrase <> ''::text)
+                                Rows Removed by Filter: 1725173
+                                Buffers: shared hit=10945 read=878622
+Planning:
+  Buffers: shared hit=255
+Planning Time: 0.792 ms
+JIT:
+  Functions: 58
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 2.962 ms (Deform 1.803 ms), Inlining 110.098 ms, Optimization 269.114 ms, Emission 202.283 ms, Total 584.457 ms
+Execution Time: 1526.621 ms

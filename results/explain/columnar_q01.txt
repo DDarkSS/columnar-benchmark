@@ -1,0 +1,10 @@
+-- SELECT COUNT(*) FROM hits_columnar;
+Aggregate  (cost=25000.00..25000.01 rows=1 width=8) (actual time=438.870..438.870 rows=1.00 loops=1)
+  Buffers: shared hit=3039
+  ->  Custom Scan (ColumnarScan) on hits_columnar  (cost=0.00..0.00 rows=10000000 width=0) (actual time=0.337..248.847 rows=10000000.00 loops=1)
+        Columnar Projected Columns: <columnar optimized out all columns>
+        Buffers: shared hit=3039
+Planning:
+  Buffers: shared hit=516
+Planning Time: 1.379 ms
+Execution Time: 438.895 ms

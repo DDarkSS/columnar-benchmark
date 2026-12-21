@@ -1,0 +1,36 @@
+-- SELECT WindowClientWidth, WindowClientHeight, COUNT(*) AS PageViews FROM hits_heap WHERE CounterID = 62 AND EventDate >= '2013-07-01' AND EventDate <= '2013-07-31' AND IsRefresh = 0 AND DontCountHits = 0 AND URLHash = 2868770270353813622 GROUP BY WindowClientWidth, WindowClientHeight ORDER BY PageViews DESC LIMIT 10 OFFSET 10000;
+Limit  (cost=863987.56..863987.57 rows=1 width=12) (actual time=190.703..191.905 rows=0.00 loops=1)
+  Buffers: shared hit=55133
+  ->  Sort  (cost=863977.87..863987.56 rows=3878 width=12) (actual time=112.778..114.173 rows=9536.00 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: quicksort  Memory: 757kB
+        Buffers: shared hit=55133
+        ->  GroupAggregate  (cost=863213.63..863746.72 rows=3878 width=12) (actual time=103.923..113.284 rows=9536.00 loops=1)
+              Group Key: windowclientwidth, windowclientheight
+              Buffers: shared hit=55130
+              ->  Gather Merge  (cost=863213.63..863678.80 rows=3885 width=4) (actual time=103.871..110.757 rows=85938.00 loops=1)
+                    Workers Planned: 4
+                    Workers Launched: 4
+                    Buffers: shared hit=55130
+                    ->  Sort  (cost=862213.57..862216.00 rows=971 width=4) (actual time=91.145..91.493 rows=17187.60 loops=5)
+                          Sort Key: windowclientwidth, windowclientheight
+                          Sort Method: quicksort  Memory: 2910kB
+                          Buffers: shared hit=55130
+                          Worker 0:  Sort Method: quicksort  Memory: 296kB
+                          Worker 1:  Sort Method: quicksort  Memory: 304kB
+                          Worker 2:  Sort Method: quicksort  Memory: 601kB
+                          Worker 3:  Sort Method: quicksort  Memory: 594kB
+                          ->  Parallel Index Scan using hits_heap_pkey on hits_heap  (cost=0.56..862165.40 rows=971 width=4) (actual time=60.746..89.330 rows=17187.60 loops=5)
+                                Index Cond: ((counterid = 62) AND (eventdate >= '2013-07-01'::date) AND (eventdate <= '2013-07-31'::date))
+                                Filter: ((isrefresh = 0) AND (dontcounthits = 0) AND (urlhash = '2868770270353813622'::bigint))
+                                Rows Removed by Filter: 105510
+                                Index Searches: 1
+                                Buffers: shared hit=55102
+Planning:
+  Buffers: shared hit=254
+Planning Time: 0.798 ms
+JIT:
+  Functions: 35
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 3.248 ms (Deform 2.277 ms), Inlining 95.189 ms, Optimization 148.566 ms, Emission 137.414 ms, Total 384.417 ms
+Execution Time: 200.324 ms

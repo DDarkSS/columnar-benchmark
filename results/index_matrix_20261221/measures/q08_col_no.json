@@ -1,0 +1,128 @@
+{
+  "q": 8,
+  "config": "col_no",
+  "query": "SELECT AdvEngineID, COUNT(*) FROM bench_idx_20261221.col WHERE AdvEngineID <> 0 GROUP BY AdvEngineID ORDER BY COUNT(*) DESC;",
+  "plan": {
+    "Plan": {
+      "Node Type": "Sort",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 2261.31,
+      "Total Cost": 2261.33,
+      "Plan Rows": 5,
+      "Plan Width": 10,
+      "Actual Rows": 8.0,
+      "Actual Loops": 1,
+      "Disabled": false,
+      "Sort Key": [
+        "(count(*)) DESC"
+      ],
+      "Sort Method": "quicksort",
+      "Sort Space Used": 25,
+      "Sort Space Type": "Memory",
+      "Shared Hit Blocks": 5226,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0,
+      "Plans": [
+        {
+          "Node Type": "Aggregate",
+          "Strategy": "Hashed",
+          "Partial Mode": "Simple",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 2261.21,
+          "Total Cost": 2261.26,
+          "Plan Rows": 5,
+          "Plan Width": 10,
+          "Actual Rows": 8.0,
+          "Actual Loops": 1,
+          "Disabled": false,
+          "Group Key": [
+            "advengineid"
+          ],
+          "Planned Partitions": 0,
+          "HashAgg Batches": 1,
+          "Peak Memory Usage": 32,
+          "Disk Usage": 0,
+          "Shared Hit Blocks": 5223,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Custom Scan",
+              "Parent Relationship": "Outer",
+              "Custom Plan Provider": "ColumnarScan",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "col",
+              "Alias": "col",
+              "Startup Cost": 0.0,
+              "Total Cost": 1289.54,
+              "Plan Rows": 194333,
+              "Plan Width": 2,
+              "Actual Rows": 202134.0,
+              "Actual Loops": 1,
+              "Disabled": false,
+              "Filter": "(advengineid <> 0)",
+              "Rows Removed by Filter": 9797866,
+              "Columnar Projected Columns": "advengineid",
+              "Shared Hit Blocks": 5223,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            }
+          ]
+        }
+      ]
+    },
+    "Planning": {
+      "Shared Hit Blocks": 531,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    },
+    "Planning Time": 1.274,
+    "Triggers": [],
+    "Execution Time": 242.459
+  },
+  "rows": [
+    8,
+    8
+  ],
+  "index": [],
+  "samples_ms": [
+    194.492,
+    192.553
+  ],
+  "checks": null,
+  "seq": 45,
+  "start": "2026-12-21T10:22:45+03:00",
+  "end": "2026-12-21T10:22:46+03:00"
+}

@@ -1,0 +1,16 @@
+heap_no 99.39868000000001 1620.091500186966 Counter({'Seq Scan': 43})
+heap_bt 88.544656 892.6965751223609 Counter({'Seq Scan': 30, 'Index Scan': 7, 'Index Only Scan': 6})
+col_no 119.498908 819.0106510687193 Counter({'ColumnarScan': 43})
+col_bt 114.959211 817.4037638233993 Counter({'ColumnarScan': 43})
+heap_no 926.0435 1089.342 Counter({'Seq Scan': 100})
+heap_bt 0.4105 0.636 Counter({'Index Scan': 100})
+col_no 76.08850000000001 365.123 Counter({'ColumnarScan': 100})
+col_bt 34.611999999999995 72.793 Counter({'ColumnarScan': 54, 'Index Scan': 46})
+col_force 21.4355 73.274 Counter({'Index Scan': 100})
+Q20 controlled default ColumnarScan 244.96949999999998
+Q20 controlled force Index Scan 0.352
+B-tree heap_no []
+B-tree heap_bt [1, 4, 5, 7, 16, 20, 37, 38, 39, 40, 41, 42, 43]
+B-tree col_no []
+B-tree col_bt []
+OK: 172 query plans, 344 timed runs, 500 lookups, 20 Q20 control measurements

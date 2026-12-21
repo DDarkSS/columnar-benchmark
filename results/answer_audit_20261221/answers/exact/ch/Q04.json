@@ -1,0 +1,1 @@
+{"sql": "SELECT sum(toInt128(UserID)), count() FROM check_answers_20261221;", "rows": [["25131007489380998843148972", "10000000"]]}

@@ -1,0 +1,23 @@
+-- SELECT SearchPhrase, MIN(URL), MIN(Title), COUNT(*) AS c, COUNT(DISTINCT UserID) FROM hits_columnar WHERE Title LIKE '%Google%' AND URL NOT LIKE '%.google.%' AND SearchPhrase <> '' GROUP BY SearchPhrase ORDER BY c DESC LIMIT 10;
+Limit  (cost=5164.91..5164.93 rows=10 width=89) (actual time=2513.057..2513.058 rows=10.00 loops=1)
+  Buffers: shared hit=33404 read=20784
+  ->  Sort  (cost=5164.91..5165.12 rows=85 width=89) (actual time=2513.056..2513.057 rows=10.00 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 33kB
+        Buffers: shared hit=33404 read=20784
+        ->  GroupAggregate  (cost=5160.93..5163.07 rows=85 width=89) (actual time=2512.742..2512.996 rows=689.00 loops=1)
+              Group Key: searchphrase
+              Buffers: shared hit=33401 read=20784
+              ->  Sort  (cost=5160.93..5161.15 rows=86 width=215) (actual time=2512.736..2512.757 rows=1091.00 loops=1)
+                    Sort Key: searchphrase, userid
+                    Sort Method: quicksort  Memory: 459kB
+                    Buffers: shared hit=33401 read=20784
+                    ->  Custom Scan (ColumnarScan) on hits_columnar  (cost=0.00..5158.17 rows=86 width=215) (actual time=4.141..2512.001 rows=1091.00 loops=1)
+                          Filter: ((title ~~ '%Google%'::text) AND (url !~~ '%.google.%'::text) AND (searchphrase <> ''::text))
+                          Rows Removed by Filter: 9998909
+                          Columnar Projected Columns: title, userid, url, searchphrase
+                          Buffers: shared hit=33398 read=20784
+Planning:
+  Buffers: shared hit=667
+Planning Time: 1.795 ms
+Execution Time: 2513.109 ms

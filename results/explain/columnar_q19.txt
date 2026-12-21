@@ -1,0 +1,22 @@
+-- SELECT UserID, extract(minute FROM EventTime) AS m, SearchPhrase, COUNT(*) FROM hits_columnar GROUP BY UserID, m, SearchPhrase ORDER BY COUNT(*) DESC LIMIT 10;
+Limit  (cost=162978.27..162978.29 rows=10 width=57) (actual time=4186.020..4186.022 rows=10.00 loops=1)
+  Buffers: shared hit=14144 read=4332, temp read=38799 written=67782
+  ->  Sort  (cost=162978.27..165478.27 rows=1000000 width=57) (actual time=4182.937..4182.939 rows=10.00 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=14144 read=4332, temp read=38799 written=67782
+        ->  HashAggregate  (cost=128868.63..141368.63 rows=1000000 width=57) (actual time=2622.316..3962.996 rows=4905642.00 loops=1)
+              Group Key: userid, EXTRACT(minute FROM eventtime), searchphrase
+              Batches: 5  Memory Usage: 114745kB  Disk Usage: 310752kB
+              Buffers: shared hit=14141 read=4332, temp read=38799 written=67782
+              ->  Custom Scan (ColumnarScan) on hits_columnar  (cost=0.00..28868.63 rows=10000000 width=49) (actual time=1.123..1107.870 rows=10000000.00 loops=1)
+                    Columnar Projected Columns: eventtime, userid, searchphrase
+                    Buffers: shared hit=14141 read=4332
+Planning:
+  Buffers: shared hit=619
+Planning Time: 1.436 ms
+JIT:
+  Functions: 11
+  Options: Inlining false, Optimization false, Expressions true, Deforming true
+  Timing: Generation 0.407 ms (Deform 0.072 ms), Inlining 0.000 ms, Optimization 0.216 ms, Emission 4.267 ms, Total 4.891 ms
+Execution Time: 4203.508 ms

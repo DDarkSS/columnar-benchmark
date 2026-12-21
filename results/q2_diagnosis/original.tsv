@@ -1,0 +1,4 @@
+event_time_microseconds	query_id	read_rows	read_bytes	server_us	selected_marks
+2026-11-23 12:17:07.081918	1782800c-0de5-4ef1-af17-e3dd41d76d68	1	16	703	0
+2026-11-23 12:17:07.161529	e3ddbeee-7e0c-42aa-973c-bb698dffc751	1	16	724	0
+2026-11-23 12:17:07.248085	917f344c-d1be-4995-9bb2-a6bcf29d78dd	1	16	639	0

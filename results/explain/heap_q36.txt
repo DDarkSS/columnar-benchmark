@@ -1,0 +1,40 @@
+-- SELECT ClientIP, ClientIP - 1, ClientIP - 2, ClientIP - 3, COUNT(*) AS c FROM hits_heap GROUP BY ClientIP, ClientIP - 1, ClientIP - 2, ClientIP - 3 ORDER BY c DESC LIMIT 10;
+Limit  (cost=992830.38..992830.41 rows=10 width=24) (actual time=1445.597..1447.351 rows=10.00 loops=1)
+  Buffers: shared hit=32576 read=857022
+  ->  Sort  (cost=992830.38..992933.60 rows=41287 width=24) (actual time=1388.130..1389.883 rows=10.00 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 26kB
+        Buffers: shared hit=32576 read=857022
+        ->  Finalize GroupAggregate  (cost=969377.38..991938.19 rows=41287 width=24) (actual time=1151.842..1341.057 rows=1020483.00 loops=1)
+              Group Key: clientip, ((clientip - 1)), ((clientip - 2)), ((clientip - 3))
+              Buffers: shared hit=32573 read=857022
+              ->  Gather Merge  (cost=969377.38..989151.31 rows=165148 width=24) (actual time=1151.821..1250.509 rows=1299191.00 loops=1)
+                    Workers Planned: 4
+                    Workers Launched: 4
+                    Buffers: shared hit=32573 read=857022
+                    ->  Sort  (cost=968377.32..968480.54 rows=41287 width=24) (actual time=1135.700..1143.876 rows=259838.20 loops=5)
+                          Sort Key: clientip, ((clientip - 1)), ((clientip - 2)), ((clientip - 3))
+                          Sort Method: quicksort  Memory: 22791kB
+                          Buffers: shared hit=32573 read=857022
+                          Worker 0:  Sort Method: quicksort  Memory: 16247kB
+                          Worker 1:  Sort Method: quicksort  Memory: 16166kB
+                          Worker 2:  Sort Method: quicksort  Memory: 16310kB
+                          Worker 3:  Sort Method: quicksort  Memory: 16102kB
+                          ->  Partial HashAggregate  (cost=964489.45..965211.97 rows=41287 width=24) (actual time=1069.856..1086.630 rows=259838.20 loops=5)
+                                Group Key: clientip, (clientip - 1), (clientip - 2), (clientip - 3)
+                                Batches: 1  Memory Usage: 24609kB
+                                Buffers: shared hit=32545 read=857022
+                                Worker 0:  Batches: 1  Memory Usage: 20513kB
+                                Worker 1:  Batches: 1  Memory Usage: 20513kB
+                                Worker 2:  Batches: 1  Memory Usage: 20513kB
+                                Worker 3:  Batches: 1  Memory Usage: 20513kB
+                                ->  Parallel Seq Scan on hits_heap  (cost=0.00..933271.76 rows=2497415 width=16) (actual time=46.923..856.698 rows=2000000.00 loops=5)
+                                      Buffers: shared hit=32545 read=857022
+Planning:
+  Buffers: shared hit=200
+Planning Time: 0.705 ms
+JIT:
+  Functions: 49
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 1.862 ms (Deform 0.602 ms), Inlining 100.570 ms, Optimization 84.376 ms, Emission 106.872 ms, Total 293.680 ms
+Execution Time: 1455.901 ms

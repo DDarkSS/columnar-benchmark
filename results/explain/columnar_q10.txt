@@ -1,0 +1,25 @@
+-- SELECT RegionID, SUM(AdvEngineID), COUNT(*) AS c, AVG(ResolutionWidth), COUNT(DISTINCT UserID) FROM hits_columnar GROUP BY RegionID ORDER BY c DESC LIMIT 10;
+Limit  (cost=1488761.52..1488761.54 rows=10 width=60) (actual time=2812.104..2812.106 rows=10.00 loops=1)
+  Buffers: shared hit=13917, temp read=31805 written=31813
+  ->  Sort  (cost=1488761.52..1488763.50 rows=792 width=60) (actual time=2763.531..2763.532 rows=10.00 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 26kB
+        Buffers: shared hit=13917, temp read=31805 written=31813
+        ->  GroupAggregate  (cost=1338734.50..1488744.40 rows=792 width=60) (actual time=2055.237..2763.318 rows=3586.00 loops=1)
+              Group Key: regionid
+              Buffers: shared hit=13914, temp read=31805 written=31813
+              ->  Sort  (cost=1338734.50..1363734.50 rows=10000000 width=16) (actual time=2047.460..2461.150 rows=10000000.00 loops=1)
+                    Sort Key: regionid, userid
+                    Sort Method: external merge  Disk: 254440kB
+                    Buffers: shared hit=13914, temp read=31805 written=31813
+                    ->  Custom Scan (ColumnarScan) on hits_columnar  (cost=0.00..5158.17 rows=10000000 width=16) (actual time=0.629..502.579 rows=10000000.00 loops=1)
+                          Columnar Projected Columns: regionid, userid, resolutionwidth, advengineid
+                          Buffers: shared hit=13911
+Planning:
+  Buffers: shared hit=616
+Planning Time: 1.453 ms
+JIT:
+  Functions: 7
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 0.183 ms (Deform 0.046 ms), Inlining 19.197 ms, Optimization 13.749 ms, Emission 15.647 ms, Total 48.775 ms
+Execution Time: 2828.426 ms

@@ -1,0 +1,21 @@
+-- SELECT COUNT(*) FROM hits_heap WHERE URL LIKE '%google%';
+Finalize Aggregate  (cost=921785.68..921785.69 rows=1 width=8) (actual time=1083.353..1087.569 rows=1.00 loops=1)
+  Buffers: shared hit=18106 read=875526
+  ->  Gather  (cost=921785.26..921785.67 rows=4 width=8) (actual time=1083.253..1087.561 rows=5.00 loops=1)
+        Workers Planned: 4
+        Workers Launched: 4
+        Buffers: shared hit=18106 read=875526
+        ->  Partial Aggregate  (cost=920785.26..920785.27 rows=1 width=8) (actual time=1075.095..1075.096 rows=1.00 loops=5)
+              Buffers: shared hit=18106 read=875526
+              ->  Parallel Seq Scan on hits_heap  (cost=0.00..920784.68 rows=231 width=0) (actual time=69.662..1075.008 rows=129.20 loops=5)
+                    Filter: (url ~~ '%google%'::text)
+                    Rows Removed by Filter: 1999871
+                    Buffers: shared hit=18106 read=875526
+Planning:
+  Buffers: shared hit=150 read=2
+Planning Time: 0.640 ms
+JIT:
+  Functions: 22
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 0.833 ms (Deform 0.303 ms), Inlining 97.115 ms, Optimization 22.576 ms, Emission 35.395 ms, Total 155.919 ms
+Execution Time: 1095.195 ms

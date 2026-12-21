@@ -1,0 +1,121 @@
+system,pair,projection,ms
+heap,1,all,0.083
+heap,1,one,0.037
+heap,2,one,0.043
+heap,2,all,0.086
+heap,3,all,0.066
+heap,3,one,0.032
+heap,4,all,0.088
+heap,4,one,0.043
+heap,5,one,0.038
+heap,5,all,0.087
+heap,6,one,0.041
+heap,6,all,0.075
+heap,7,one,0.040
+heap,7,all,0.080
+heap,8,one,0.037
+heap,8,all,0.083
+heap,9,one,0.035
+heap,9,all,0.073
+heap,10,all,0.077
+heap,10,one,0.036
+heap,11,all,0.073
+heap,11,one,0.033
+heap,12,all,0.082
+heap,12,one,0.045
+heap,13,one,0.030
+heap,13,all,0.079
+heap,14,all,0.081
+heap,14,one,0.036
+heap,15,one,0.034
+heap,15,all,0.071
+heap,16,all,0.081
+heap,16,one,0.036
+heap,17,one,0.031
+heap,17,all,0.085
+heap,18,one,0.034
+heap,18,all,0.071
+heap,19,all,0.085
+heap,19,one,0.035
+heap,20,all,0.088
+heap,20,one,0.037
+Citus,1,all,21.007
+Citus,1,one,13.890
+Citus,2,one,13.280
+Citus,2,all,22.383
+Citus,3,all,21.145
+Citus,3,one,13.420
+Citus,4,all,20.466
+Citus,4,one,13.383
+Citus,5,one,13.103
+Citus,5,all,20.536
+Citus,6,one,13.121
+Citus,6,all,20.339
+Citus,7,one,13.235
+Citus,7,all,20.805
+Citus,8,one,14.172
+Citus,8,all,21.207
+Citus,9,one,14.183
+Citus,9,all,21.590
+Citus,10,all,22.536
+Citus,10,one,15.258
+Citus,11,all,23.535
+Citus,11,one,18.314
+Citus,12,all,24.215
+Citus,12,one,15.769
+Citus,13,one,15.196
+Citus,13,all,21.614
+Citus,14,all,21.376
+Citus,14,one,13.642
+Citus,15,one,13.165
+Citus,15,all,20.879
+Citus,16,all,23.043
+Citus,16,one,14.035
+Citus,17,one,13.662
+Citus,17,all,22.371
+Citus,18,one,13.389
+Citus,18,all,22.585
+Citus,19,all,22.125
+Citus,19,one,13.871
+Citus,20,all,20.723
+Citus,20,one,13.661
+Citus B-tree,1,all,21.203
+Citus B-tree,1,one,13.335
+Citus B-tree,2,one,13.397
+Citus B-tree,2,all,21.373
+Citus B-tree,3,all,21.645
+Citus B-tree,3,one,13.325
+Citus B-tree,4,all,21.389
+Citus B-tree,4,one,13.047
+Citus B-tree,5,one,12.969
+Citus B-tree,5,all,20.823
+Citus B-tree,6,one,13.274
+Citus B-tree,6,all,20.649
+Citus B-tree,7,one,13.596
+Citus B-tree,7,all,21.438
+Citus B-tree,8,one,13.236
+Citus B-tree,8,all,21.230
+Citus B-tree,9,one,13.457
+Citus B-tree,9,all,23.581
+Citus B-tree,10,all,21.785
+Citus B-tree,10,one,13.777
+Citus B-tree,11,all,21.253
+Citus B-tree,11,one,13.457
+Citus B-tree,12,all,21.005
+Citus B-tree,12,one,13.241
+Citus B-tree,13,one,12.903
+Citus B-tree,13,all,20.759
+Citus B-tree,14,all,21.597
+Citus B-tree,14,one,13.604
+Citus B-tree,15,one,13.085
+Citus B-tree,15,all,21.019
+Citus B-tree,16,all,21.323
+Citus B-tree,16,one,13.856
+Citus B-tree,17,one,13.207
+Citus B-tree,17,all,21.146
+Citus B-tree,18,one,13.245
+Citus B-tree,18,all,21.383
+Citus B-tree,19,all,21.801
+Citus B-tree,19,one,13.150
+Citus B-tree,20,all,21.226
+Citus B-tree,20,one,13.279

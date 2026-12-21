@@ -1,0 +1,37 @@
+system,query,run,seconds,note,error
+heap,point_lookup,1,0.002589,,
+heap,point_lookup,2,0.001383,,
+heap,point_lookup,3,0.001384,,
+heap,range_100,1,0.002627,,
+heap,range_100,2,0.001964,,
+heap,range_100,3,0.002035,,
+heap,update_1,1,0.002498,,
+heap,update_1,2,0.000965,,
+heap,update_1,3,0.000947,,
+heap,delete_1,1,0.002641,,
+heap,delete_1,2,0.000951,,
+heap,delete_1,3,0.000942,,
+columnar,point_lookup,1,0.031401,,
+columnar,point_lookup,2,0.024237,,
+columnar,point_lookup,3,0.024349,,
+columnar,range_100,1,0.032347,,
+columnar,range_100,2,0.024325,,
+columnar,range_100,3,0.024249,,
+columnar,update_1,1,,unsupported,ERROR:  UPDATE and CTID scans not supported for ColumnarScan
+columnar,update_1,2,,unsupported,ERROR:  UPDATE and CTID scans not supported for ColumnarScan
+columnar,update_1,3,,unsupported,ERROR:  UPDATE and CTID scans not supported for ColumnarScan
+columnar,delete_1,1,,unsupported,ERROR:  UPDATE and CTID scans not supported for ColumnarScan
+columnar,delete_1,2,,unsupported,ERROR:  UPDATE and CTID scans not supported for ColumnarScan
+columnar,delete_1,3,,unsupported,ERROR:  UPDATE and CTID scans not supported for ColumnarScan
+clickhouse,point_lookup,1,0.015000,,
+clickhouse,point_lookup,2,0.007000,,
+clickhouse,point_lookup,3,0.008000,,
+clickhouse,range_100,1,0.017000,,
+clickhouse,range_100,2,0.008000,,
+clickhouse,range_100,3,0.008000,,
+clickhouse,update_1,1,0.037000,,
+clickhouse,update_1,2,0.033000,,
+clickhouse,update_1,3,0.029000,,
+clickhouse,delete_1,1,0.033000,,
+clickhouse,delete_1,2,0.030000,,
+clickhouse,delete_1,3,0.028000,,

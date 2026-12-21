@@ -1,0 +1,18 @@
+-- SELECT COUNT(DISTINCT SearchPhrase) FROM hits_columnar;
+Aggregate  (cost=1384865.88..1384865.89 rows=1 width=8) (actual time=2690.234..2690.235 rows=1.00 loops=1)
+  Buffers: shared hit=5042 read=3444, temp read=19747 written=19750
+  ->  Sort  (cost=1334865.88..1359865.88 rows=10000000 width=9) (actual time=1980.238..2465.092 rows=10000000.00 loops=1)
+        Sort Key: searchphrase
+        Sort Method: external merge  Disk: 157976kB
+        Buffers: shared hit=5042 read=3444, temp read=19747 written=19750
+        ->  Custom Scan (ColumnarScan) on hits_columnar  (cost=0.00..1289.54 rows=10000000 width=9) (actual time=29.927..456.694 rows=10000000.00 loops=1)
+              Columnar Projected Columns: searchphrase
+              Buffers: shared hit=5039 read=3444
+Planning:
+  Buffers: shared hit=533
+Planning Time: 1.352 ms
+JIT:
+  Functions: 4
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 0.098 ms (Deform 0.028 ms), Inlining 17.801 ms, Optimization 5.220 ms, Emission 6.135 ms, Total 29.254 ms
+Execution Time: 2703.652 ms

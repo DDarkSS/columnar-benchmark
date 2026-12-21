@@ -1,0 +1,34 @@
+-- SELECT SearchPhrase, MIN(URL), COUNT(*) AS c FROM hits_heap WHERE URL LIKE '%google%' AND SearchPhrase <> '' GROUP BY SearchPhrase ORDER BY c DESC LIMIT 10;
+Limit  (cost=928049.19..928049.21 rows=10 width=49) (actual time=1190.146..1194.348 rows=10.00 loops=1)
+  Buffers: shared hit=20061 read=873726
+  ->  Sort  (cost=928049.19..928049.50 rows=125 width=49) (actual time=1130.604..1134.806 rows=10.00 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 28kB
+        Buffers: shared hit=20061 read=873726
+        ->  GroupAggregate  (cost=928029.08..928046.49 rows=125 width=49) (actual time=1130.565..1134.779 rows=39.00 loops=1)
+              Group Key: searchphrase
+              Buffers: shared hit=20058 read=873726
+              ->  Gather Merge  (cost=928029.08..928044.29 rows=127 width=96) (actual time=1130.530..1134.738 rows=44.00 loops=1)
+                    Workers Planned: 4
+                    Workers Launched: 4
+                    Buffers: shared hit=20058 read=873726
+                    ->  Sort  (cost=927029.02..927029.10 rows=32 width=96) (actual time=1121.802..1121.803 rows=8.80 loops=5)
+                          Sort Key: searchphrase
+                          Sort Method: quicksort  Memory: 26kB
+                          Buffers: shared hit=20058 read=873726
+                          Worker 0:  Sort Method: quicksort  Memory: 26kB
+                          Worker 1:  Sort Method: quicksort  Memory: 26kB
+                          Worker 2:  Sort Method: quicksort  Memory: 25kB
+                          Worker 3:  Sort Method: quicksort  Memory: 26kB
+                          ->  Parallel Seq Scan on hits_heap  (cost=0.00..927028.22 rows=32 width=96) (actual time=189.041..1121.723 rows=8.80 loops=5)
+                                Filter: ((url ~~ '%google%'::text) AND (searchphrase <> ''::text))
+                                Rows Removed by Filter: 1999991
+                                Buffers: shared hit=19906 read=873726
+Planning:
+  Buffers: shared hit=253
+Planning Time: 0.880 ms
+JIT:
+  Functions: 24
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 1.853 ms (Deform 1.202 ms), Inlining 111.199 ms, Optimization 77.383 ms, Emission 81.196 ms, Total 271.632 ms
+Execution Time: 1202.290 ms

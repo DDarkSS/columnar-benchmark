@@ -1,0 +1,36 @@
+-- SELECT URL, COUNT(*) AS PageViews FROM hits_heap WHERE CounterID = 62 AND EventDate >= '2013-07-01' AND EventDate <= '2013-07-31' AND IsRefresh = 0 AND IsLink <> 0 AND IsDownload = 0 GROUP BY URL ORDER BY PageViews DESC LIMIT 10 OFFSET 1000;
+Limit  (cost=863739.83..863739.86 rows=10 width=95) (actual time=145.284..146.557 rows=10.00 loops=1)
+  Buffers: shared hit=55288
+  ->  Sort  (cost=863737.33..863744.34 rows=2803 width=95) (actual time=93.413..94.704 rows=1010.00 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 247kB
+        Buffers: shared hit=55288
+        ->  GroupAggregate  (cost=863199.30..863583.45 rows=2803 width=95) (actual time=82.930..93.981 rows=11058.00 loops=1)
+              Group Key: url
+              Buffers: shared hit=55285
+              ->  Gather Merge  (cost=863199.30..863541.14 rows=2855 width=87) (actual time=82.913..91.715 rows=39262.00 loops=1)
+                    Workers Planned: 4
+                    Workers Launched: 4
+                    Buffers: shared hit=55285
+                    ->  Sort  (cost=862199.24..862201.02 rows=714 width=87) (actual time=62.287..62.449 rows=7852.40 loops=5)
+                          Sort Key: url
+                          Sort Method: quicksort  Memory: 769kB
+                          Buffers: shared hit=55232
+                          Worker 0:  Sort Method: quicksort  Memory: 97kB
+                          Worker 1:  Sort Method: quicksort  Memory: 97kB
+                          Worker 2:  Sort Method: quicksort  Memory: 97kB
+                          Worker 3:  Sort Method: quicksort  Memory: 97kB
+                          ->  Parallel Index Scan using hits_heap_pkey on hits_heap  (cost=0.56..862165.40 rows=714 width=87) (actual time=36.137..57.899 rows=7852.40 loops=5)
+                                Index Cond: ((counterid = 62) AND (eventdate >= '2013-07-01'::date) AND (eventdate <= '2013-07-31'::date))
+                                Filter: ((islink <> 0) AND (isrefresh = 0) AND (isdownload = 0))
+                                Rows Removed by Filter: 114846
+                                Index Searches: 1
+                                Buffers: shared hit=55129
+Planning:
+  Buffers: shared hit=287
+Planning Time: 0.896 ms
+JIT:
+  Functions: 35
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 2.070 ms (Deform 1.215 ms), Inlining 88.514 ms, Optimization 72.111 ms, Emission 71.782 ms, Total 234.478 ms
+Execution Time: 154.509 ms

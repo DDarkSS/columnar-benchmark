@@ -1,0 +1,1 @@
+{"sql": "SELECT UserID FROM public.hits_heap WHERE UserID = 435090932899640449;", "rows": []}

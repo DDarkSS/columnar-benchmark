@@ -1,0 +1,25 @@
+-- SELECT TraficSourceID, SearchEngineID, AdvEngineID, CASE WHEN (SearchEngineID = 0 AND AdvEngineID = 0) THEN Referer ELSE '' END AS Src, URL AS Dst, COUNT(*) AS PageViews FROM hits_heap WHERE CounterID = 62 AND EventDate >= '2013-07-01' AND EventDate <= '2013-07-31' AND IsRefresh = 0 GROUP BY TraficSourceID, SearchEngineID, AdvEngineID, Src, Dst ORDER BY PageViews DESC LIMIT 10 OFFSET 1000;
+Limit  (cost=903386.06..903386.09 rows=10 width=133) (actual time=359.657..359.659 rows=10.00 loops=1)
+  Buffers: shared hit=54674
+  ->  Sort  (cost=903383.56..904340.24 rows=382672 width=133) (actual time=278.714..278.732 rows=1010.00 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 324kB
+        Buffers: shared hit=54674
+        ->  HashAggregate  (cost=876634.52..882374.60 rows=382672 width=133) (actual time=216.115..250.256 rows=354662.00 loops=1)
+              Group Key: traficsourceid, searchengineid, advengineid, CASE WHEN ((searchengineid = 0) AND (advengineid = 0)) THEN referer ELSE ''::text END, url
+              Batches: 1  Memory Usage: 102433kB
+              Buffers: shared hit=54671
+              ->  Index Scan using hits_heap_pkey on hits_heap  (cost=0.56..869569.07 rows=471030 width=125) (actual time=0.030..94.985 rows=600288.00 loops=1)
+                    Index Cond: ((counterid = 62) AND (eventdate >= '2013-07-01'::date) AND (eventdate <= '2013-07-31'::date))
+                    Filter: (isrefresh = 0)
+                    Rows Removed by Filter: 13202
+                    Index Searches: 1
+                    Buffers: shared hit=53661
+Planning:
+  Buffers: shared hit=301
+Planning Time: 0.922 ms
+JIT:
+  Functions: 15
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 0.556 ms (Deform 0.285 ms), Inlining 18.786 ms, Optimization 31.339 ms, Emission 30.802 ms, Total 81.483 ms
+Execution Time: 369.849 ms

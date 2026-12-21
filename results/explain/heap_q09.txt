@@ -1,0 +1,24 @@
+-- SELECT RegionID, COUNT(DISTINCT UserID) AS u FROM hits_heap GROUP BY RegionID ORDER BY u DESC LIMIT 10;
+Limit  (cost=2396530.44..2396530.47 rows=10 width=12) (actual time=3467.274..3467.275 rows=10.00 loops=1)
+  Buffers: shared hit=4615 read=884958, temp read=31805 written=31813
+  ->  Sort  (cost=2396530.44..2396532.30 rows=742 width=12) (actual time=3426.359..3426.360 rows=10.00 loops=1)
+        Sort Key: (count(DISTINCT userid)) DESC
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=4615 read=884958, temp read=31805 written=31813
+        ->  GroupAggregate  (cost=2321584.55..2396514.41 rows=742 width=12) (actual time=2775.617..3426.214 rows=3586.00 loops=1)
+              Group Key: regionid
+              Buffers: shared hit=4612 read=884958, temp read=31805 written=31813
+              ->  Sort  (cost=2321584.55..2346558.69 rows=9989659 width=12) (actual time=2768.312..3178.204 rows=10000000.00 loops=1)
+                    Sort Key: regionid, userid
+                    Sort Method: external merge  Disk: 254440kB
+                    Buffers: shared hit=4612 read=884958, temp read=31805 written=31813
+                    ->  Seq Scan on hits_heap  (cost=0.00..989463.59 rows=9989659 width=12) (actual time=0.102..1221.582 rows=10000000.00 loops=1)
+                          Buffers: shared hit=4609 read=884958
+Planning:
+  Buffers: shared hit=205
+Planning Time: 0.582 ms
+JIT:
+  Functions: 8
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 0.170 ms (Deform 0.074 ms), Inlining 20.811 ms, Optimization 9.181 ms, Emission 10.944 ms, Total 41.106 ms
+Execution Time: 3478.620 ms

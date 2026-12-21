@@ -1,0 +1,91 @@
+{
+  "q": 4,
+  "config": "col_bt",
+  "query": "SELECT AVG(UserID) FROM bench_idx_20261221.col;",
+  "plan": {
+    "Plan": {
+      "Node Type": "Aggregate",
+      "Strategy": "Plain",
+      "Partial Mode": "Simple",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 26289.54,
+      "Total Cost": 26289.55,
+      "Plan Rows": 1,
+      "Plan Width": 32,
+      "Actual Rows": 1.0,
+      "Actual Loops": 1,
+      "Disabled": false,
+      "Shared Hit Blocks": 6696,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0,
+      "Plans": [
+        {
+          "Node Type": "Custom Scan",
+          "Parent Relationship": "Outer",
+          "Custom Plan Provider": "ColumnarScan",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Relation Name": "col",
+          "Alias": "col",
+          "Startup Cost": 0.0,
+          "Total Cost": 1289.54,
+          "Plan Rows": 10000000,
+          "Plan Width": 8,
+          "Actual Rows": 10000000.0,
+          "Actual Loops": 1,
+          "Disabled": false,
+          "Columnar Projected Columns": "userid",
+          "Shared Hit Blocks": 6696,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        }
+      ]
+    },
+    "Planning": {
+      "Shared Hit Blocks": 510,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    },
+    "Planning Time": 1.516,
+    "Triggers": [],
+    "Execution Time": 431.778
+  },
+  "rows": [
+    1,
+    1
+  ],
+  "index": [],
+  "samples_ms": [
+    336.075,
+    335.275
+  ],
+  "checks": [
+    "2513100748938099884",
+    "2513100748938099884"
+  ],
+  "seq": 32,
+  "start": "2026-12-21T10:21:46+03:00",
+  "end": "2026-12-21T10:21:47+03:00"
+}

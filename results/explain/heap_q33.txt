@@ -1,0 +1,21 @@
+-- SELECT WatchID, ClientIP, COUNT(*) AS c, SUM(IsRefresh), AVG(ResolutionWidth) FROM hits_heap GROUP BY WatchID, ClientIP ORDER BY c DESC LIMIT 10;
+Limit  (cost=2142647.50..2142647.53 rows=10 width=60) (actual time=9684.537..9684.538 rows=10.00 loops=1)
+  Buffers: shared hit=29380 read=860190, temp read=58947 written=117905
+  ->  Sort  (cost=2142647.50..2167621.65 rows=9989659 width=60) (actual time=9607.444..9607.445 rows=10.00 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=29380 read=860190, temp read=58947 written=117905
+        ->  HashAggregate  (cost=1704348.56..1926774.56 rows=9989659 width=60) (actual time=5721.918..9189.104 rows=10000000.00 loops=1)
+              Group Key: watchid, clientip
+              Planned Partitions: 32  Batches: 33  Memory Usage: 131345kB  Disk Usage: 488848kB
+              Buffers: shared hit=29377 read=860190, temp read=58947 written=117905
+              ->  Seq Scan on hits_heap  (cost=0.00..989463.59 rows=9989659 width=16) (actual time=0.073..727.884 rows=10000000.00 loops=1)
+                    Buffers: shared hit=29377 read=860190
+Planning:
+  Buffers: shared hit=229
+Planning Time: 0.635 ms
+JIT:
+  Functions: 14
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 0.762 ms (Deform 0.374 ms), Inlining 30.202 ms, Optimization 63.805 ms, Emission 52.354 ms, Total 147.123 ms
+Execution Time: 9703.208 ms

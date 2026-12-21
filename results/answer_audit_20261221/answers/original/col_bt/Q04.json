@@ -1,0 +1,1 @@
+{"sql": "SELECT AVG(UserID) FROM verify_20261221.col;", "rows": [["2513100748938099884"]]}

@@ -1,0 +1,19 @@
+Citus prefer index PLAN one
+Index Scan using point_projection_test_idx on hits_columnar  (cost=0.56..2029.51 rows=1 width=2) (actual time=16.284..16.285 rows=1.00 loops=1)
+  Index Cond: ((counterid = 4263) AND (eventdate = '2013-07-22'::date) AND (userid = '92167385380867747'::bigint) AND (eventtime = '2013-07-22 15:44:20'::timestamp without time zone) AND (watchid = '7365193530347883502'::bigint))
+  Index Searches: 1
+  Buffers: shared hit=5142 read=4
+Planning:
+  Buffers: shared hit=396 read=13
+Planning Time: 0.977 ms
+Execution Time: 16.973 ms
+PLAN all
+Index Scan using point_projection_test_idx on hits_columnar  (cost=0.56..2029.51 rows=1 width=619) (actual time=12.281..12.282 rows=1.00 loops=1)
+  Index Cond: ((counterid = 4263) AND (eventdate = '2013-07-22'::date) AND (userid = '92167385380867747'::bigint) AND (eventtime = '2013-07-22 15:44:20'::timestamp without time zone) AND (watchid = '7365193530347883502'::bigint))
+  Index Searches: 1
+  Buffers: shared hit=5146
+Planning:
+  Buffers: shared hit=12
+Planning Time: 0.130 ms
+Execution Time: 12.856 ms
+

@@ -1,0 +1,688 @@
+2026-11-23 14:44:04 === run_all.sh download pg ch charts (ROWS=100000)
+2026-11-23 14:44:04 Скачивание первых 100000 строк https://datasets.clickhouse.com/hits_compatible/hits.tsv.gz
+2026-11-23 14:44:05 TSV готов:  80M
+ Image citusdata/citus:alpine@sha256:b195c2e32cf69ec821a823bbc5f8bc7d574b6d243e43f5f3c0504ccc2d697a6a Pulling 
+ 7482f83a630d Pulling fs layer 0B
+ 1c00afb116b9 Pulling fs layer 0B
+ 644a1b9841be Pulling fs layer 0B
+ ff583562f14a Pulling fs layer 0B
+ 2b4bd62d5cd0 Pulling fs layer 0B
+ 79450f9050a4 Pulling fs layer 0B
+ 014016637537 Pulling fs layer 0B
+ c4f21a8d8762 Pulling fs layer 0B
+ 5a24917bfca3 Pulling fs layer 0B
+ c8dd85236926 Pulling fs layer 0B
+ e87f1840730b Pulling fs layer 0B
+ 981db4256327 Pulling fs layer 0B
+ 34808f15f8a2 Pulling fs layer 0B
+ 1c1981185044 Pulling fs layer 0B
+ 44136fa355b3 Download complete 0B
+ 005a6a524919 Download complete 0B
+ 2b4bd62d5cd0 Downloading 2.097MB
+ 2b4bd62d5cd0 Downloading 4.194MB
+ 2b4bd62d5cd0 Downloading 6.291MB
+ 2b4bd62d5cd0 Downloading 9.437MB
+ 2b4bd62d5cd0 Downloading 13.63MB
+ 2b4bd62d5cd0 Downloading 16.78MB
+ 2b4bd62d5cd0 Downloading 18.87MB
+ 7482f83a630d Downloading 1.049MB
+ 2b4bd62d5cd0 Downloading 22.02MB
+ 7482f83a630d Download complete 0B
+ 2b4bd62d5cd0 Downloading 25.17MB
+ 1c00afb116b9 Download complete 0B
+ 2b4bd62d5cd0 Downloading 27.26MB
+ 1c00afb116b9 Pull complete 0B
+ 2b4bd62d5cd0 Downloading 29.36MB
+ c8dd85236926 Downloading 1.049MB
+ c8dd85236926 Downloading 1.049MB
+ 2b4bd62d5cd0 Downloading 30.41MB
+ 2b4bd62d5cd0 Downloading 30.41MB
+ c8dd85236926 Downloading 3.146MB
+ 644a1b9841be Download complete 0B
+ 2b4bd62d5cd0 Downloading 32.51MB
+ c8dd85236926 Downloading 4.194MB
+ 644a1b9841be Pull complete 0B
+ 2b4bd62d5cd0 Downloading 35.65MB
+ c8dd85236926 Downloading 8.389MB
+ 2b4bd62d5cd0 Downloading 38.8MB
+ 79450f9050a4 Download complete 0B
+ c8dd85236926 Downloading 8.389MB
+ 2b4bd62d5cd0 Downloading 41.94MB
+ c8dd85236926 Download complete 0B
+ ff583562f14a Download complete 0B
+ 2b4bd62d5cd0 Downloading 48.23MB
+ ff583562f14a Pull complete 0B
+ 2b4bd62d5cd0 Downloading 52.43MB
+ 014016637537 Download complete 0B
+ 2b4bd62d5cd0 Downloading 54.53MB
+ c4f21a8d8762 Download complete 0B
+ 5a24917bfca3 Download complete 0B
+ 2b4bd62d5cd0 Downloading 57.67MB
+ 2b4bd62d5cd0 Downloading 59.77MB
+ 2b4bd62d5cd0 Downloading 66.06MB
+ 2b4bd62d5cd0 Downloading 67.11MB
+ e87f1840730b Download complete 0B
+ 2b4bd62d5cd0 Downloading 74.45MB
+ 2b4bd62d5cd0 Downloading 75.5MB
+ 981db4256327 Download complete 0B
+ 2b4bd62d5cd0 Downloading 79.69MB
+ 2b4bd62d5cd0 Downloading 80.74MB
+ 2b4bd62d5cd0 Downloading 84.93MB
+ 2b4bd62d5cd0 Downloading 85.98MB
+ 34808f15f8a2 Download complete 0B
+ 1c1981185044 Download complete 0B
+ 2b4bd62d5cd0 Downloading 92.27MB
+ 2b4bd62d5cd0 Downloading 92.27MB
+ 2b4bd62d5cd0 Downloading 96.47MB
+ 2b4bd62d5cd0 Downloading 98.57MB
+ 2b4bd62d5cd0 Downloading 103.8MB
+ 2b4bd62d5cd0 Downloading 104.9MB
+ 2b4bd62d5cd0 Downloading 107MB
+ 2b4bd62d5cd0 Downloading 109.1MB
+ 2b4bd62d5cd0 Download complete 0B
+ 2b4bd62d5cd0 Extracting 1B
+ 2b4bd62d5cd0 Extracting 1B
+ 2b4bd62d5cd0 Extracting 1B
+ 2b4bd62d5cd0 Extracting 1B
+ 2b4bd62d5cd0 Extracting 1B
+ 2b4bd62d5cd0 Extracting 1B
+ 2b4bd62d5cd0 Extracting 1B
+ 2b4bd62d5cd0 Extracting 1B
+ 2b4bd62d5cd0 Extracting 1B
+ 79450f9050a4 Pull complete 0B
+ 2b4bd62d5cd0 Pull complete 0B
+ c8dd85236926 Extracting 1B
+ 014016637537 Pull complete 0B
+ c4f21a8d8762 Pull complete 0B
+ 5a24917bfca3 Pull complete 0B
+ c8dd85236926 Pull complete 0B
+ e87f1840730b Pull complete 0B
+ 7482f83a630d Pull complete 0B
+ 981db4256327 Pull complete 0B
+ 34808f15f8a2 Pull complete 0B
+ 1c1981185044 Pull complete 0B
+ Image citusdata/citus:alpine@sha256:b195c2e32cf69ec821a823bbc5f8bc7d574b6d243e43f5f3c0504ccc2d697a6a Pulled 
+2026-11-23 14:44:17 pg запущен (arm64)
+2026-11-23 14:44:17 Загрузка hits_heap
+NOTICE:  table "hits_heap" does not exist, skipping
+2026-11-23 14:44:18   COPY: 0.437139 с
+2026-11-23 14:44:18   PRIMARY KEY: 0.032371 с
+2026-11-23 14:44:18   VACUUM ANALYZE: 0.713919 с
+2026-11-23 14:44:19   размер: 84 MB
+2026-11-23 14:44:19   срез данных: даты 2013-07-15..2013-07-15, счётчиков 3, строк с CounterID=62: 0; корреляция CounterID с физ. порядком: 1.000
+2026-11-23 14:44:19 Загрузка hits_columnar
+NOTICE:  table "hits_columnar" does not exist, skipping
+2026-11-23 14:44:20   COPY: 0.597417 с
+2026-11-23 14:44:21   VACUUM ANALYZE: 0.757516 с
+2026-11-23 14:44:21   размер: 8184 kB
+2026-11-23 14:44:21   columnar.options: relation|chunk_group_row_limit|stripe_row_limit|compression|compression_level hits_columnar|10000|150000|zstd|3 
+2026-11-23 14:44:21 Запросы ClickBench: heap
+2026-11-23 14:44:22   heap Q1 готов
+2026-11-23 14:44:23   heap Q2 готов
+2026-11-23 14:44:24   heap Q3 готов
+2026-11-23 14:44:25   heap Q4 готов
+2026-11-23 14:44:26   heap Q5 готов
+2026-11-23 14:44:27   heap Q6 готов
+2026-11-23 14:44:28   heap Q7 готов
+2026-11-23 14:44:29   heap Q8 готов
+2026-11-23 14:44:30   heap Q9 готов
+2026-11-23 14:44:31   heap Q10 готов
+2026-11-23 14:44:32   heap Q11 готов
+2026-11-23 14:44:32   heap Q12 готов
+2026-11-23 14:44:33   heap Q13 готов
+2026-11-23 14:44:34   heap Q14 готов
+2026-11-23 14:44:35   heap Q15 готов
+2026-11-23 14:44:36   heap Q16 готов
+2026-11-23 14:44:37   heap Q17 готов
+2026-11-23 14:44:38   heap Q18 готов
+2026-11-23 14:44:38   heap Q19 готов
+2026-11-23 14:44:39   heap Q20 готов
+2026-11-23 14:44:40   heap Q21 готов
+2026-11-23 14:44:41   heap Q22 готов
+2026-11-23 14:44:42   heap Q23 готов
+2026-11-23 14:44:42   heap Q24 готов
+2026-11-23 14:44:43   heap Q25 готов
+2026-11-23 14:44:44   heap Q26 готов
+2026-11-23 14:44:45   heap Q27 готов
+2026-11-23 14:44:46   heap Q28 готов
+2026-11-23 14:44:48   heap Q29 готов
+2026-11-23 14:44:49   heap Q30 готов
+2026-11-23 14:44:50   heap Q31 готов
+2026-11-23 14:44:51   heap Q32 готов
+2026-11-23 14:44:52   heap Q33 готов
+2026-11-23 14:44:52   heap Q34 готов
+2026-11-23 14:44:53   heap Q35 готов
+2026-11-23 14:44:54   heap Q36 готов
+2026-11-23 14:44:55   heap Q37 готов
+2026-11-23 14:44:56   heap Q38 готов
+2026-11-23 14:44:56   heap Q39 готов
+2026-11-23 14:44:57   heap Q40 готов
+2026-11-23 14:44:58   heap Q41 готов
+2026-11-23 14:44:59   heap Q42 готов
+2026-11-23 14:44:59   heap Q43 готов
+2026-11-23 14:45:00 Запросы ClickBench: columnar
+2026-11-23 14:45:00   columnar Q1 готов
+2026-11-23 14:45:01   columnar Q2 готов
+2026-11-23 14:45:02   columnar Q3 готов
+2026-11-23 14:45:03   columnar Q4 готов
+2026-11-23 14:45:03   columnar Q5 готов
+2026-11-23 14:45:04   columnar Q6 готов
+2026-11-23 14:45:05   columnar Q7 готов
+2026-11-23 14:45:06   columnar Q8 готов
+2026-11-23 14:45:07   columnar Q9 готов
+2026-11-23 14:45:07   columnar Q10 готов
+2026-11-23 14:45:08   columnar Q11 готов
+2026-11-23 14:45:09   columnar Q12 готов
+2026-11-23 14:45:10   columnar Q13 готов
+2026-11-23 14:45:10   columnar Q14 готов
+2026-11-23 14:45:11   columnar Q15 готов
+2026-11-23 14:45:12   columnar Q16 готов
+2026-11-23 14:45:13   columnar Q17 готов
+2026-11-23 14:45:14   columnar Q18 готов
+2026-11-23 14:45:15   columnar Q19 готов
+2026-11-23 14:45:15   columnar Q20 готов
+2026-11-23 14:45:16   columnar Q21 готов
+2026-11-23 14:45:17   columnar Q22 готов
+2026-11-23 14:45:18   columnar Q23 готов
+2026-11-23 14:45:19   columnar Q24 готов
+2026-11-23 14:45:19   columnar Q25 готов
+2026-11-23 14:45:20   columnar Q26 готов
+2026-11-23 14:45:21   columnar Q27 готов
+2026-11-23 14:45:22   columnar Q28 готов
+2026-11-23 14:45:24   columnar Q29 готов
+2026-11-23 14:45:25   columnar Q30 готов
+2026-11-23 14:45:26   columnar Q31 готов
+2026-11-23 14:45:26   columnar Q32 готов
+2026-11-23 14:45:27   columnar Q33 готов
+2026-11-23 14:45:28   columnar Q34 готов
+2026-11-23 14:45:29   columnar Q35 готов
+2026-11-23 14:45:30   columnar Q36 готов
+2026-11-23 14:45:31   columnar Q37 готов
+2026-11-23 14:45:31   columnar Q38 готов
+2026-11-23 14:45:32   columnar Q39 готов
+2026-11-23 14:45:33   columnar Q40 готов
+2026-11-23 14:45:34   columnar Q41 готов
+2026-11-23 14:45:34   columnar Q42 готов
+2026-11-23 14:45:35   columnar Q43 готов
+2026-11-23 14:45:35 Доп. запросы: heap, ключи: 38 2013-07-15 -9214751021948998350 2013-07-15 15:45:23 5581899925183342605|38 2013-07-15 -9214751021948998350 2013-07-15 15:45:24 8407760668305829074|38 2013-07-15 -9213728704863893851 2013-07-15 06:14:35 8187179741953146075
+2026-11-23 14:45:39 Доп. запросы: columnar, ключи: 38 2013-07-15 -9214751021948998350 2013-07-15 15:45:23 5581899925183342605|38 2013-07-15 -9214751021948998350 2013-07-15 15:45:24 8407760668305829074|38 2013-07-15 -9213728704863893851 2013-07-15 06:14:35 8187179741953146075
+2026-11-23 14:45:41   columnar update_1 прогон 1: unsupported — ERROR:  UPDATE and CTID scans not supported for ColumnarScan
+2026-11-23 14:45:41   columnar update_1 прогон 2: unsupported — ERROR:  UPDATE and CTID scans not supported for ColumnarScan
+2026-11-23 14:45:41   columnar update_1 прогон 3: unsupported — ERROR:  UPDATE and CTID scans not supported for ColumnarScan
+2026-11-23 14:45:42   columnar delete_1 прогон 1: unsupported — ERROR:  UPDATE and CTID scans not supported for ColumnarScan
+2026-11-23 14:45:42   columnar delete_1 прогон 2: unsupported — ERROR:  UPDATE and CTID scans not supported for ColumnarScan
+2026-11-23 14:45:42   columnar delete_1 прогон 3: unsupported — ERROR:  UPDATE and CTID scans not supported for ColumnarScan
+2026-11-23 14:45:42 EXPLAIN (ANALYZE, BUFFERS): heap
+2026-11-23 14:45:47 EXPLAIN (ANALYZE, BUFFERS): columnar
+ Image clickhouse/clickhouse-server:26.8.44.3 Pulling 
+ 59f0fde263f8 Pulling fs layer 0B
+ 4f4fb700ef54 Pulling fs layer 0B
+ b77066c1e398 Pulling fs layer 0B
+ 4f4fb700ef54 Pulling fs layer 0B
+ f74d428f3a50 Pulling fs layer 0B
+ c71de2201fd4 Pulling fs layer 0B
+ f3535615d36e Pulling fs layer 0B
+ cce6215fb308 Pulling fs layer 0B
+ 850f1496aa71 Pulling fs layer 0B
+ 12e911decce0 Pulling fs layer 0B
+ 4f4fb700ef54 Pulling fs layer 0B
+ 44136fa355b3 Already exists 0B
+ 4f4fb700ef54 Already exists 0B
+ 719a9d5a81a7 Downloading 49.5kB
+ 719a9d5a81a7 Download complete 0B
+ 59f0fde263f8 Download complete 0B
+ 0ba1af531785 Downloading 2.097MB
+ 0ba1af531785 Download complete 0B
+ b77066c1e398 Downloading 1.049MB
+ b77066c1e398 Downloading 6.291MB
+ c71de2201fd4 Download complete 0B
+ b77066c1e398 Download complete 0B
+ cce6215fb308 Download complete 0B
+ f74d428f3a50 Downloading 1.049MB
+ f3535615d36e Download complete 0B
+ 850f1496aa71 Download complete 0B
+ f74d428f3a50 Downloading 5.243MB
+ f74d428f3a50 Downloading 5.243MB
+ f74d428f3a50 Downloading 6.291MB
+ 12e911decce0 Downloading 2.097MB
+ 12e911decce0 Downloading 2.097MB
+ f74d428f3a50 Downloading 7.34MB
+ 12e911decce0 Downloading 6.291MB
+ f74d428f3a50 Downloading 11.53MB
+ f74d428f3a50 Downloading 14.68MB
+ 12e911decce0 Downloading 6.291MB
+ f74d428f3a50 Downloading 14.68MB
+ 12e911decce0 Downloading 7.34MB
+ f74d428f3a50 Downloading 18.87MB
+ 12e911decce0 Downloading 10.49MB
+ f74d428f3a50 Downloading 19.92MB
+ 12e911decce0 Downloading 11.53MB
+ 12e911decce0 Downloading 14.68MB
+ f74d428f3a50 Downloading 19.92MB
+ f74d428f3a50 Downloading 25.17MB
+ 12e911decce0 Downloading 16.78MB
+ 12e911decce0 Downloading 18.87MB
+ f74d428f3a50 Download complete 0B
+ 12e911decce0 Downloading 19.92MB
+ f74d428f3a50 Extracting 1B
+ 12e911decce0 Downloading 22.02MB
+ f74d428f3a50 Extracting 1B
+ 12e911decce0 Downloading 23.07MB
+ f74d428f3a50 Pull complete 0B
+ 12e911decce0 Downloading 25.17MB
+ b77066c1e398 Extracting 1B
+ 12e911decce0 Downloading 26.21MB
+ 4f4fb700ef54 Pull complete 0B
+ b77066c1e398 Pull complete 0B
+ 12e911decce0 Downloading 27.26MB
+ 12e911decce0 Downloading 29.36MB
+ 12e911decce0 Downloading 30.41MB
+ 12e911decce0 Downloading 32.51MB
+ 12e911decce0 Downloading 33.55MB
+ 12e911decce0 Downloading 35.65MB
+ 12e911decce0 Downloading 36.7MB
+ 12e911decce0 Downloading 38.8MB
+ 12e911decce0 Downloading 39.85MB
+ 12e911decce0 Downloading 41.94MB
+ 12e911decce0 Downloading 42.99MB
+ 12e911decce0 Downloading 45.09MB
+ 12e911decce0 Downloading 46.14MB
+ 12e911decce0 Downloading 47.19MB
+ 12e911decce0 Downloading 49.28MB
+ 12e911decce0 Downloading 51.38MB
+ 12e911decce0 Downloading 52.43MB
+ 12e911decce0 Downloading 54.53MB
+ 12e911decce0 Downloading 56.62MB
+ 12e911decce0 Downloading 58.72MB
+ 12e911decce0 Downloading 60.82MB
+ 12e911decce0 Downloading 63.96MB
+ 12e911decce0 Downloading 65.01MB
+ 12e911decce0 Downloading 69.21MB
+ 12e911decce0 Downloading 71.3MB
+ 12e911decce0 Downloading 75.5MB
+ 12e911decce0 Downloading 76.55MB
+ 12e911decce0 Downloading 76.55MB
+ 12e911decce0 Downloading 81.79MB
+ 12e911decce0 Downloading 85.98MB
+ 12e911decce0 Downloading 88.08MB
+ 12e911decce0 Downloading 90.18MB
+ 12e911decce0 Downloading 95.42MB
+ 12e911decce0 Downloading 96.47MB
+ 12e911decce0 Downloading 101.7MB
+ 12e911decce0 Downloading 104.9MB
+ 12e911decce0 Downloading 110.1MB
+ 12e911decce0 Downloading 110.1MB
+ 12e911decce0 Downloading 115.3MB
+ 12e911decce0 Downloading 117.4MB
+ 12e911decce0 Downloading 121.6MB
+ 12e911decce0 Downloading 122.7MB
+ 12e911decce0 Downloading 124.8MB
+ 12e911decce0 Downloading 125.8MB
+ 12e911decce0 Downloading 130MB
+ 12e911decce0 Downloading 131.1MB
+ 12e911decce0 Downloading 135.3MB
+ 12e911decce0 Downloading 138.4MB
+ 12e911decce0 Downloading 139.5MB
+ 12e911decce0 Downloading 143.7MB
+ 12e911decce0 Downloading 147.8MB
+ 12e911decce0 Downloading 149.9MB
+ 12e911decce0 Downloading 151MB
+ 12e911decce0 Downloading 155.2MB
+ 12e911decce0 Downloading 159.4MB
+ 12e911decce0 Downloading 159.4MB
+ 12e911decce0 Downloading 163.6MB
+ 12e911decce0 Downloading 166.7MB
+ 12e911decce0 Downloading 168.8MB
+ 12e911decce0 Downloading 172MB
+ 12e911decce0 Downloading 175.1MB
+ 12e911decce0 Downloading 178.3MB
+ 12e911decce0 Downloading 178.3MB
+ 12e911decce0 Downloading 182.5MB
+ 12e911decce0 Downloading 184.5MB
+ 12e911decce0 Downloading 187.7MB
+ 12e911decce0 Downloading 187.7MB
+ 12e911decce0 Downloading 191.9MB
+ 12e911decce0 Downloading 194MB
+ 12e911decce0 Downloading 200.3MB
+ 12e911decce0 Downloading 201.3MB
+ 12e911decce0 Downloading 205.5MB
+ 12e911decce0 Downloading 205.5MB
+ 12e911decce0 Downloading 208.7MB
+ 12e911decce0 Downloading 209.7MB
+ 12e911decce0 Downloading 210.8MB
+ 12e911decce0 Downloading 213.9MB
+ 12e911decce0 Downloading 219.2MB
+ 12e911decce0 Downloading 222.3MB
+ 12e911decce0 Downloading 226.9MB
+ 12e911decce0 Download complete 0B
+ 12e911decce0 Extracting 1B
+ 12e911decce0 Extracting 1B
+ 12e911decce0 Extracting 1B
+ 12e911decce0 Extracting 1B
+ 12e911decce0 Extracting 1B
+ 12e911decce0 Extracting 1B
+ 12e911decce0 Extracting 1B
+ 12e911decce0 Extracting 1B
+ 12e911decce0 Extracting 1B
+ 12e911decce0 Extracting 1B
+ 12e911decce0 Extracting 1B
+ 12e911decce0 Extracting 2B
+ 12e911decce0 Extracting 2B
+ 12e911decce0 Extracting 2B
+ 12e911decce0 Extracting 2B
+ 12e911decce0 Extracting 2B
+ 12e911decce0 Extracting 2B
+ c71de2201fd4 Extracting 1B
+ 12e911decce0 Pull complete 0B
+ 59f0fde263f8 Pull complete 0B
+ c71de2201fd4 Pull complete 0B
+ cce6215fb308 Pull complete 0B
+ f3535615d36e Pull complete 0B
+ 850f1496aa71 Pull complete 0B
+ Image clickhouse/clickhouse-server:26.8.44.3 Pulled 
+2026-11-23 14:46:09 ch запущен (arm64)
+2026-11-23 14:46:09 Загрузка ClickHouse hits
+2026-11-23 14:46:09   INSERT: 0.219000 с
+2026-11-23 14:46:20   частей: 1, размер: 10.89 MiB
+2026-11-23 14:46:20 Запросы ClickBench: clickhouse
+2026-11-23 14:46:25   clickhouse Q1 готов
+2026-11-23 14:46:30   clickhouse Q2 готов
+2026-11-23 14:46:34   clickhouse Q3 готов
+2026-11-23 14:46:38   clickhouse Q4 готов
+2026-11-23 14:46:42   clickhouse Q5 готов
+2026-11-23 14:46:47   clickhouse Q6 готов
+2026-11-23 14:46:52   clickhouse Q7 готов
+2026-11-23 14:46:56   clickhouse Q8 готов
+2026-11-23 14:47:00   clickhouse Q9 готов
+2026-11-23 14:47:04   clickhouse Q10 готов
+2026-11-23 14:47:09   clickhouse Q11 готов
+2026-11-23 14:47:14   clickhouse Q12 готов
+2026-11-23 14:47:19   clickhouse Q13 готов
+2026-11-23 14:47:24   clickhouse Q14 готов
+2026-11-23 14:47:29   clickhouse Q15 готов
+2026-11-23 14:47:33   clickhouse Q16 готов
+2026-11-23 14:47:37   clickhouse Q17 готов
+2026-11-23 14:47:42   clickhouse Q18 готов
+2026-11-23 14:47:46   clickhouse Q19 готов
+2026-11-23 14:47:50   clickhouse Q20 готов
+2026-11-23 14:47:54   clickhouse Q21 готов
+2026-11-23 14:47:59   clickhouse Q22 готов
+2026-11-23 14:48:04   clickhouse Q23 готов
+2026-11-23 14:48:08   clickhouse Q24 готов
+2026-11-23 14:48:13   clickhouse Q25 готов
+2026-11-23 14:48:18   clickhouse Q26 готов
+2026-11-23 14:48:22   clickhouse Q27 готов
+2026-11-23 14:48:27   clickhouse Q28 готов
+2026-11-23 14:48:31   clickhouse Q29 готов
+2026-11-23 14:48:36   clickhouse Q30 готов
+2026-11-23 14:48:41   clickhouse Q31 готов
+2026-11-23 14:48:44   clickhouse Q32 готов
+2026-11-23 14:48:49   clickhouse Q33 готов
+2026-11-23 14:48:53   clickhouse Q34 готов
+2026-11-23 14:48:58   clickhouse Q35 готов
+2026-11-23 14:49:03   clickhouse Q36 готов
+2026-11-23 14:49:08   clickhouse Q37 готов
+2026-11-23 14:49:11   clickhouse Q38 готов
+2026-11-23 14:49:16   clickhouse Q39 готов
+2026-11-23 14:49:20   clickhouse Q40 готов
+2026-11-23 14:49:25   clickhouse Q41 готов
+2026-11-23 14:49:30   clickhouse Q42 готов
+2026-11-23 14:49:35   clickhouse Q43 готов
+2026-11-23 14:49:35 Доп. запросы: clickhouse, ключи: 38 2013-07-15 -9214751021948998350 2013-07-15 15:45:23 5581899925183342605|38 2013-07-15 -9214751021948998350 2013-07-15 15:45:24 8407760668305829074|38 2013-07-15 -9213728704863893851 2013-07-15 06:14:35 8187179741953146075
+2026-11-23 14:49:53 Графики и сводка
+Графики: results/charts, сводка: results/summary.md
+2026-11-23 14:49:54 === готово: download pg ch charts
+2026-11-23 14:54:23 === run_all.sh ch_load (ROWS=100000)
+2026-11-23 14:54:24 ch запущен (arm64)
+2026-11-23 14:54:24 Загрузка ClickHouse hits
+2026-11-23 14:54:25   INSERT: 0.211000 с
+2026-11-23 14:54:35   частей: 1, размер: 10.89 MiB
+2026-11-23 14:54:35 === готово: ch_load
+2026-11-23 14:54:57 === run_all.sh ch_extra (ROWS=100000)
+2026-11-23 14:54:58 ch запущен (arm64)
+2026-11-23 14:54:58 Доп. запросы: clickhouse, ключи: 38 2013-07-15 -9214751021948998350 2013-07-15 15:45:23 5581899925183342605|38 2013-07-15 -9214751021948998350 2013-07-15 15:45:24 8407760668305829074|38 2013-07-15 -9213728704863893851 2013-07-15 06:14:35 8187179741953146075
+2026-11-23 14:55:15   строк после доп. запросов: 99997
+2026-11-23 14:55:15 === готово: ch_extra
+2026-11-23 14:55:44 === run_all.sh pg_load (ROWS=100000)
+NOTICE:  extension "citus_columnar" already exists, skipping
+2026-11-23 14:55:47 pg запущен (arm64)
+2026-11-23 14:55:47 hits_heap уже загружена (100000 строк) — пропуск
+2026-11-23 14:55:47 hits_columnar уже загружена (100000 строк) — пропуск
+2026-11-23 14:55:47 === готово: pg_load
+2026-11-23 14:56:56 === run_all.sh selftest (ROWS=10000000)
+2026-11-23 14:56:56 selftest: OK
+2026-11-23 14:56:56 === готово: selftest
+2026-11-23 14:56:56 === run_all.sh charts (ROWS=100000)
+2026-11-23 14:56:56 Графики и сводка
+Графики: results/charts, сводка: results/summary.md
+2026-11-23 14:56:57 === готово: charts
+2026-11-23 14:58:19 === run_all.sh download pg_load (ROWS=10000000)
+2026-11-23 14:58:20 Скачивание первых 10000000 строк https://datasets.clickhouse.com/hits_compatible/hits.tsv.gz
+2026-11-23 14:59:18 TSV готов: 7.0G
+NOTICE:  extension "citus_columnar" already exists, skipping
+2026-11-23 14:59:20 pg запущен (arm64)
+2026-11-23 14:59:20 Загрузка hits_heap
+2026-11-23 15:00:26   COPY: 65.804675 с
+2026-11-23 15:00:32   PRIMARY KEY: 6.411668 с
+2026-11-23 15:00:33   VACUUM ANALYZE: 0.794340 с
+2026-11-23 15:00:35   размер: 7434 MB
+2026-11-23 15:00:36   срез данных: даты 2013-07-02..2013-07-31, счётчиков 112, строк с CounterID=62: 613490; корреляция CounterID с физ. порядком: 1.000
+2026-11-23 15:00:36 Загрузка hits_columnar
+2026-11-23 15:01:39   COPY: 62.381199 с
+2026-11-23 15:01:48   VACUUM ANALYZE: 8.846454 с
+2026-11-23 15:01:49   размер: 1061 MB
+2026-11-23 15:01:49   columnar.options: relation|chunk_group_row_limit|stripe_row_limit|compression|compression_level hits_columnar|10000|150000|zstd|3 
+2026-11-23 15:01:49 === готово: download pg_load
+2026-11-23 15:02:03 === run_all.sh pg ch charts (ROWS=10000000)
+NOTICE:  extension "citus_columnar" already exists, skipping
+2026-11-23 15:02:04 pg запущен (arm64)
+2026-11-23 15:02:05 hits_heap уже загружена (10000000 строк) — пропуск
+2026-11-23 15:02:06 hits_columnar уже загружена (10000000 строк) — пропуск
+2026-11-23 15:02:06 Запросы ClickBench: heap
+2026-11-23 15:02:09   heap Q1 готов
+2026-11-23 15:02:15   heap Q2 готов
+2026-11-23 15:02:19   heap Q3 готов
+2026-11-23 15:02:21   heap Q4 готов
+2026-11-23 15:02:24   heap Q5 готов
+2026-11-23 15:02:34   heap Q6 готов
+2026-11-23 15:02:36   heap Q7 готов
+2026-11-23 15:02:40   heap Q8 готов
+2026-11-23 15:02:48   heap Q9 готов
+2026-11-23 15:02:59   heap Q10 готов
+2026-11-23 15:03:02   heap Q11 готов
+2026-11-23 15:03:06   heap Q12 готов
+2026-11-23 15:03:11   heap Q13 готов
+2026-11-23 15:03:17   heap Q14 готов
+2026-11-23 15:03:22   heap Q15 готов
+2026-11-23 15:03:25   heap Q16 готов
+2026-11-23 15:03:40   heap Q17 готов
+2026-11-23 15:03:45   heap Q18 готов
+2026-11-23 15:03:59   heap Q19 готов
+2026-11-23 15:04:00   heap Q20 готов
+2026-11-23 15:04:04   heap Q21 готов
+2026-11-23 15:04:08   heap Q22 готов
+2026-11-23 15:04:12   heap Q23 готов
+2026-11-23 15:04:16   heap Q24 готов
+2026-11-23 15:04:19   heap Q25 готов
+2026-11-23 15:04:23   heap Q26 готов
+2026-11-23 15:04:26   heap Q27 готов
+2026-11-23 15:04:31   heap Q28 готов
+2026-11-23 15:05:26   heap Q29 готов
+2026-11-23 15:05:34   heap Q30 готов
+2026-11-23 15:05:40   heap Q31 готов
+2026-11-23 15:05:47   heap Q32 готов
+2026-11-23 15:06:15   heap Q33 готов
+2026-11-23 15:06:25   heap Q34 готов
+2026-11-23 15:06:34   heap Q35 готов
+2026-11-23 15:06:38   heap Q36 готов
+2026-11-23 15:06:40   heap Q37 готов
+2026-11-23 15:06:42   heap Q38 готов
+2026-11-23 15:06:43   heap Q39 готов
+2026-11-23 15:06:45   heap Q40 готов
+2026-11-23 15:06:46   heap Q41 готов
+2026-11-23 15:06:48   heap Q42 готов
+2026-11-23 15:06:49   heap Q43 готов
+2026-11-23 15:06:50 Запросы ClickBench: columnar
+2026-11-23 15:06:51   columnar Q1 готов
+2026-11-23 15:06:52   columnar Q2 готов
+2026-11-23 15:06:54   columnar Q3 готов
+2026-11-23 15:06:56   columnar Q4 готов
+2026-11-23 15:07:00   columnar Q5 готов
+2026-11-23 15:07:08   columnar Q6 готов
+2026-11-23 15:07:10   columnar Q7 готов
+2026-11-23 15:07:11   columnar Q8 готов
+2026-11-23 15:07:19   columnar Q9 готов
+2026-11-23 15:07:27   columnar Q10 готов
+2026-11-23 15:07:29   columnar Q11 готов
+2026-11-23 15:07:31   columnar Q12 готов
+2026-11-23 15:07:34   columnar Q13 готов
+2026-11-23 15:07:41   columnar Q14 готов
+2026-11-23 15:07:44   columnar Q15 готов
+2026-11-23 15:07:47   columnar Q16 готов
+2026-11-23 15:07:54   columnar Q17 готов
+2026-11-23 15:07:59   columnar Q18 готов
+2026-11-23 15:08:11   columnar Q19 готов
+2026-11-23 15:08:13   columnar Q20 готов
+2026-11-23 15:08:18   columnar Q21 готов
+2026-11-23 15:08:23   columnar Q22 готов
+2026-11-23 15:08:31   columnar Q23 готов
+2026-11-23 15:08:58   columnar Q24 готов
+2026-11-23 15:09:01   columnar Q25 готов
+2026-11-23 15:09:03   columnar Q26 готов
+2026-11-23 15:09:05   columnar Q27 готов
+2026-11-23 15:09:13   columnar Q28 готов
+2026-11-23 15:11:40   columnar Q29 готов
+2026-11-23 15:11:53   columnar Q30 готов
+2026-11-23 15:11:56   columnar Q31 готов
+2026-11-23 15:12:01   columnar Q32 готов
+2026-11-23 15:12:17   columnar Q33 готов
+2026-11-23 15:12:27   columnar Q34 готов
+2026-11-23 15:12:37   columnar Q35 готов
+2026-11-23 15:12:43   columnar Q36 готов
+2026-11-23 15:12:44   columnar Q37 готов
+2026-11-23 15:12:45   columnar Q38 готов
+2026-11-23 15:12:46   columnar Q39 готов
+2026-11-23 15:12:48   columnar Q40 готов
+2026-11-23 15:12:49   columnar Q41 готов
+2026-11-23 15:12:50   columnar Q42 готов
+2026-11-23 15:12:51   columnar Q43 готов
+2026-11-23 15:12:52 Доп. запросы: heap, ключи: 4263 2013-07-22 5977410501339422 2013-07-22 19:19:35 8775911857104154177|4263 2013-07-22 6812357218049474 2013-07-22 18:49:27 7500241272043773354|4263 2013-07-22 49781626477574955 2013-07-22 03:39:54 7813279169674958532
+2026-11-23 15:12:56   строк после доп. запросов: 10000000
+2026-11-23 15:12:58 Доп. запросы: columnar, ключи: 4263 2013-07-22 5977410501339422 2013-07-22 19:19:35 8775911857104154177|4263 2013-07-22 6812357218049474 2013-07-22 18:49:27 7500241272043773354|4263 2013-07-22 49781626477574955 2013-07-22 03:39:54 7813279169674958532
+2026-11-23 15:13:00   columnar update_1 прогон 1: unsupported — ERROR:  UPDATE and CTID scans not supported for ColumnarScan
+2026-11-23 15:13:00   columnar update_1 прогон 2: unsupported — ERROR:  UPDATE and CTID scans not supported for ColumnarScan
+2026-11-23 15:13:01   columnar update_1 прогон 3: unsupported — ERROR:  UPDATE and CTID scans not supported for ColumnarScan
+2026-11-23 15:13:01   columnar delete_1 прогон 1: unsupported — ERROR:  UPDATE and CTID scans not supported for ColumnarScan
+2026-11-23 15:13:01   columnar delete_1 прогон 2: unsupported — ERROR:  UPDATE and CTID scans not supported for ColumnarScan
+2026-11-23 15:13:01   columnar delete_1 прогон 3: unsupported — ERROR:  UPDATE and CTID scans not supported for ColumnarScan
+2026-11-23 15:13:02   строк после доп. запросов: 10000000
+2026-11-23 15:13:02 EXPLAIN (ANALYZE, BUFFERS): heap
+2026-11-23 15:14:36 EXPLAIN (ANALYZE, BUFFERS): columnar
+2026-11-23 15:16:32 ch запущен (arm64)
+2026-11-23 15:16:33 Загрузка ClickHouse hits
+2026-11-23 15:16:47   INSERT: 14.305000 с
+2026-11-23 15:16:58   частей: 9, размер: 1.38 GiB
+2026-11-23 15:16:58 Запросы ClickBench: clickhouse
+2026-11-23 15:17:02   clickhouse Q1 готов
+2026-11-23 15:17:07   clickhouse Q2 готов
+2026-11-23 15:17:11   clickhouse Q3 готов
+2026-11-23 15:17:16   clickhouse Q4 готов
+2026-11-23 15:17:20   clickhouse Q5 готов
+2026-11-23 15:17:25   clickhouse Q6 готов
+2026-11-23 15:17:30   clickhouse Q7 готов
+2026-11-23 15:17:35   clickhouse Q8 готов
+2026-11-23 15:17:38   clickhouse Q9 готов
+2026-11-23 15:17:43   clickhouse Q10 готов
+2026-11-23 15:17:48   clickhouse Q11 готов
+2026-11-23 15:17:53   clickhouse Q12 готов
+2026-11-23 15:17:58   clickhouse Q13 готов
+2026-11-23 15:18:03   clickhouse Q14 готов
+2026-11-23 15:18:07   clickhouse Q15 готов
+2026-11-23 15:18:11   clickhouse Q16 готов
+2026-11-23 15:18:16   clickhouse Q17 готов
+2026-11-23 15:18:19   clickhouse Q18 готов
+2026-11-23 15:18:24   clickhouse Q19 готов
+2026-11-23 15:18:29   clickhouse Q20 готов
+2026-11-23 15:18:34   clickhouse Q21 готов
+2026-11-23 15:18:39   clickhouse Q22 готов
+2026-11-23 15:18:43   clickhouse Q23 готов
+2026-11-23 15:18:48   clickhouse Q24 готов
+2026-11-23 15:18:53   clickhouse Q25 готов
+2026-11-23 15:18:57   clickhouse Q26 готов
+2026-11-23 15:19:02   clickhouse Q27 готов
+2026-11-23 15:19:07   clickhouse Q28 готов
+2026-11-23 15:19:13   clickhouse Q29 готов
+2026-11-23 15:19:18   clickhouse Q30 готов
+2026-11-23 15:19:23   clickhouse Q31 готов
+2026-11-23 15:19:28   clickhouse Q32 готов
+2026-11-23 15:19:33   clickhouse Q33 готов
+2026-11-23 15:19:39   clickhouse Q34 готов
+2026-11-23 15:19:43   clickhouse Q35 готов
+2026-11-23 15:19:47   clickhouse Q36 готов
+2026-11-23 15:19:51   clickhouse Q37 готов
+2026-11-23 15:19:56   clickhouse Q38 готов
+2026-11-23 15:20:00   clickhouse Q39 готов
+2026-11-23 15:20:05   clickhouse Q40 готов
+2026-11-23 15:20:10   clickhouse Q41 готов
+2026-11-23 15:20:14   clickhouse Q42 готов
+2026-11-23 15:20:19   clickhouse Q43 готов
+2026-11-23 15:20:19 Доп. запросы: clickhouse, ключи: 4263 2013-07-22 5977410501339422 2013-07-22 19:19:35 8775911857104154177|4263 2013-07-22 6812357218049474 2013-07-22 18:49:27 7500241272043773354|4263 2013-07-22 49781626477574955 2013-07-22 03:39:54 7813279169674958532
+2026-11-23 15:20:39   строк после доп. запросов: 9999997
+2026-11-23 15:20:41 Графики и сводка
+Графики: results/charts, сводка: results/summary.md
+2026-11-23 15:20:42 === готово: pg ch charts
+2026-11-23 15:25:26 === run_all.sh pg_serial (ROWS=10000000)
+NOTICE:  extension "citus_columnar" already exists, skipping
+2026-11-23 15:25:27 pg запущен (arm64)
+2026-11-23 15:25:28 Запросы ClickBench: heap_serial
+2026-11-23 15:25:30   heap_serial Q1 готов
+2026-11-23 15:25:37   heap_serial Q2 готов
+2026-11-23 15:25:41   heap_serial Q3 готов
+2026-11-23 15:25:43   heap_serial Q4 готов
+2026-11-23 15:25:47   heap_serial Q5 готов
+2026-11-23 15:25:57   heap_serial Q6 готов
+2026-11-23 15:25:59   heap_serial Q7 готов
+2026-11-23 15:26:03   heap_serial Q8 готов
+2026-11-23 15:26:12   heap_serial Q9 готов
+2026-11-23 15:26:22   heap_serial Q10 готов
+2026-11-23 15:26:26   heap_serial Q11 готов
+2026-11-23 15:26:31   heap_serial Q12 готов
+2026-11-23 15:26:36   heap_serial Q13 готов
+2026-11-23 15:26:45   heap_serial Q14 готов
+2026-11-23 15:26:50   heap_serial Q15 готов
+2026-11-23 15:26:54   heap_serial Q16 готов
+2026-11-23 15:27:09   heap_serial Q17 готов
+2026-11-23 15:27:23   heap_serial Q18 готов
+2026-11-23 15:27:37   heap_serial Q19 готов
+2026-11-23 15:27:38   heap_serial Q20 готов
+2026-11-23 15:27:44   heap_serial Q21 готов
+2026-11-23 15:27:50   heap_serial Q22 готов
+2026-11-23 15:27:57   heap_serial Q23 готов
+2026-11-23 15:28:03   heap_serial Q24 готов
+2026-11-23 15:28:08   heap_serial Q25 готов
+2026-11-23 15:28:12   heap_serial Q26 готов
+2026-11-23 15:28:16   heap_serial Q27 готов
+2026-11-23 15:28:23   heap_serial Q28 готов
+2026-11-23 15:30:51   heap_serial Q29 готов
+2026-11-23 15:31:07   heap_serial Q30 готов
+2026-11-23 15:31:13   heap_serial Q31 готов
+2026-11-23 15:31:20   heap_serial Q32 готов
+2026-11-23 15:31:47   heap_serial Q33 готов
+2026-11-23 15:32:07   heap_serial Q34 готов
+2026-11-23 15:32:27   heap_serial Q35 готов
+2026-11-23 15:32:33   heap_serial Q36 готов
+2026-11-23 15:32:34   heap_serial Q37 готов
+2026-11-23 15:32:36   heap_serial Q38 готов
+2026-11-23 15:32:37   heap_serial Q39 готов
+2026-11-23 15:32:39   heap_serial Q40 готов
+2026-11-23 15:32:41   heap_serial Q41 готов
+2026-11-23 15:32:42   heap_serial Q42 готов
+2026-11-23 15:32:44   heap_serial Q43 готов
+2026-11-23 15:32:44 === готово: pg_serial
+2026-11-23 15:33:10 === run_all.sh selftest (ROWS=10000000)
+2026-11-23 15:33:11 selftest: OK
+2026-11-23 15:33:11 === готово: selftest
+2026-11-23 15:33:15 === run_all.sh charts (ROWS=10000000)
+2026-11-23 15:33:15 Графики и сводка
+Графики: results/charts, сводка: results/summary.md
+2026-11-23 15:33:16 === готово: charts

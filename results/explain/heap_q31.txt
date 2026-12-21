@@ -1,0 +1,23 @@
+-- SELECT SearchEngineID, ClientIP, COUNT(*) AS c, SUM(IsRefresh), AVG(ResolutionWidth) FROM hits_heap WHERE SearchPhrase <> '' GROUP BY SearchEngineID, ClientIP ORDER BY c DESC LIMIT 10;
+Limit  (cost=1057926.19..1057926.21 rows=10 width=54) (actual time=1876.811..1876.813 rows=10.00 loops=1)
+  Buffers: shared hit=28804 read=860766
+  ->  Sort  (cost=1057926.19..1059854.86 rows=771470 width=54) (actual time=1762.231..1762.231 rows=10.00 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=28804 read=860766
+        ->  HashAggregate  (cost=1031611.63..1041255.00 rows=771470 width=54) (actual time=1551.728..1731.653 rows=747905.00 loops=1)
+              Group Key: searchengineid, clientip
+              Batches: 1  Memory Usage: 122897kB
+              Buffers: shared hit=28801 read=860766
+              ->  Seq Scan on hits_heap  (cost=0.00..1014437.74 rows=1373911 width=10) (actual time=0.130..1227.885 rows=1374133.00 loops=1)
+                    Filter: (searchphrase <> ''::text)
+                    Rows Removed by Filter: 8625867
+                    Buffers: shared hit=28801 read=860766
+Planning:
+  Buffers: shared hit=265
+Planning Time: 0.920 ms
+JIT:
+  Functions: 12
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 0.643 ms (Deform 0.445 ms), Inlining 22.035 ms, Optimization 48.949 ms, Emission 43.618 ms, Total 115.245 ms
+Execution Time: 1888.666 ms

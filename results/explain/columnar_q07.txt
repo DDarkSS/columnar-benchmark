@@ -1,0 +1,10 @@
+-- SELECT MIN(EventDate), MAX(EventDate) FROM hits_columnar;
+Aggregate  (cost=51289.54..51289.55 rows=1 width=8) (actual time=508.752..508.752 rows=1.00 loops=1)
+  Buffers: shared hit=4972 read=228
+  ->  Custom Scan (ColumnarScan) on hits_columnar  (cost=0.00..1289.54 rows=10000000 width=4) (actual time=0.488..291.818 rows=10000000.00 loops=1)
+        Columnar Projected Columns: eventdate
+        Buffers: shared hit=4972 read=228
+Planning:
+  Buffers: shared hit=580
+Planning Time: 1.417 ms
+Execution Time: 508.772 ms

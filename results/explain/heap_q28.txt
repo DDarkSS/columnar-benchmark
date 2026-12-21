@@ -1,0 +1,44 @@
+-- SELECT CounterID, AVG(length(URL)) AS l, COUNT(*) AS c FROM hits_heap WHERE URL <> '' GROUP BY CounterID HAVING COUNT(*) > 100000 ORDER BY l DESC LIMIT 25;
+Limit  (cost=946805.61..946805.68 rows=25 width=44) (actual time=1569.005..1574.221 rows=12.00 loops=1)
+  Buffers: shared hit=28577 read=865086
+  ->  Sort  (cost=946805.61..946805.68 rows=27 width=44) (actual time=1491.078..1496.294 rows=12.00 loops=1)
+        Sort Key: (avg(length(url))) DESC
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=28577 read=865086
+        ->  Finalize GroupAggregate  (cost=946762.01..946804.97 rows=27 width=44) (actual time=1490.998..1496.267 rows=12.00 loops=1)
+              Group Key: counterid
+              Filter: (count(*) > 100000)
+              Rows Removed by Filter: 100
+              Buffers: shared hit=28574 read=865086
+              ->  Gather Merge  (cost=946762.01..946801.28 rows=328 width=44) (actual time=1490.981..1496.221 rows=280.00 loops=1)
+                    Workers Planned: 4
+                    Workers Launched: 4
+                    Buffers: shared hit=28574 read=865086
+                    ->  Sort  (cost=945761.95..945762.16 rows=82 width=44) (actual time=1481.447..1481.449 rows=56.00 loops=5)
+                          Sort Key: counterid
+                          Sort Method: quicksort  Memory: 29kB
+                          Buffers: shared hit=28574 read=865086
+                          Worker 0:  Sort Method: quicksort  Memory: 29kB
+                          Worker 1:  Sort Method: quicksort  Memory: 28kB
+                          Worker 2:  Sort Method: quicksort  Memory: 28kB
+                          Worker 3:  Sort Method: quicksort  Memory: 29kB
+                          ->  Partial HashAggregate  (cost=945758.52..945759.34 rows=82 width=44) (actual time=1481.417..1481.422 rows=56.00 loops=5)
+                                Group Key: counterid
+                                Batches: 1  Memory Usage: 32kB
+                                Buffers: shared hit=28546 read=865086
+                                Worker 0:  Batches: 1  Memory Usage: 32kB
+                                Worker 1:  Batches: 1  Memory Usage: 32kB
+                                Worker 2:  Batches: 1  Memory Usage: 32kB
+                                Worker 3:  Batches: 1  Memory Usage: 32kB
+                                ->  Parallel Seq Scan on hits_heap  (cost=0.00..920784.68 rows=2497384 width=91) (actual time=77.640..923.482 rows=1999871.20 loops=5)
+                                      Filter: (url <> ''::text)
+                                      Rows Removed by Filter: 129
+                                      Buffers: shared hit=24481 read=865086
+Planning:
+  Buffers: shared hit=258
+Planning Time: 0.903 ms
+JIT:
+  Functions: 60
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 2.344 ms (Deform 1.071 ms), Inlining 132.700 ms, Optimization 139.819 ms, Emission 193.349 ms, Total 468.211 ms
+Execution Time: 1582.991 ms

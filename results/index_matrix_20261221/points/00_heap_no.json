@@ -1,0 +1,372 @@
+[
+ {
+  "ms": 1145.452,
+  "answer": 1638,
+  "access": "Seq Scan",
+  "index": "",
+  "plan": {
+   "Node Type": "Gather",
+   "Parallel Aware": false,
+   "Async Capable": false,
+   "Startup Cost": 1000.0,
+   "Total Cost": 946816.1,
+   "Plan Rows": 1,
+   "Plan Width": 2,
+   "Disabled": false,
+   "Workers Planned": 4,
+   "Single Copy": false,
+   "Plans": [
+    {
+     "Node Type": "Seq Scan",
+     "Parent Relationship": "Outer",
+     "Parallel Aware": true,
+     "Async Capable": false,
+     "Relation Name": "heap",
+     "Alias": "heap",
+     "Startup Cost": 0.0,
+     "Total Cost": 945816.0,
+     "Plan Rows": 1,
+     "Plan Width": 2,
+     "Disabled": false,
+     "Filter": "((counterid = 1483) AND (eventdate = '2013-07-03'::date) AND (userid = '462227739058604703'::bigint) AND (eventtime = '2013-07-03 12:04:40'::timestamp without time zone) AND (watchid = '7261744827666167200'::bigint))"
+    }
+   ]
+  },
+  "key": 1,
+  "config": "heap_no",
+  "seq": 31
+ },
+ {
+  "ms": 879.67,
+  "answer": 1638,
+  "access": "Seq Scan",
+  "index": "",
+  "plan": {
+   "Node Type": "Gather",
+   "Parallel Aware": false,
+   "Async Capable": false,
+   "Startup Cost": 1000.0,
+   "Total Cost": 946816.1,
+   "Plan Rows": 1,
+   "Plan Width": 2,
+   "Disabled": false,
+   "Workers Planned": 4,
+   "Single Copy": false,
+   "Plans": [
+    {
+     "Node Type": "Seq Scan",
+     "Parent Relationship": "Outer",
+     "Parallel Aware": true,
+     "Async Capable": false,
+     "Relation Name": "heap",
+     "Alias": "heap",
+     "Startup Cost": 0.0,
+     "Total Cost": 945816.0,
+     "Plan Rows": 1,
+     "Plan Width": 2,
+     "Disabled": false,
+     "Filter": "((counterid = 38) AND (eventdate = '2013-07-15'::date) AND (userid = '407373203134420190'::bigint) AND (eventtime = '2013-07-14 20:33:50'::timestamp without time zone) AND (watchid = '7135343749797194657'::bigint))"
+    }
+   ]
+  },
+  "key": 2,
+  "config": "heap_no",
+  "seq": 32
+ },
+ {
+  "ms": 863.326,
+  "answer": 1368,
+  "access": "Seq Scan",
+  "index": "",
+  "plan": {
+   "Node Type": "Gather",
+   "Parallel Aware": false,
+   "Async Capable": false,
+   "Startup Cost": 1000.0,
+   "Total Cost": 946816.1,
+   "Plan Rows": 1,
+   "Plan Width": 2,
+   "Disabled": false,
+   "Workers Planned": 4,
+   "Single Copy": false,
+   "Plans": [
+    {
+     "Node Type": "Seq Scan",
+     "Parent Relationship": "Outer",
+     "Parallel Aware": true,
+     "Async Capable": false,
+     "Relation Name": "heap",
+     "Alias": "heap",
+     "Startup Cost": 0.0,
+     "Total Cost": 945816.0,
+     "Plan Rows": 1,
+     "Plan Width": 2,
+     "Disabled": false,
+     "Filter": "((counterid = 3922) AND (eventdate = '2013-07-03'::date) AND (userid = '521201190390550852'::bigint) AND (eventtime = '2013-07-03 11:38:34'::timestamp without time zone) AND (watchid = '7371985155486448964'::bigint))"
+    }
+   ]
+  },
+  "key": 3,
+  "config": "heap_no",
+  "seq": 33
+ },
+ {
+  "ms": 961.283,
+  "answer": 1996,
+  "access": "Seq Scan",
+  "index": "",
+  "plan": {
+   "Node Type": "Gather",
+   "Parallel Aware": false,
+   "Async Capable": false,
+   "Startup Cost": 1000.0,
+   "Total Cost": 946816.1,
+   "Plan Rows": 1,
+   "Plan Width": 2,
+   "Disabled": false,
+   "Workers Planned": 4,
+   "Single Copy": false,
+   "Plans": [
+    {
+     "Node Type": "Seq Scan",
+     "Parent Relationship": "Outer",
+     "Parallel Aware": true,
+     "Async Capable": false,
+     "Relation Name": "heap",
+     "Alias": "heap",
+     "Startup Cost": 0.0,
+     "Total Cost": 945816.0,
+     "Plan Rows": 1,
+     "Plan Width": 2,
+     "Disabled": false,
+     "Filter": "((counterid = 3922) AND (eventdate = '2013-07-31'::date) AND (userid = '813342135943563240'::bigint) AND (eventtime = '2013-07-31 06:26:27'::timestamp without time zone) AND (watchid = '6318713824124856740'::bigint))"
+    }
+   ]
+  },
+  "key": 4,
+  "config": "heap_no",
+  "seq": 34
+ },
+ {
+  "ms": 868.564,
+  "answer": 1917,
+  "access": "Seq Scan",
+  "index": "",
+  "plan": {
+   "Node Type": "Gather",
+   "Parallel Aware": false,
+   "Async Capable": false,
+   "Startup Cost": 1000.0,
+   "Total Cost": 946816.1,
+   "Plan Rows": 1,
+   "Plan Width": 2,
+   "Disabled": false,
+   "Workers Planned": 4,
+   "Single Copy": false,
+   "Plans": [
+    {
+     "Node Type": "Seq Scan",
+     "Parent Relationship": "Outer",
+     "Parallel Aware": true,
+     "Async Capable": false,
+     "Relation Name": "heap",
+     "Alias": "heap",
+     "Startup Cost": 0.0,
+     "Total Cost": 945816.0,
+     "Plan Rows": 1,
+     "Plan Width": 2,
+     "Disabled": false,
+     "Filter": "((counterid = 1095) AND (eventdate = '2013-07-15'::date) AND (userid = '3662702391264327019'::bigint) AND (eventtime = '2013-07-15 00:19:59'::timestamp without time zone) AND (watchid = '7192067342194605403'::bigint))"
+    }
+   ]
+  },
+  "key": 5,
+  "config": "heap_no",
+  "seq": 35
+ },
+ {
+  "ms": 850.856,
+  "answer": 1603,
+  "access": "Seq Scan",
+  "index": "",
+  "plan": {
+   "Node Type": "Gather",
+   "Parallel Aware": false,
+   "Async Capable": false,
+   "Startup Cost": 1000.0,
+   "Total Cost": 946816.1,
+   "Plan Rows": 1,
+   "Plan Width": 2,
+   "Disabled": false,
+   "Workers Planned": 4,
+   "Single Copy": false,
+   "Plans": [
+    {
+     "Node Type": "Seq Scan",
+     "Parent Relationship": "Outer",
+     "Parallel Aware": true,
+     "Async Capable": false,
+     "Relation Name": "heap",
+     "Alias": "heap",
+     "Startup Cost": 0.0,
+     "Total Cost": 945816.0,
+     "Plan Rows": 1,
+     "Plan Width": 2,
+     "Disabled": false,
+     "Filter": "((counterid = 3922) AND (eventdate = '2013-07-31'::date) AND (userid = '795467743916052947'::bigint) AND (eventtime = '2013-07-31 02:26:03'::timestamp without time zone) AND (watchid = '6813101352640612671'::bigint))"
+    }
+   ]
+  },
+  "key": 6,
+  "config": "heap_no",
+  "seq": 36
+ },
+ {
+  "ms": 908.256,
+  "answer": 1750,
+  "access": "Seq Scan",
+  "index": "",
+  "plan": {
+   "Node Type": "Gather",
+   "Parallel Aware": false,
+   "Async Capable": false,
+   "Startup Cost": 1000.0,
+   "Total Cost": 946816.1,
+   "Plan Rows": 1,
+   "Plan Width": 2,
+   "Disabled": false,
+   "Workers Planned": 4,
+   "Single Copy": false,
+   "Plans": [
+    {
+     "Node Type": "Seq Scan",
+     "Parent Relationship": "Outer",
+     "Parallel Aware": true,
+     "Async Capable": false,
+     "Relation Name": "heap",
+     "Alias": "heap",
+     "Startup Cost": 0.0,
+     "Total Cost": 945816.0,
+     "Plan Rows": 1,
+     "Plan Width": 2,
+     "Disabled": false,
+     "Filter": "((counterid = 3922) AND (eventdate = '2013-07-03'::date) AND (userid = '1049616029403844060'::bigint) AND (eventtime = '2013-07-03 14:16:29'::timestamp without time zone) AND (watchid = '8058034075954241268'::bigint))"
+    }
+   ]
+  },
+  "key": 7,
+  "config": "heap_no",
+  "seq": 37
+ },
+ {
+  "ms": 849.435,
+  "answer": 1368,
+  "access": "Seq Scan",
+  "index": "",
+  "plan": {
+   "Node Type": "Gather",
+   "Parallel Aware": false,
+   "Async Capable": false,
+   "Startup Cost": 1000.0,
+   "Total Cost": 946816.1,
+   "Plan Rows": 1,
+   "Plan Width": 2,
+   "Disabled": false,
+   "Workers Planned": 4,
+   "Single Copy": false,
+   "Plans": [
+    {
+     "Node Type": "Seq Scan",
+     "Parent Relationship": "Outer",
+     "Parallel Aware": true,
+     "Async Capable": false,
+     "Relation Name": "heap",
+     "Alias": "heap",
+     "Startup Cost": 0.0,
+     "Total Cost": 945816.0,
+     "Plan Rows": 1,
+     "Plan Width": 2,
+     "Disabled": false,
+     "Filter": "((counterid = 1483) AND (eventdate = '2013-07-15'::date) AND (userid = '5761995949323741341'::bigint) AND (eventtime = '2013-07-15 05:43:15'::timestamp without time zone) AND (watchid = '8705868213344327703'::bigint))"
+    }
+   ]
+  },
+  "key": 8,
+  "config": "heap_no",
+  "seq": 38
+ },
+ {
+  "ms": 836.316,
+  "answer": 1087,
+  "access": "Seq Scan",
+  "index": "",
+  "plan": {
+   "Node Type": "Gather",
+   "Parallel Aware": false,
+   "Async Capable": false,
+   "Startup Cost": 1000.0,
+   "Total Cost": 946816.1,
+   "Plan Rows": 1,
+   "Plan Width": 2,
+   "Disabled": false,
+   "Workers Planned": 4,
+   "Single Copy": false,
+   "Plans": [
+    {
+     "Node Type": "Seq Scan",
+     "Parent Relationship": "Outer",
+     "Parallel Aware": true,
+     "Async Capable": false,
+     "Relation Name": "heap",
+     "Alias": "heap",
+     "Startup Cost": 0.0,
+     "Total Cost": 945816.0,
+     "Plan Rows": 1,
+     "Plan Width": 2,
+     "Disabled": false,
+     "Filter": "((counterid = 62) AND (eventdate = '2013-07-15'::date) AND (userid = '399536398131432918'::bigint) AND (eventtime = '2013-07-15 06:25:32'::timestamp without time zone) AND (watchid = '6233931618626267542'::bigint))"
+    }
+   ]
+  },
+  "key": 9,
+  "config": "heap_no",
+  "seq": 39
+ },
+ {
+  "ms": 1060.814,
+  "answer": 0,
+  "access": "Seq Scan",
+  "index": "",
+  "plan": {
+   "Node Type": "Gather",
+   "Parallel Aware": false,
+   "Async Capable": false,
+   "Startup Cost": 1000.0,
+   "Total Cost": 946816.1,
+   "Plan Rows": 1,
+   "Plan Width": 2,
+   "Disabled": false,
+   "Workers Planned": 4,
+   "Single Copy": false,
+   "Plans": [
+    {
+     "Node Type": "Seq Scan",
+     "Parent Relationship": "Outer",
+     "Parallel Aware": true,
+     "Async Capable": false,
+     "Relation Name": "heap",
+     "Alias": "heap",
+     "Startup Cost": 0.0,
+     "Total Cost": 945816.0,
+     "Plan Rows": 1,
+     "Plan Width": 2,
+     "Disabled": false,
+     "Filter": "((counterid = 515) AND (eventdate = '2013-07-15'::date) AND (userid = '280943489375984196'::bigint) AND (eventtime = '2013-07-15 07:09:31'::timestamp without time zone) AND (watchid = '7889268654001367094'::bigint))"
+    }
+   ]
+  },
+  "key": 10,
+  "config": "heap_no",
+  "seq": 40
+ }
+]

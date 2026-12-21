@@ -1,0 +1,44 @@
+-- SELECT REGEXP_REPLACE(Referer, '^https?://(?:www\.)?([^/]+)/.*$', '\1') AS k, AVG(length(Referer)) AS l, COUNT(*) AS c, MIN(Referer) FROM hits_heap WHERE Referer <> '' GROUP BY k HAVING COUNT(*) > 100000 ORDER BY l DESC LIMIT 25;
+Limit  (cost=985835.43..985835.49 rows=25 width=104) (actual time=19474.551..19478.287 rows=15.00 loops=1)
+  Buffers: shared hit=65509 read=864407
+  ->  Sort  (cost=985835.43..985876.81 rows=16554 width=104) (actual time=19399.605..19403.341 rows=15.00 loops=1)
+        Sort Key: (avg(length(referer))) DESC
+        Sort Method: quicksort  Memory: 27kB
+        Buffers: shared hit=65509 read=864407
+        ->  Finalize GroupAggregate  (cost=958810.44..985368.28 rows=16554 width=104) (actual time=19167.136..19403.306 rows=15.00 loops=1)
+              Group Key: (regexp_replace(referer, '^https?://(?:www\.)?([^/]+)/.*$'::text, '\1'::text))
+              Filter: (count(*) > 100000)
+              Rows Removed by Filter: 403644
+              Buffers: shared hit=65506 read=864407
+              ->  Gather Merge  (cost=958810.44..982595.49 rows=198648 width=104) (actual time=19164.772..19296.447 rows=498893.00 loops=1)
+                    Workers Planned: 4
+                    Workers Launched: 4
+                    Buffers: shared hit=64963 read=864407
+                    ->  Sort  (cost=957810.38..957934.54 rows=49662 width=104) (actual time=19148.133..19151.253 rows=99778.60 loops=5)
+                          Sort Key: (regexp_replace(referer, '^https?://(?:www\.)?([^/]+)/.*$'::text, '\1'::text))
+                          Sort Method: quicksort  Memory: 36766kB
+                          Buffers: shared hit=64963 read=864407
+                          Worker 0:  Sort Method: quicksort  Memory: 35855kB
+                          Worker 1:  Sort Method: quicksort  Memory: 34178kB
+                          Worker 2:  Sort Method: quicksort  Memory: 33870kB
+                          Worker 3:  Sort Method: quicksort  Memory: 33216kB
+                          ->  Partial HashAggregate  (cost=953316.01..953936.78 rows=49662 width=104) (actual time=18956.816..18979.000 rows=99778.60 loops=5)
+                                Group Key: regexp_replace(referer, '^https?://(?:www\.)?([^/]+)/.*$'::text, '\1'::text)
+                                Batches: 1  Memory Usage: 53265kB
+                                Buffers: shared hit=64931 read=864407
+                                Worker 0:  Batches: 1  Memory Usage: 53265kB
+                                Worker 1:  Batches: 1  Memory Usage: 51217kB
+                                Worker 2:  Batches: 1  Memory Usage: 51217kB
+                                Worker 3:  Batches: 1  Memory Usage: 51217kB
+                                ->  Parallel Seq Scan on hits_heap  (cost=0.00..926206.57 rows=2168755 width=116) (actual time=52.910..18259.827 rows=1736584.60 loops=5)
+                                      Filter: (referer <> ''::text)
+                                      Rows Removed by Filter: 263415
+                                      Buffers: shared hit=40348 read=864407
+Planning:
+  Buffers: shared hit=262
+Planning Time: 0.843 ms
+JIT:
+  Functions: 60
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 2.151 ms (Deform 0.739 ms), Inlining 112.532 ms, Optimization 111.754 ms, Emission 114.637 ms, Total 341.074 ms
+Execution Time: 19487.150 ms

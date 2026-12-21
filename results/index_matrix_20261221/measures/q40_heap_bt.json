@@ -1,0 +1,171 @@
+{
+  "q": 40,
+  "config": "heap_bt",
+  "query": "SELECT TraficSourceID, SearchEngineID, AdvEngineID, CASE WHEN (SearchEngineID = 0 AND AdvEngineID = 0) THEN Referer ELSE '' END AS Src, URL AS Dst, COUNT(*) AS PageViews FROM bench_idx_20261221.heap WHERE CounterID = 62 AND EventDate >= '2013-07-01' AND EventDate <= '2013-07-31' AND IsRefresh = 0 GROUP BY TraficSourceID, SearchEngineID, AdvEngineID, Src, Dst ORDER BY PageViews DESC LIMIT 10 OFFSET 1000;",
+  "plan": {
+    "Plan": {
+      "Node Type": "Limit",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 872081.07,
+      "Total Cost": 872081.1,
+      "Plan Rows": 10,
+      "Plan Width": 133,
+      "Actual Rows": 10.0,
+      "Actual Loops": 1,
+      "Disabled": false,
+      "Shared Hit Blocks": 54620,
+      "Shared Read Blocks": 54,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0,
+      "Plans": [
+        {
+          "Node Type": "Sort",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 872078.57,
+          "Total Cost": 873004.79,
+          "Plan Rows": 370488,
+          "Plan Width": 133,
+          "Actual Rows": 1010.0,
+          "Actual Loops": 1,
+          "Disabled": false,
+          "Sort Key": [
+            "(count(*)) DESC"
+          ],
+          "Sort Method": "top-N heapsort",
+          "Sort Space Used": 324,
+          "Sort Space Type": "Memory",
+          "Shared Hit Blocks": 54620,
+          "Shared Read Blocks": 54,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Aggregate",
+              "Strategy": "Hashed",
+              "Partial Mode": "Simple",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 846181.2,
+              "Total Cost": 851738.52,
+              "Plan Rows": 370488,
+              "Plan Width": 133,
+              "Actual Rows": 354662.0,
+              "Actual Loops": 1,
+              "Disabled": false,
+              "Group Key": [
+                "traficsourceid",
+                "searchengineid",
+                "advengineid",
+                "CASE WHEN ((searchengineid = 0) AND (advengineid = 0)) THEN referer ELSE ''::text END",
+                "url"
+              ],
+              "Planned Partitions": 0,
+              "HashAgg Batches": 1,
+              "Peak Memory Usage": 102433,
+              "Disk Usage": 0,
+              "Shared Hit Blocks": 54617,
+              "Shared Read Blocks": 54,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Plans": [
+                {
+                  "Node Type": "Index Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Scan Direction": "Forward",
+                  "Index Name": "heap_key",
+                  "Relation Name": "heap",
+                  "Alias": "heap",
+                  "Startup Cost": 0.56,
+                  "Total Cost": 839397.24,
+                  "Plan Rows": 452264,
+                  "Plan Width": 125,
+                  "Actual Rows": 600288.0,
+                  "Actual Loops": 1,
+                  "Disabled": false,
+                  "Index Cond": "((counterid = 62) AND (eventdate >= '2013-07-01'::date) AND (eventdate <= '2013-07-31'::date))",
+                  "Rows Removed by Index Recheck": 0,
+                  "Filter": "(isrefresh = 0)",
+                  "Rows Removed by Filter": 13202,
+                  "Index Searches": 1,
+                  "Shared Hit Blocks": 53661,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Planning": {
+      "Shared Hit Blocks": 255,
+      "Shared Read Blocks": 2,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    },
+    "Planning Time": 0.622,
+    "Triggers": [],
+    "JIT": {
+      "Functions": 15,
+      "Options": {
+        "Inlining": true,
+        "Optimization": true,
+        "Expressions": true,
+        "Deforming": true
+      }
+    },
+    "Execution Time": 378.944
+  },
+  "rows": [
+    10,
+    10
+  ],
+  "index": [
+    "heap_key"
+  ],
+  "samples_ms": [
+    320.637,
+    324.517
+  ],
+  "checks": null,
+  "seq": 161,
+  "start": "2026-12-21T10:41:52+03:00",
+  "end": "2026-12-21T10:41:53+03:00"
+}

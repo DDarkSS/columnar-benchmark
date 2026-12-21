@@ -1,0 +1,36 @@
+-- SELECT URLHash, EventDate, COUNT(*) AS PageViews FROM hits_heap WHERE CounterID = 62 AND EventDate >= '2013-07-01' AND EventDate <= '2013-07-31' AND IsRefresh = 0 AND TraficSourceID IN (-1, 6) AND RefererHash = 3594120000172545465 GROUP BY URLHash, EventDate ORDER BY PageViews DESC LIMIT 10 OFFSET 100;
+Limit  (cost=863617.15..863617.17 rows=10 width=20) (actual time=221.911..236.022 rows=10.00 loops=1)
+  Buffers: shared hit=54748
+  ->  Sort  (cost=863616.90..863622.91 rows=2403 width=20) (actual time=126.530..140.643 rows=110.00 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 35kB
+        Buffers: shared hit=54748
+        ->  GroupAggregate  (cost=863193.25..863523.41 rows=2403 width=20) (actual time=117.657..139.414 rows=34517.00 loops=1)
+              Group Key: urlhash, eventdate
+              Buffers: shared hit=54748
+              ->  Gather Merge  (cost=863193.25..863481.33 rows=2406 width=12) (actual time=117.641..136.049 rows=74905.00 loops=1)
+                    Workers Planned: 4
+                    Workers Launched: 4
+                    Buffers: shared hit=54748
+                    ->  Sort  (cost=862193.19..862194.70 rows=602 width=12) (actual time=105.520..105.819 rows=14981.00 loops=5)
+                          Sort Key: urlhash, eventdate
+                          Sort Method: quicksort  Memory: 3330kB
+                          Buffers: shared hit=54748
+                          Worker 0:  Sort Method: quicksort  Memory: 213kB
+                          Worker 1:  Sort Method: quicksort  Memory: 346kB
+                          Worker 2:  Sort Method: quicksort  Memory: 343kB
+                          Worker 3:  Sort Method: quicksort  Memory: 223kB
+                          ->  Parallel Index Scan using hits_heap_pkey on hits_heap  (cost=0.56..862165.40 rows=602 width=12) (actual time=74.808..104.236 rows=14981.00 loops=5)
+                                Index Cond: ((counterid = 62) AND (eventdate >= '2013-07-01'::date) AND (eventdate <= '2013-07-31'::date))
+                                Filter: ((traficsourceid = ANY ('{-1,6}'::integer[])) AND (isrefresh = 0) AND (refererhash = '3594120000172545465'::bigint))
+                                Rows Removed by Filter: 107717
+                                Index Searches: 1
+                                Buffers: shared hit=54684
+Planning:
+  Buffers: shared hit=287
+Planning Time: 0.885 ms
+JIT:
+  Functions: 35
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 3.823 ms (Deform 3.017 ms), Inlining 82.588 ms, Optimization 201.605 ms, Emission 185.009 ms, Total 473.025 ms
+Execution Time: 244.420 ms

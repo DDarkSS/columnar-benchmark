@@ -1,0 +1,66 @@
+{
+  "q": 20,
+  "config": "col_bt",
+  "query": "SELECT UserID FROM bench_idx_20261221.col WHERE UserID = 435090932899640449;",
+  "plan": {
+    "Plan": {
+      "Node Type": "Custom Scan",
+      "Custom Plan Provider": "ColumnarScan",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Relation Name": "col",
+      "Alias": "col",
+      "Startup Cost": 0.0,
+      "Total Cost": 1289.54,
+      "Plan Rows": 45,
+      "Plan Width": 8,
+      "Actual Rows": 0.0,
+      "Actual Loops": 1,
+      "Disabled": false,
+      "Filter": "(userid = '435090932899640449'::bigint)",
+      "Rows Removed by Filter": 10000000,
+      "Columnar Projected Columns": "userid",
+      "Shared Hit Blocks": 6696,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    },
+    "Planning": {
+      "Shared Hit Blocks": 554,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    },
+    "Planning Time": 1.459,
+    "Triggers": [],
+    "Execution Time": 223.535
+  },
+  "rows": [
+    0,
+    0
+  ],
+  "index": [],
+  "samples_ms": [
+    216.388,
+    217.945
+  ],
+  "checks": [
+    "",
+    ""
+  ],
+  "seq": 3,
+  "start": "2026-12-21T10:19:57+03:00",
+  "end": "2026-12-21T10:19:58+03:00"
+}

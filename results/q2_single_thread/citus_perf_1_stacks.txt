@@ -1,0 +1,1619 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 4K of event 'cpu-clock:u'
+# Event count (approx.): 5361700176
+#
+# Children      Self  Command   Shared Object         Symbol                                   
+# ........  ........  ........  ....................  .........................................
+#
+   100.00%     0.00%  postgres  [unknown]             [.] 0000000000000000
+            |
+            ---0
+               0xffffa97e7df8
+               main
+               PostmasterMain
+               ServerLoop.isra.0
+               postmaster_child_launch
+               check_log_connections
+               PostgresMain
+               exec_simple_query
+               |          
+                --99.93%--PortalRun
+                          PortalRunSelect
+                          CitusExecutorRun
+                          standard_ExecutorRun
+                          |          
+                           --99.91%--ExecAgg
+                                     |          
+                                      --99.18%--fetch_input_tuple
+                                                |          
+                                                 --99.00%--ExecScan
+                                                           |          
+                                                           |--63.94%--ColumnarScanNext
+                                                           |          |          
+                                                           |           --58.59%--columnar_getnextslot
+                                                           |                     |          
+                                                           |                     |--42.44%--ColumnarReadNextRow
+                                                           |                     |          |          
+                                                           |                     |          |--15.24%--ReadChunkGroupNextRow.part.0
+                                                           |                     |          |          |          
+                                                           |                     |          |           --2.50%--memset
+                                                           |                     |          |          
+                                                           |                     |          |--12.35%--BeginChunkGroupRead
+                                                           |                     |          |          |          
+                                                           |                     |          |           --2.80%--DecompressBuffer
+                                                           |                     |          |                     |          
+                                                           |                     |          |                      --2.64%--ZSTD_decompress
+                                                           |                     |          |                                |          
+                                                           |                     |          |                                 --2.33%--0xffffa973ff08
+                                                           |                     |          |          
+                                                           |                     |           --6.33%--BeginStripeRead
+                                                           |                     |                     |          
+                                                           |                     |                      --5.91%--ReadStripeSkipList
+                                                           |                     |                                |          
+                                                           |                     |                                |--2.12%--systable_getnext
+                                                           |                     |                                |          |          
+                                                           |                     |                                |           --1.98%--index_getnext_slot
+                                                           |                     |                                |                     |          
+                                                           |                     |                                |                      --1.33%--index_fetch_heap
+                                                           |                     |                                |                                |          
+                                                           |                     |                                |                                 --1.26%--heapam_index_fetch_tuple
+                                                           |                     |                                |          
+                                                           |                     |                                |--1.54%--heap_deform_tuple
+                                                           |                     |                                |          
+                                                           |                     |                                 --1.03%--ByteaToDatum
+                                                           |                     |          
+                                                           |                     |--4.41%--row_number_to_tid
+                                                           |                     |          
+                                                           |                     |--1.98%--tts_virtual_clear
+                                                           |                     |          
+                                                           |                     |--1.89%--ExecStoreVirtualTuple@plt
+                                                           |                     |          
+                                                           |                      --1.54%--ExecStoreVirtualTuple
+                                                           |          
+                                                           |--25.56%--ExecInterpExpr
+                                                           |          |          
+                                                           |           --1.66%--int24ne
+                                                           |          
+                                                           |--2.96%--MemoryContextReset
+                                                           |          
+                                                            --1.38%--columnar_getnextslot
+
+   100.00%     0.00%  postgres  ld-musl-aarch64.so.1  [.] 0x0000ffffa97e7df8
+            |
+            ---0xffffa97e7df8
+               main
+               PostmasterMain
+               ServerLoop.isra.0
+               postmaster_child_launch
+               check_log_connections
+               PostgresMain
+               exec_simple_query
+               |          
+                --99.93%--PortalRun
+                          PortalRunSelect
+                          CitusExecutorRun
+                          standard_ExecutorRun
+                          |          
+                           --99.91%--ExecAgg
+                                     |          
+                                      --99.18%--fetch_input_tuple
+                                                |          
+                                                 --99.00%--ExecScan
+                                                           |          
+                                                           |--63.94%--ColumnarScanNext
+                                                           |          |          
+                                                           |           --58.59%--columnar_getnextslot
+                                                           |                     |          
+                                                           |                     |--42.44%--ColumnarReadNextRow
+                                                           |                     |          |          
+                                                           |                     |          |--15.24%--ReadChunkGroupNextRow.part.0
+                                                           |                     |          |          |          
+                                                           |                     |          |           --2.50%--memset
+                                                           |                     |          |          
+                                                           |                     |          |--12.35%--BeginChunkGroupRead
+                                                           |                     |          |          |          
+                                                           |                     |          |           --2.80%--DecompressBuffer
+                                                           |                     |          |                     |          
+                                                           |                     |          |                      --2.64%--ZSTD_decompress
+                                                           |                     |          |                                |          
+                                                           |                     |          |                                 --2.33%--0xffffa973ff08
+                                                           |                     |          |          
+                                                           |                     |           --6.33%--BeginStripeRead
+                                                           |                     |                     |          
+                                                           |                     |                      --5.91%--ReadStripeSkipList
+                                                           |                     |                                |          
+                                                           |                     |                                |--2.12%--systable_getnext
+                                                           |                     |                                |          |          
+                                                           |                     |                                |           --1.98%--index_getnext_slot
+                                                           |                     |                                |                     |          
+                                                           |                     |                                |                      --1.33%--index_fetch_heap
+                                                           |                     |                                |                                |          
+                                                           |                     |                                |                                 --1.26%--heapam_index_fetch_tuple
+                                                           |                     |                                |          
+                                                           |                     |                                |--1.54%--heap_deform_tuple
+                                                           |                     |                                |          
+                                                           |                     |                                 --1.03%--ByteaToDatum
+                                                           |                     |          
+                                                           |                     |--4.41%--row_number_to_tid
+                                                           |                     |          
+                                                           |                     |--1.98%--tts_virtual_clear
+                                                           |                     |          
+                                                           |                     |--1.89%--ExecStoreVirtualTuple@plt
+                                                           |                     |          
+                                                           |                      --1.54%--ExecStoreVirtualTuple
+                                                           |          
+                                                           |--25.56%--ExecInterpExpr
+                                                           |          |          
+                                                           |           --1.66%--int24ne
+                                                           |          
+                                                           |--2.96%--MemoryContextReset
+                                                           |          
+                                                            --1.38%--columnar_getnextslot
+
+   100.00%     0.00%  postgres  postgres              [.] main
+            |
+            ---main
+               PostmasterMain
+               ServerLoop.isra.0
+               postmaster_child_launch
+               check_log_connections
+               PostgresMain
+               exec_simple_query
+               |          
+                --99.93%--PortalRun
+                          PortalRunSelect
+                          CitusExecutorRun
+                          standard_ExecutorRun
+                          |          
+                           --99.91%--ExecAgg
+                                     |          
+                                      --99.18%--fetch_input_tuple
+                                                |          
+                                                 --99.00%--ExecScan
+                                                           |          
+                                                           |--63.94%--ColumnarScanNext
+                                                           |          |          
+                                                           |           --58.59%--columnar_getnextslot
+                                                           |                     |          
+                                                           |                     |--42.44%--ColumnarReadNextRow
+                                                           |                     |          |          
+                                                           |                     |          |--15.24%--ReadChunkGroupNextRow.part.0
+                                                           |                     |          |          |          
+                                                           |                     |          |           --2.50%--memset
+                                                           |                     |          |          
+                                                           |                     |          |--12.35%--BeginChunkGroupRead
+                                                           |                     |          |          |          
+                                                           |                     |          |           --2.80%--DecompressBuffer
+                                                           |                     |          |                     |          
+                                                           |                     |          |                      --2.64%--ZSTD_decompress
+                                                           |                     |          |                                |          
+                                                           |                     |          |                                 --2.33%--0xffffa973ff08
+                                                           |                     |          |          
+                                                           |                     |           --6.33%--BeginStripeRead
+                                                           |                     |                     |          
+                                                           |                     |                      --5.91%--ReadStripeSkipList
+                                                           |                     |                                |          
+                                                           |                     |                                |--2.12%--systable_getnext
+                                                           |                     |                                |          |          
+                                                           |                     |                                |           --1.98%--index_getnext_slot
+                                                           |                     |                                |                     |          
+                                                           |                     |                                |                      --1.33%--index_fetch_heap
+                                                           |                     |                                |                                |          
+                                                           |                     |                                |                                 --1.26%--heapam_index_fetch_tuple
+                                                           |                     |                                |          
+                                                           |                     |                                |--1.54%--heap_deform_tuple
+                                                           |                     |                                |          
+                                                           |                     |                                 --1.03%--ByteaToDatum
+                                                           |                     |          
+                                                           |                     |--4.41%--row_number_to_tid
+                                                           |                     |          
+                                                           |                     |--1.98%--tts_virtual_clear
+                                                           |                     |          
+                                                           |                     |--1.89%--ExecStoreVirtualTuple@plt
+                                                           |                     |          
+                                                           |                      --1.54%--ExecStoreVirtualTuple
+                                                           |          
+                                                           |--25.56%--ExecInterpExpr
+                                                           |          |          
+                                                           |           --1.66%--int24ne
+                                                           |          
+                                                           |--2.96%--MemoryContextReset
+                                                           |          
+                                                            --1.38%--columnar_getnextslot
+
+   100.00%     0.00%  postgres  postgres              [.] PostmasterMain
+            |
+            ---PostmasterMain
+               ServerLoop.isra.0
+               postmaster_child_launch
+               check_log_connections
+               PostgresMain
+               exec_simple_query
+               |          
+                --99.93%--PortalRun
+                          PortalRunSelect
+                          CitusExecutorRun
+                          standard_ExecutorRun
+                          |          
+                           --99.91%--ExecAgg
+                                     |          
+                                      --99.18%--fetch_input_tuple
+                                                |          
+                                                 --99.00%--ExecScan
+                                                           |          
+                                                           |--63.94%--ColumnarScanNext
+                                                           |          |          
+                                                           |           --58.59%--columnar_getnextslot
+                                                           |                     |          
+                                                           |                     |--42.44%--ColumnarReadNextRow
+                                                           |                     |          |          
+                                                           |                     |          |--15.24%--ReadChunkGroupNextRow.part.0
+                                                           |                     |          |          |          
+                                                           |                     |          |           --2.50%--memset
+                                                           |                     |          |          
+                                                           |                     |          |--12.35%--BeginChunkGroupRead
+                                                           |                     |          |          |          
+                                                           |                     |          |           --2.80%--DecompressBuffer
+                                                           |                     |          |                     |          
+                                                           |                     |          |                      --2.64%--ZSTD_decompress
+                                                           |                     |          |                                |          
+                                                           |                     |          |                                 --2.33%--0xffffa973ff08
+                                                           |                     |          |          
+                                                           |                     |           --6.33%--BeginStripeRead
+                                                           |                     |                     |          
+                                                           |                     |                      --5.91%--ReadStripeSkipList
+                                                           |                     |                                |          
+                                                           |                     |                                |--2.12%--systable_getnext
+                                                           |                     |                                |          |          
+                                                           |                     |                                |           --1.98%--index_getnext_slot
+                                                           |                     |                                |                     |          
+                                                           |                     |                                |                      --1.33%--index_fetch_heap
+                                                           |                     |                                |                                |          
+                                                           |                     |                                |                                 --1.26%--heapam_index_fetch_tuple
+                                                           |                     |                                |          
+                                                           |                     |                                |--1.54%--heap_deform_tuple
+                                                           |                     |                                |          
+                                                           |                     |                                 --1.03%--ByteaToDatum
+                                                           |                     |          
+                                                           |                     |--4.41%--row_number_to_tid
+                                                           |                     |          
+                                                           |                     |--1.98%--tts_virtual_clear
+                                                           |                     |          
+                                                           |                     |--1.89%--ExecStoreVirtualTuple@plt
+                                                           |                     |          
+                                                           |                      --1.54%--ExecStoreVirtualTuple
+                                                           |          
+                                                           |--25.56%--ExecInterpExpr
+                                                           |          |          
+                                                           |           --1.66%--int24ne
+                                                           |          
+                                                           |--2.96%--MemoryContextReset
+                                                           |          
+                                                            --1.38%--columnar_getnextslot
+
+   100.00%     0.00%  postgres  postgres              [.] ServerLoop.isra.0
+            |
+            ---ServerLoop.isra.0
+               postmaster_child_launch
+               check_log_connections
+               PostgresMain
+               exec_simple_query
+               |          
+                --99.93%--PortalRun
+                          PortalRunSelect
+                          CitusExecutorRun
+                          standard_ExecutorRun
+                          |          
+                           --99.91%--ExecAgg
+                                     |          
+                                      --99.18%--fetch_input_tuple
+                                                |          
+                                                 --99.00%--ExecScan
+                                                           |          
+                                                           |--63.94%--ColumnarScanNext
+                                                           |          |          
+                                                           |           --58.59%--columnar_getnextslot
+                                                           |                     |          
+                                                           |                     |--42.44%--ColumnarReadNextRow
+                                                           |                     |          |          
+                                                           |                     |          |--15.24%--ReadChunkGroupNextRow.part.0
+                                                           |                     |          |          |          
+                                                           |                     |          |           --2.50%--memset
+                                                           |                     |          |          
+                                                           |                     |          |--12.35%--BeginChunkGroupRead
+                                                           |                     |          |          |          
+                                                           |                     |          |           --2.80%--DecompressBuffer
+                                                           |                     |          |                     |          
+                                                           |                     |          |                      --2.64%--ZSTD_decompress
+                                                           |                     |          |                                |          
+                                                           |                     |          |                                 --2.33%--0xffffa973ff08
+                                                           |                     |          |          
+                                                           |                     |           --6.33%--BeginStripeRead
+                                                           |                     |                     |          
+                                                           |                     |                      --5.91%--ReadStripeSkipList
+                                                           |                     |                                |          
+                                                           |                     |                                |--2.12%--systable_getnext
+                                                           |                     |                                |          |          
+                                                           |                     |                                |           --1.98%--index_getnext_slot
+                                                           |                     |                                |                     |          
+                                                           |                     |                                |                      --1.33%--index_fetch_heap
+                                                           |                     |                                |                                |          
+                                                           |                     |                                |                                 --1.26%--heapam_index_fetch_tuple
+                                                           |                     |                                |          
+                                                           |                     |                                |--1.54%--heap_deform_tuple
+                                                           |                     |                                |          
+                                                           |                     |                                 --1.03%--ByteaToDatum
+                                                           |                     |          
+                                                           |                     |--4.41%--row_number_to_tid
+                                                           |                     |          
+                                                           |                     |--1.98%--tts_virtual_clear
+                                                           |                     |          
+                                                           |                     |--1.89%--ExecStoreVirtualTuple@plt
+                                                           |                     |          
+                                                           |                      --1.54%--ExecStoreVirtualTuple
+                                                           |          
+                                                           |--25.56%--ExecInterpExpr
+                                                           |          |          
+                                                           |           --1.66%--int24ne
+                                                           |          
+                                                           |--2.96%--MemoryContextReset
+                                                           |          
+                                                            --1.38%--columnar_getnextslot
+
+   100.00%     0.00%  postgres  postgres              [.] postmaster_child_launch
+            |
+            ---postmaster_child_launch
+               check_log_connections
+               PostgresMain
+               exec_simple_query
+               |          
+                --99.93%--PortalRun
+                          PortalRunSelect
+                          CitusExecutorRun
+                          standard_ExecutorRun
+                          |          
+                           --99.91%--ExecAgg
+                                     |          
+                                      --99.18%--fetch_input_tuple
+                                                |          
+                                                 --99.00%--ExecScan
+                                                           |          
+                                                           |--63.94%--ColumnarScanNext
+                                                           |          |          
+                                                           |           --58.59%--columnar_getnextslot
+                                                           |                     |          
+                                                           |                     |--42.44%--ColumnarReadNextRow
+                                                           |                     |          |          
+                                                           |                     |          |--15.24%--ReadChunkGroupNextRow.part.0
+                                                           |                     |          |          |          
+                                                           |                     |          |           --2.50%--memset
+                                                           |                     |          |          
+                                                           |                     |          |--12.35%--BeginChunkGroupRead
+                                                           |                     |          |          |          
+                                                           |                     |          |           --2.80%--DecompressBuffer
+                                                           |                     |          |                     |          
+                                                           |                     |          |                      --2.64%--ZSTD_decompress
+                                                           |                     |          |                                |          
+                                                           |                     |          |                                 --2.33%--0xffffa973ff08
+                                                           |                     |          |          
+                                                           |                     |           --6.33%--BeginStripeRead
+                                                           |                     |                     |          
+                                                           |                     |                      --5.91%--ReadStripeSkipList
+                                                           |                     |                                |          
+                                                           |                     |                                |--2.12%--systable_getnext
+                                                           |                     |                                |          |          
+                                                           |                     |                                |           --1.98%--index_getnext_slot
+                                                           |                     |                                |                     |          
+                                                           |                     |                                |                      --1.33%--index_fetch_heap
+                                                           |                     |                                |                                |          
+                                                           |                     |                                |                                 --1.26%--heapam_index_fetch_tuple
+                                                           |                     |                                |          
+                                                           |                     |                                |--1.54%--heap_deform_tuple
+                                                           |                     |                                |          
+                                                           |                     |                                 --1.03%--ByteaToDatum
+                                                           |                     |          
+                                                           |                     |--4.41%--row_number_to_tid
+                                                           |                     |          
+                                                           |                     |--1.98%--tts_virtual_clear
+                                                           |                     |          
+                                                           |                     |--1.89%--ExecStoreVirtualTuple@plt
+                                                           |                     |          
+                                                           |                      --1.54%--ExecStoreVirtualTuple
+                                                           |          
+                                                           |--25.56%--ExecInterpExpr
+                                                           |          |          
+                                                           |           --1.66%--int24ne
+                                                           |          
+                                                           |--2.96%--MemoryContextReset
+                                                           |          
+                                                            --1.38%--columnar_getnextslot
+
+   100.00%     0.00%  postgres  postgres              [.] check_log_connections
+            |
+            ---check_log_connections
+               PostgresMain
+               exec_simple_query
+               |          
+                --99.93%--PortalRun
+                          PortalRunSelect
+                          CitusExecutorRun
+                          standard_ExecutorRun
+                          |          
+                           --99.91%--ExecAgg
+                                     |          
+                                      --99.18%--fetch_input_tuple
+                                                |          
+                                                 --99.00%--ExecScan
+                                                           |          
+                                                           |--63.94%--ColumnarScanNext
+                                                           |          |          
+                                                           |           --58.59%--columnar_getnextslot
+                                                           |                     |          
+                                                           |                     |--42.44%--ColumnarReadNextRow
+                                                           |                     |          |          
+                                                           |                     |          |--15.24%--ReadChunkGroupNextRow.part.0
+                                                           |                     |          |          |          
+                                                           |                     |          |           --2.50%--memset
+                                                           |                     |          |          
+                                                           |                     |          |--12.35%--BeginChunkGroupRead
+                                                           |                     |          |          |          
+                                                           |                     |          |           --2.80%--DecompressBuffer
+                                                           |                     |          |                     |          
+                                                           |                     |          |                      --2.64%--ZSTD_decompress
+                                                           |                     |          |                                |          
+                                                           |                     |          |                                 --2.33%--0xffffa973ff08
+                                                           |                     |          |          
+                                                           |                     |           --6.33%--BeginStripeRead
+                                                           |                     |                     |          
+                                                           |                     |                      --5.91%--ReadStripeSkipList
+                                                           |                     |                                |          
+                                                           |                     |                                |--2.12%--systable_getnext
+                                                           |                     |                                |          |          
+                                                           |                     |                                |           --1.98%--index_getnext_slot
+                                                           |                     |                                |                     |          
+                                                           |                     |                                |                      --1.33%--index_fetch_heap
+                                                           |                     |                                |                                |          
+                                                           |                     |                                |                                 --1.26%--heapam_index_fetch_tuple
+                                                           |                     |                                |          
+                                                           |                     |                                |--1.54%--heap_deform_tuple
+                                                           |                     |                                |          
+                                                           |                     |                                 --1.03%--ByteaToDatum
+                                                           |                     |          
+                                                           |                     |--4.41%--row_number_to_tid
+                                                           |                     |          
+                                                           |                     |--1.98%--tts_virtual_clear
+                                                           |                     |          
+                                                           |                     |--1.89%--ExecStoreVirtualTuple@plt
+                                                           |                     |          
+                                                           |                      --1.54%--ExecStoreVirtualTuple
+                                                           |          
+                                                           |--25.56%--ExecInterpExpr
+                                                           |          |          
+                                                           |           --1.66%--int24ne
+                                                           |          
+                                                           |--2.96%--MemoryContextReset
+                                                           |          
+                                                            --1.38%--columnar_getnextslot
+
+   100.00%     0.00%  postgres  postgres              [.] PostgresMain
+            |
+            ---PostgresMain
+               exec_simple_query
+               |          
+                --99.93%--PortalRun
+                          PortalRunSelect
+                          CitusExecutorRun
+                          standard_ExecutorRun
+                          |          
+                           --99.91%--ExecAgg
+                                     |          
+                                      --99.18%--fetch_input_tuple
+                                                |          
+                                                 --99.00%--ExecScan
+                                                           |          
+                                                           |--63.94%--ColumnarScanNext
+                                                           |          |          
+                                                           |           --58.59%--columnar_getnextslot
+                                                           |                     |          
+                                                           |                     |--42.44%--ColumnarReadNextRow
+                                                           |                     |          |          
+                                                           |                     |          |--15.24%--ReadChunkGroupNextRow.part.0
+                                                           |                     |          |          |          
+                                                           |                     |          |           --2.50%--memset
+                                                           |                     |          |          
+                                                           |                     |          |--12.35%--BeginChunkGroupRead
+                                                           |                     |          |          |          
+                                                           |                     |          |           --2.80%--DecompressBuffer
+                                                           |                     |          |                     |          
+                                                           |                     |          |                      --2.64%--ZSTD_decompress
+                                                           |                     |          |                                |          
+                                                           |                     |          |                                 --2.33%--0xffffa973ff08
+                                                           |                     |          |          
+                                                           |                     |           --6.33%--BeginStripeRead
+                                                           |                     |                     |          
+                                                           |                     |                      --5.91%--ReadStripeSkipList
+                                                           |                     |                                |          
+                                                           |                     |                                |--2.12%--systable_getnext
+                                                           |                     |                                |          |          
+                                                           |                     |                                |           --1.98%--index_getnext_slot
+                                                           |                     |                                |                     |          
+                                                           |                     |                                |                      --1.33%--index_fetch_heap
+                                                           |                     |                                |                                |          
+                                                           |                     |                                |                                 --1.26%--heapam_index_fetch_tuple
+                                                           |                     |                                |          
+                                                           |                     |                                |--1.54%--heap_deform_tuple
+                                                           |                     |                                |          
+                                                           |                     |                                 --1.03%--ByteaToDatum
+                                                           |                     |          
+                                                           |                     |--4.41%--row_number_to_tid
+                                                           |                     |          
+                                                           |                     |--1.98%--tts_virtual_clear
+                                                           |                     |          
+                                                           |                     |--1.89%--ExecStoreVirtualTuple@plt
+                                                           |                     |          
+                                                           |                      --1.54%--ExecStoreVirtualTuple
+                                                           |          
+                                                           |--25.56%--ExecInterpExpr
+                                                           |          |          
+                                                           |           --1.66%--int24ne
+                                                           |          
+                                                           |--2.96%--MemoryContextReset
+                                                           |          
+                                                            --1.38%--columnar_getnextslot
+
+   100.00%     0.00%  postgres  postgres              [.] exec_simple_query
+            |
+            ---exec_simple_query
+               |          
+                --99.93%--PortalRun
+                          PortalRunSelect
+                          CitusExecutorRun
+                          standard_ExecutorRun
+                          |          
+                           --99.91%--ExecAgg
+                                     |          
+                                      --99.18%--fetch_input_tuple
+                                                |          
+                                                 --99.00%--ExecScan
+                                                           |          
+                                                           |--63.94%--ColumnarScanNext
+                                                           |          |          
+                                                           |           --58.59%--columnar_getnextslot
+                                                           |                     |          
+                                                           |                     |--42.44%--ColumnarReadNextRow
+                                                           |                     |          |          
+                                                           |                     |          |--15.24%--ReadChunkGroupNextRow.part.0
+                                                           |                     |          |          |          
+                                                           |                     |          |           --2.50%--memset
+                                                           |                     |          |          
+                                                           |                     |          |--12.35%--BeginChunkGroupRead
+                                                           |                     |          |          |          
+                                                           |                     |          |           --2.80%--DecompressBuffer
+                                                           |                     |          |                     |          
+                                                           |                     |          |                      --2.64%--ZSTD_decompress
+                                                           |                     |          |                                |          
+                                                           |                     |          |                                 --2.33%--0xffffa973ff08
+                                                           |                     |          |          
+                                                           |                     |           --6.33%--BeginStripeRead
+                                                           |                     |                     |          
+                                                           |                     |                      --5.91%--ReadStripeSkipList
+                                                           |                     |                                |          
+                                                           |                     |                                |--2.12%--systable_getnext
+                                                           |                     |                                |          |          
+                                                           |                     |                                |           --1.98%--index_getnext_slot
+                                                           |                     |                                |                     |          
+                                                           |                     |                                |                      --1.33%--index_fetch_heap
+                                                           |                     |                                |                                |          
+                                                           |                     |                                |                                 --1.26%--heapam_index_fetch_tuple
+                                                           |                     |                                |          
+                                                           |                     |                                |--1.54%--heap_deform_tuple
+                                                           |                     |                                |          
+                                                           |                     |                                 --1.03%--ByteaToDatum
+                                                           |                     |          
+                                                           |                     |--4.41%--row_number_to_tid
+                                                           |                     |          
+                                                           |                     |--1.98%--tts_virtual_clear
+                                                           |                     |          
+                                                           |                     |--1.89%--ExecStoreVirtualTuple@plt
+                                                           |                     |          
+                                                           |                      --1.54%--ExecStoreVirtualTuple
+                                                           |          
+                                                           |--25.56%--ExecInterpExpr
+                                                           |          |          
+                                                           |           --1.66%--int24ne
+                                                           |          
+                                                           |--2.96%--MemoryContextReset
+                                                           |          
+                                                            --1.38%--columnar_getnextslot
+
+    99.93%     0.00%  postgres  postgres              [.] PortalRun
+            |
+            ---PortalRun
+               PortalRunSelect
+               CitusExecutorRun
+               standard_ExecutorRun
+               |          
+                --99.91%--ExecAgg
+                          |          
+                           --99.18%--fetch_input_tuple
+                                     |          
+                                      --99.00%--ExecScan
+                                                |          
+                                                |--63.94%--ColumnarScanNext
+                                                |          |          
+                                                |           --58.59%--columnar_getnextslot
+                                                |                     |          
+                                                |                     |--42.44%--ColumnarReadNextRow
+                                                |                     |          |          
+                                                |                     |          |--15.24%--ReadChunkGroupNextRow.part.0
+                                                |                     |          |          |          
+                                                |                     |          |           --2.50%--memset
+                                                |                     |          |          
+                                                |                     |          |--12.35%--BeginChunkGroupRead
+                                                |                     |          |          |          
+                                                |                     |          |           --2.80%--DecompressBuffer
+                                                |                     |          |                     |          
+                                                |                     |          |                      --2.64%--ZSTD_decompress
+                                                |                     |          |                                |          
+                                                |                     |          |                                 --2.33%--0xffffa973ff08
+                                                |                     |          |          
+                                                |                     |           --6.33%--BeginStripeRead
+                                                |                     |                     |          
+                                                |                     |                      --5.91%--ReadStripeSkipList
+                                                |                     |                                |          
+                                                |                     |                                |--2.12%--systable_getnext
+                                                |                     |                                |          |          
+                                                |                     |                                |           --1.98%--index_getnext_slot
+                                                |                     |                                |                     |          
+                                                |                     |                                |                      --1.33%--index_fetch_heap
+                                                |                     |                                |                                |          
+                                                |                     |                                |                                 --1.26%--heapam_index_fetch_tuple
+                                                |                     |                                |          
+                                                |                     |                                |--1.54%--heap_deform_tuple
+                                                |                     |                                |          
+                                                |                     |                                 --1.03%--ByteaToDatum
+                                                |                     |          
+                                                |                     |--4.41%--row_number_to_tid
+                                                |                     |          
+                                                |                     |--1.98%--tts_virtual_clear
+                                                |                     |          
+                                                |                     |--1.89%--ExecStoreVirtualTuple@plt
+                                                |                     |          
+                                                |                      --1.54%--ExecStoreVirtualTuple
+                                                |          
+                                                |--25.56%--ExecInterpExpr
+                                                |          |          
+                                                |           --1.66%--int24ne
+                                                |          
+                                                |--2.96%--MemoryContextReset
+                                                |          
+                                                 --1.38%--columnar_getnextslot
+
+    99.93%     0.00%  postgres  postgres              [.] PortalRunSelect
+            |
+            ---PortalRunSelect
+               CitusExecutorRun
+               standard_ExecutorRun
+               |          
+                --99.91%--ExecAgg
+                          |          
+                           --99.18%--fetch_input_tuple
+                                     |          
+                                      --99.00%--ExecScan
+                                                |          
+                                                |--63.94%--ColumnarScanNext
+                                                |          |          
+                                                |           --58.59%--columnar_getnextslot
+                                                |                     |          
+                                                |                     |--42.44%--ColumnarReadNextRow
+                                                |                     |          |          
+                                                |                     |          |--15.24%--ReadChunkGroupNextRow.part.0
+                                                |                     |          |          |          
+                                                |                     |          |           --2.50%--memset
+                                                |                     |          |          
+                                                |                     |          |--12.35%--BeginChunkGroupRead
+                                                |                     |          |          |          
+                                                |                     |          |           --2.80%--DecompressBuffer
+                                                |                     |          |                     |          
+                                                |                     |          |                      --2.64%--ZSTD_decompress
+                                                |                     |          |                                |          
+                                                |                     |          |                                 --2.33%--0xffffa973ff08
+                                                |                     |          |          
+                                                |                     |           --6.33%--BeginStripeRead
+                                                |                     |                     |          
+                                                |                     |                      --5.91%--ReadStripeSkipList
+                                                |                     |                                |          
+                                                |                     |                                |--2.12%--systable_getnext
+                                                |                     |                                |          |          
+                                                |                     |                                |           --1.98%--index_getnext_slot
+                                                |                     |                                |                     |          
+                                                |                     |                                |                      --1.33%--index_fetch_heap
+                                                |                     |                                |                                |          
+                                                |                     |                                |                                 --1.26%--heapam_index_fetch_tuple
+                                                |                     |                                |          
+                                                |                     |                                |--1.54%--heap_deform_tuple
+                                                |                     |                                |          
+                                                |                     |                                 --1.03%--ByteaToDatum
+                                                |                     |          
+                                                |                     |--4.41%--row_number_to_tid
+                                                |                     |          
+                                                |                     |--1.98%--tts_virtual_clear
+                                                |                     |          
+                                                |                     |--1.89%--ExecStoreVirtualTuple@plt
+                                                |                     |          
+                                                |                      --1.54%--ExecStoreVirtualTuple
+                                                |          
+                                                |--25.56%--ExecInterpExpr
+                                                |          |          
+                                                |           --1.66%--int24ne
+                                                |          
+                                                |--2.96%--MemoryContextReset
+                                                |          
+                                                 --1.38%--columnar_getnextslot
+
+    99.93%     0.00%  postgres  citus.so              [.] CitusExecutorRun
+            |
+            ---CitusExecutorRun
+               standard_ExecutorRun
+               |          
+                --99.91%--ExecAgg
+                          |          
+                           --99.18%--fetch_input_tuple
+                                     |          
+                                      --99.00%--ExecScan
+                                                |          
+                                                |--63.94%--ColumnarScanNext
+                                                |          |          
+                                                |           --58.59%--columnar_getnextslot
+                                                |                     |          
+                                                |                     |--42.44%--ColumnarReadNextRow
+                                                |                     |          |          
+                                                |                     |          |--15.24%--ReadChunkGroupNextRow.part.0
+                                                |                     |          |          |          
+                                                |                     |          |           --2.50%--memset
+                                                |                     |          |          
+                                                |                     |          |--12.35%--BeginChunkGroupRead
+                                                |                     |          |          |          
+                                                |                     |          |           --2.80%--DecompressBuffer
+                                                |                     |          |                     |          
+                                                |                     |          |                      --2.64%--ZSTD_decompress
+                                                |                     |          |                                |          
+                                                |                     |          |                                 --2.33%--0xffffa973ff08
+                                                |                     |          |          
+                                                |                     |           --6.33%--BeginStripeRead
+                                                |                     |                     |          
+                                                |                     |                      --5.91%--ReadStripeSkipList
+                                                |                     |                                |          
+                                                |                     |                                |--2.12%--systable_getnext
+                                                |                     |                                |          |          
+                                                |                     |                                |           --1.98%--index_getnext_slot
+                                                |                     |                                |                     |          
+                                                |                     |                                |                      --1.33%--index_fetch_heap
+                                                |                     |                                |                                |          
+                                                |                     |                                |                                 --1.26%--heapam_index_fetch_tuple
+                                                |                     |                                |          
+                                                |                     |                                |--1.54%--heap_deform_tuple
+                                                |                     |                                |          
+                                                |                     |                                 --1.03%--ByteaToDatum
+                                                |                     |          
+                                                |                     |--4.41%--row_number_to_tid
+                                                |                     |          
+                                                |                     |--1.98%--tts_virtual_clear
+                                                |                     |          
+                                                |                     |--1.89%--ExecStoreVirtualTuple@plt
+                                                |                     |          
+                                                |                      --1.54%--ExecStoreVirtualTuple
+                                                |          
+                                                |--25.56%--ExecInterpExpr
+                                                |          |          
+                                                |           --1.66%--int24ne
+                                                |          
+                                                |--2.96%--MemoryContextReset
+                                                |          
+                                                 --1.38%--columnar_getnextslot
+
+    99.93%     0.00%  postgres  postgres              [.] standard_ExecutorRun
+            |
+            ---standard_ExecutorRun
+               |          
+                --99.91%--ExecAgg
+                          |          
+                           --99.18%--fetch_input_tuple
+                                     |          
+                                      --99.00%--ExecScan
+                                                |          
+                                                |--63.94%--ColumnarScanNext
+                                                |          |          
+                                                |           --58.59%--columnar_getnextslot
+                                                |                     |          
+                                                |                     |--42.44%--ColumnarReadNextRow
+                                                |                     |          |          
+                                                |                     |          |--15.24%--ReadChunkGroupNextRow.part.0
+                                                |                     |          |          |          
+                                                |                     |          |           --2.50%--memset
+                                                |                     |          |          
+                                                |                     |          |--12.35%--BeginChunkGroupRead
+                                                |                     |          |          |          
+                                                |                     |          |           --2.80%--DecompressBuffer
+                                                |                     |          |                     |          
+                                                |                     |          |                      --2.64%--ZSTD_decompress
+                                                |                     |          |                                |          
+                                                |                     |          |                                 --2.33%--0xffffa973ff08
+                                                |                     |          |          
+                                                |                     |           --6.33%--BeginStripeRead
+                                                |                     |                     |          
+                                                |                     |                      --5.91%--ReadStripeSkipList
+                                                |                     |                                |          
+                                                |                     |                                |--2.12%--systable_getnext
+                                                |                     |                                |          |          
+                                                |                     |                                |           --1.98%--index_getnext_slot
+                                                |                     |                                |                     |          
+                                                |                     |                                |                      --1.33%--index_fetch_heap
+                                                |                     |                                |                                |          
+                                                |                     |                                |                                 --1.26%--heapam_index_fetch_tuple
+                                                |                     |                                |          
+                                                |                     |                                |--1.54%--heap_deform_tuple
+                                                |                     |                                |          
+                                                |                     |                                 --1.03%--ByteaToDatum
+                                                |                     |          
+                                                |                     |--4.41%--row_number_to_tid
+                                                |                     |          
+                                                |                     |--1.98%--tts_virtual_clear
+                                                |                     |          
+                                                |                     |--1.89%--ExecStoreVirtualTuple@plt
+                                                |                     |          
+                                                |                      --1.54%--ExecStoreVirtualTuple
+                                                |          
+                                                |--25.56%--ExecInterpExpr
+                                                |          |          
+                                                |           --1.66%--int24ne
+                                                |          
+                                                |--2.96%--MemoryContextReset
+                                                |          
+                                                 --1.38%--columnar_getnextslot
+
+    99.91%     0.05%  postgres  postgres              [.] ExecAgg
+            |          
+             --99.86%--ExecAgg
+                       |          
+                        --99.18%--fetch_input_tuple
+                                  |          
+                                   --99.00%--ExecScan
+                                             |          
+                                             |--63.94%--ColumnarScanNext
+                                             |          |          
+                                             |           --58.59%--columnar_getnextslot
+                                             |                     |          
+                                             |                     |--42.44%--ColumnarReadNextRow
+                                             |                     |          |          
+                                             |                     |          |--15.24%--ReadChunkGroupNextRow.part.0
+                                             |                     |          |          |          
+                                             |                     |          |           --2.50%--memset
+                                             |                     |          |          
+                                             |                     |          |--12.35%--BeginChunkGroupRead
+                                             |                     |          |          |          
+                                             |                     |          |           --2.80%--DecompressBuffer
+                                             |                     |          |                     |          
+                                             |                     |          |                      --2.64%--ZSTD_decompress
+                                             |                     |          |                                |          
+                                             |                     |          |                                 --2.33%--0xffffa973ff08
+                                             |                     |          |          
+                                             |                     |           --6.33%--BeginStripeRead
+                                             |                     |                     |          
+                                             |                     |                      --5.91%--ReadStripeSkipList
+                                             |                     |                                |          
+                                             |                     |                                |--2.12%--systable_getnext
+                                             |                     |                                |          |          
+                                             |                     |                                |           --1.98%--index_getnext_slot
+                                             |                     |                                |                     |          
+                                             |                     |                                |                      --1.33%--index_fetch_heap
+                                             |                     |                                |                                |          
+                                             |                     |                                |                                 --1.26%--heapam_index_fetch_tuple
+                                             |                     |                                |          
+                                             |                     |                                |--1.54%--heap_deform_tuple
+                                             |                     |                                |          
+                                             |                     |                                 --1.03%--ByteaToDatum
+                                             |                     |          
+                                             |                     |--4.41%--row_number_to_tid
+                                             |                     |          
+                                             |                     |--1.98%--tts_virtual_clear
+                                             |                     |          
+                                             |                     |--1.89%--ExecStoreVirtualTuple@plt
+                                             |                     |          
+                                             |                      --1.54%--ExecStoreVirtualTuple
+                                             |          
+                                             |--25.56%--ExecInterpExpr
+                                             |          |          
+                                             |           --1.66%--int24ne
+                                             |          
+                                             |--2.96%--MemoryContextReset
+                                             |          
+                                              --1.38%--columnar_getnextslot
+
+    99.18%     0.07%  postgres  postgres              [.] fetch_input_tuple
+            |          
+             --99.11%--fetch_input_tuple
+                       |          
+                        --99.00%--ExecScan
+                                  |          
+                                  |--63.94%--ColumnarScanNext
+                                  |          |          
+                                  |           --58.59%--columnar_getnextslot
+                                  |                     |          
+                                  |                     |--42.44%--ColumnarReadNextRow
+                                  |                     |          |          
+                                  |                     |          |--15.24%--ReadChunkGroupNextRow.part.0
+                                  |                     |          |          |          
+                                  |                     |          |           --2.50%--memset
+                                  |                     |          |          
+                                  |                     |          |--12.35%--BeginChunkGroupRead
+                                  |                     |          |          |          
+                                  |                     |          |           --2.80%--DecompressBuffer
+                                  |                     |          |                     |          
+                                  |                     |          |                      --2.64%--ZSTD_decompress
+                                  |                     |          |                                |          
+                                  |                     |          |                                 --2.33%--0xffffa973ff08
+                                  |                     |          |          
+                                  |                     |           --6.33%--BeginStripeRead
+                                  |                     |                     |          
+                                  |                     |                      --5.91%--ReadStripeSkipList
+                                  |                     |                                |          
+                                  |                     |                                |--2.12%--systable_getnext
+                                  |                     |                                |          |          
+                                  |                     |                                |           --1.98%--index_getnext_slot
+                                  |                     |                                |                     |          
+                                  |                     |                                |                      --1.33%--index_fetch_heap
+                                  |                     |                                |                                |          
+                                  |                     |                                |                                 --1.26%--heapam_index_fetch_tuple
+                                  |                     |                                |          
+                                  |                     |                                |--1.54%--heap_deform_tuple
+                                  |                     |                                |          
+                                  |                     |                                 --1.03%--ByteaToDatum
+                                  |                     |          
+                                  |                     |--4.41%--row_number_to_tid
+                                  |                     |          
+                                  |                     |--1.98%--tts_virtual_clear
+                                  |                     |          
+                                  |                     |--1.89%--ExecStoreVirtualTuple@plt
+                                  |                     |          
+                                  |                      --1.54%--ExecStoreVirtualTuple
+                                  |          
+                                  |--25.56%--ExecInterpExpr
+                                  |          |          
+                                  |           --1.66%--int24ne
+                                  |          
+                                  |--2.96%--MemoryContextReset
+                                  |          
+                                   --1.38%--columnar_getnextslot
+
+    99.04%     5.18%  postgres  postgres              [.] ExecScan
+            |          
+            |--93.86%--ExecScan
+            |          |          
+            |          |--63.94%--ColumnarScanNext
+            |          |          |          
+            |          |           --58.59%--columnar_getnextslot
+            |          |                     |          
+            |          |                     |--42.44%--ColumnarReadNextRow
+            |          |                     |          |          
+            |          |                     |          |--15.24%--ReadChunkGroupNextRow.part.0
+            |          |                     |          |          |          
+            |          |                     |          |           --2.50%--memset
+            |          |                     |          |          
+            |          |                     |          |--12.35%--BeginChunkGroupRead
+            |          |                     |          |          |          
+            |          |                     |          |           --2.80%--DecompressBuffer
+            |          |                     |          |                     |          
+            |          |                     |          |                      --2.64%--ZSTD_decompress
+            |          |                     |          |                                |          
+            |          |                     |          |                                 --2.33%--0xffffa973ff08
+            |          |                     |          |          
+            |          |                     |           --6.33%--BeginStripeRead
+            |          |                     |                     |          
+            |          |                     |                      --5.91%--ReadStripeSkipList
+            |          |                     |                                |          
+            |          |                     |                                |--2.12%--systable_getnext
+            |          |                     |                                |          |          
+            |          |                     |                                |           --1.98%--index_getnext_slot
+            |          |                     |                                |                     |          
+            |          |                     |                                |                      --1.33%--index_fetch_heap
+            |          |                     |                                |                                |          
+            |          |                     |                                |                                 --1.26%--heapam_index_fetch_tuple
+            |          |                     |                                |          
+            |          |                     |                                |--1.54%--heap_deform_tuple
+            |          |                     |                                |          
+            |          |                     |                                 --1.03%--ByteaToDatum
+            |          |                     |          
+            |          |                     |--4.41%--row_number_to_tid
+            |          |                     |          
+            |          |                     |--1.98%--tts_virtual_clear
+            |          |                     |          
+            |          |                     |--1.89%--ExecStoreVirtualTuple@plt
+            |          |                     |          
+            |          |                      --1.54%--ExecStoreVirtualTuple
+            |          |          
+            |          |--25.56%--ExecInterpExpr
+            |          |          |          
+            |          |           --1.66%--int24ne
+            |          |          
+            |          |--2.96%--MemoryContextReset
+            |          |          
+            |           --1.38%--columnar_getnextslot
+            |          
+             --5.18%--0
+                       0xffffa97e7df8
+                       main
+                       PostmasterMain
+                       ServerLoop.isra.0
+                       postmaster_child_launch
+                       check_log_connections
+                       PostgresMain
+                       exec_simple_query
+                       PortalRun
+                       PortalRunSelect
+                       CitusExecutorRun
+                       standard_ExecutorRun
+                       ExecAgg
+                       |          
+                        --5.14%--fetch_input_tuple
+                                  ExecScan
+
+    63.94%     5.35%  postgres  citus_columnar.so     [.] ColumnarScanNext
+            |          
+            |--58.59%--ColumnarScanNext
+            |          columnar_getnextslot
+            |          |          
+            |          |--42.44%--ColumnarReadNextRow
+            |          |          |          
+            |          |          |--15.24%--ReadChunkGroupNextRow.part.0
+            |          |          |          |          
+            |          |          |           --2.50%--memset
+            |          |          |          
+            |          |          |--12.35%--BeginChunkGroupRead
+            |          |          |          |          
+            |          |          |           --2.80%--DecompressBuffer
+            |          |          |                     |          
+            |          |          |                      --2.64%--ZSTD_decompress
+            |          |          |                                |          
+            |          |          |                                 --2.33%--0xffffa973ff08
+            |          |          |          
+            |          |           --6.33%--BeginStripeRead
+            |          |                     |          
+            |          |                      --5.91%--ReadStripeSkipList
+            |          |                                |          
+            |          |                                |--2.12%--systable_getnext
+            |          |                                |          |          
+            |          |                                |           --1.98%--index_getnext_slot
+            |          |                                |                     |          
+            |          |                                |                      --1.33%--index_fetch_heap
+            |          |                                |                                |          
+            |          |                                |                                 --1.26%--heapam_index_fetch_tuple
+            |          |                                |          
+            |          |                                |--1.54%--heap_deform_tuple
+            |          |                                |          
+            |          |                                 --1.03%--ByteaToDatum
+            |          |          
+            |          |--4.41%--row_number_to_tid
+            |          |          
+            |          |--1.98%--tts_virtual_clear
+            |          |          
+            |          |--1.89%--ExecStoreVirtualTuple@plt
+            |          |          
+            |           --1.54%--ExecStoreVirtualTuple
+            |          
+             --5.35%--0
+                       0xffffa97e7df8
+                       main
+                       PostmasterMain
+                       ServerLoop.isra.0
+                       postmaster_child_launch
+                       check_log_connections
+                       PostgresMain
+                       exec_simple_query
+                       PortalRun
+                       PortalRunSelect
+                       CitusExecutorRun
+                       standard_ExecutorRun
+                       ExecAgg
+                       fetch_input_tuple
+                       ExecScan
+                       ColumnarScanNext
+
+    59.97%     7.68%  postgres  citus_columnar.so     [.] columnar_getnextslot
+            |          
+            |--52.29%--columnar_getnextslot
+            |          |          
+            |          |--42.44%--ColumnarReadNextRow
+            |          |          |          
+            |          |          |--15.24%--ReadChunkGroupNextRow.part.0
+            |          |          |          |          
+            |          |          |           --2.50%--memset
+            |          |          |          
+            |          |          |--12.35%--BeginChunkGroupRead
+            |          |          |          |          
+            |          |          |           --2.80%--DecompressBuffer
+            |          |          |                     |          
+            |          |          |                      --2.64%--ZSTD_decompress
+            |          |          |                                |          
+            |          |          |                                 --2.33%--0xffffa973ff08
+            |          |          |          
+            |          |           --6.33%--BeginStripeRead
+            |          |                     |          
+            |          |                      --5.91%--ReadStripeSkipList
+            |          |                                |          
+            |          |                                |--2.12%--systable_getnext
+            |          |                                |          |          
+            |          |                                |           --1.98%--index_getnext_slot
+            |          |                                |                     |          
+            |          |                                |                      --1.33%--index_fetch_heap
+            |          |                                |                                |          
+            |          |                                |                                 --1.26%--heapam_index_fetch_tuple
+            |          |                                |          
+            |          |                                |--1.54%--heap_deform_tuple
+            |          |                                |          
+            |          |                                 --1.03%--ByteaToDatum
+            |          |          
+            |          |--4.41%--row_number_to_tid
+            |          |          
+            |          |--1.98%--tts_virtual_clear
+            |          |          
+            |          |--1.89%--ExecStoreVirtualTuple@plt
+            |          |          
+            |           --1.54%--ExecStoreVirtualTuple
+            |          
+             --7.68%--0
+                       0xffffa97e7df8
+                       main
+                       PostmasterMain
+                       ServerLoop.isra.0
+                       postmaster_child_launch
+                       check_log_connections
+                       PostgresMain
+                       exec_simple_query
+                       PortalRun
+                       PortalRunSelect
+                       CitusExecutorRun
+                       standard_ExecutorRun
+                       ExecAgg
+                       fetch_input_tuple
+                       ExecScan
+                       |          
+                       |--6.30%--ColumnarScanNext
+                       |          columnar_getnextslot
+                       |          
+                        --1.38%--columnar_getnextslot
+
+    42.44%     8.15%  postgres  citus_columnar.so     [.] ColumnarReadNextRow
+            |          
+            |--34.29%--ColumnarReadNextRow
+            |          |          
+            |          |--15.24%--ReadChunkGroupNextRow.part.0
+            |          |          |          
+            |          |           --2.50%--memset
+            |          |          
+            |          |--12.35%--BeginChunkGroupRead
+            |          |          |          
+            |          |           --2.80%--DecompressBuffer
+            |          |                     |          
+            |          |                      --2.64%--ZSTD_decompress
+            |          |                                |          
+            |          |                                 --2.33%--0xffffa973ff08
+            |          |          
+            |           --6.33%--BeginStripeRead
+            |                     |          
+            |                      --5.91%--ReadStripeSkipList
+            |                                |          
+            |                                |--2.12%--systable_getnext
+            |                                |          |          
+            |                                |           --1.98%--index_getnext_slot
+            |                                |                     |          
+            |                                |                      --1.33%--index_fetch_heap
+            |                                |                                |          
+            |                                |                                 --1.26%--heapam_index_fetch_tuple
+            |                                |          
+            |                                |--1.54%--heap_deform_tuple
+            |                                |          
+            |                                 --1.03%--ByteaToDatum
+            |          
+             --8.15%--0
+                       0xffffa97e7df8
+                       main
+                       PostmasterMain
+                       ServerLoop.isra.0
+                       postmaster_child_launch
+                       check_log_connections
+                       PostgresMain
+                       exec_simple_query
+                       PortalRun
+                       PortalRunSelect
+                       CitusExecutorRun
+                       standard_ExecutorRun
+                       ExecAgg
+                       fetch_input_tuple
+                       ExecScan
+                       ColumnarScanNext
+                       columnar_getnextslot
+                       ColumnarReadNextRow
+
+    26.19%    24.46%  postgres  postgres              [.] ExecInterpExpr
+            |          
+            |--24.46%--0
+            |          0xffffa97e7df8
+            |          main
+            |          PostmasterMain
+            |          ServerLoop.isra.0
+            |          postmaster_child_launch
+            |          check_log_connections
+            |          PostgresMain
+            |          exec_simple_query
+            |          PortalRun
+            |          PortalRunSelect
+            |          CitusExecutorRun
+            |          standard_ExecutorRun
+            |          |          
+            |           --24.44%--ExecAgg
+            |                     |          
+            |                      --24.00%--fetch_input_tuple
+            |                                |          
+            |                                 --23.90%--ExecScan
+            |                                           ExecInterpExpr
+            |          
+             --1.73%--ExecInterpExpr
+                       |          
+                        --1.66%--int24ne
+
+    15.24%    12.75%  postgres  citus_columnar.so     [.] ReadChunkGroupNextRow.part.0
+            |          
+            |--12.75%--0
+            |          0xffffa97e7df8
+            |          main
+            |          PostmasterMain
+            |          ServerLoop.isra.0
+            |          postmaster_child_launch
+            |          check_log_connections
+            |          PostgresMain
+            |          exec_simple_query
+            |          PortalRun
+            |          PortalRunSelect
+            |          CitusExecutorRun
+            |          standard_ExecutorRun
+            |          ExecAgg
+            |          fetch_input_tuple
+            |          ExecScan
+            |          ColumnarScanNext
+            |          columnar_getnextslot
+            |          ColumnarReadNextRow
+            |          ReadChunkGroupNextRow.part.0
+            |          
+             --2.50%--ReadChunkGroupNextRow.part.0
+                       memset
+
+    12.35%     8.66%  postgres  citus_columnar.so     [.] BeginChunkGroupRead
+            |          
+            |--8.66%--0
+            |          0xffffa97e7df8
+            |          main
+            |          PostmasterMain
+            |          ServerLoop.isra.0
+            |          postmaster_child_launch
+            |          check_log_connections
+            |          PostgresMain
+            |          exec_simple_query
+            |          PortalRun
+            |          PortalRunSelect
+            |          CitusExecutorRun
+            |          standard_ExecutorRun
+            |          ExecAgg
+            |          fetch_input_tuple
+            |          ExecScan
+            |          ColumnarScanNext
+            |          columnar_getnextslot
+            |          ColumnarReadNextRow
+            |          BeginChunkGroupRead
+            |          
+             --3.69%--BeginChunkGroupRead
+                       |          
+                        --2.80%--DecompressBuffer
+                                  |          
+                                   --2.64%--ZSTD_decompress
+                                             |          
+                                              --2.33%--0xffffa973ff08
+
+     6.33%     0.00%  postgres  citus_columnar.so     [.] BeginStripeRead
+            |
+            ---BeginStripeRead
+               |          
+                --5.91%--ReadStripeSkipList
+                          |          
+                          |--2.12%--systable_getnext
+                          |          |          
+                          |           --1.98%--index_getnext_slot
+                          |                     |          
+                          |                      --1.33%--index_fetch_heap
+                          |                                |          
+                          |                                 --1.26%--heapam_index_fetch_tuple
+                          |          
+                          |--1.54%--heap_deform_tuple
+                          |          
+                           --1.03%--ByteaToDatum
+
+     5.91%     0.09%  postgres  citus_columnar.so     [.] ReadStripeSkipList
+            |          
+             --5.81%--ReadStripeSkipList
+                       |          
+                       |--2.12%--systable_getnext
+                       |          |          
+                       |           --1.98%--index_getnext_slot
+                       |                     |          
+                       |                      --1.33%--index_fetch_heap
+                       |                                |          
+                       |                                 --1.26%--heapam_index_fetch_tuple
+                       |          
+                       |--1.54%--heap_deform_tuple
+                       |          
+                        --1.03%--ByteaToDatum
+
+     4.41%     4.41%  postgres  citus_columnar.so     [.] row_number_to_tid
+            |
+            ---0
+               0xffffa97e7df8
+               main
+               PostmasterMain
+               ServerLoop.isra.0
+               postmaster_child_launch
+               check_log_connections
+               PostgresMain
+               exec_simple_query
+               PortalRun
+               PortalRunSelect
+               CitusExecutorRun
+               standard_ExecutorRun
+               ExecAgg
+               fetch_input_tuple
+               ExecScan
+               ColumnarScanNext
+               columnar_getnextslot
+               row_number_to_tid
+
+     3.27%     3.27%  postgres  ld-musl-aarch64.so.1  [.] memset
+            |
+            ---0
+               0xffffa97e7df8
+               main
+               PostmasterMain
+               ServerLoop.isra.0
+               postmaster_child_launch
+               check_log_connections
+               PostgresMain
+               exec_simple_query
+               PortalRun
+               PortalRunSelect
+               CitusExecutorRun
+               standard_ExecutorRun
+               ExecAgg
+               fetch_input_tuple
+               ExecScan
+               ColumnarScanNext
+               columnar_getnextslot
+               ColumnarReadNextRow
+               |          
+                --2.50%--ReadChunkGroupNextRow.part.0
+                          memset
+
+     3.24%     3.10%  postgres  postgres              [.] MemoryContextReset
+            |          
+             --3.10%--0
+                       0xffffa97e7df8
+                       main
+                       PostmasterMain
+                       ServerLoop.isra.0
+                       postmaster_child_launch
+                       check_log_connections
+                       PostgresMain
+                       exec_simple_query
+                       |          
+                        --3.08%--PortalRun
+                                  PortalRunSelect
+                                  CitusExecutorRun
+                                  standard_ExecutorRun
+                                  ExecAgg
+                                  |          
+                                   --2.96%--fetch_input_tuple
+                                             ExecScan
+                                             MemoryContextReset
+
+     2.80%     0.00%  postgres  citus_columnar.so     [.] DecompressBuffer
+            |
+            ---DecompressBuffer
+               |          
+                --2.64%--ZSTD_decompress
+                          |          
+                           --2.33%--0xffffa973ff08
+
+     2.64%     0.00%  postgres  libzstd.so.1.5.7      [.] ZSTD_decompress
+            |
+            ---ZSTD_decompress
+               |          
+                --2.33%--0xffffa973ff08
+
+     2.33%     0.00%  postgres  libzstd.so.1.5.7      [.] 0x0000ffffa973ff08
+            |
+            ---0xffffa973ff08
+
+     2.17%     0.14%  postgres  postgres              [.] systable_getnext
+            |          
+             --2.03%--systable_getnext
+                       |          
+                        --1.98%--index_getnext_slot
+                                  |          
+                                   --1.33%--index_fetch_heap
+                                             |          
+                                              --1.26%--heapam_index_fetch_tuple
+
+     2.01%     2.01%  postgres  postgres              [.] tts_virtual_clear
+            |
+            ---0
+               0xffffa97e7df8
+               main
+               PostmasterMain
+               ServerLoop.isra.0
+               postmaster_child_launch
+               check_log_connections
+               PostgresMain
+               exec_simple_query
+               PortalRun
+               PortalRunSelect
+               CitusExecutorRun
+               standard_ExecutorRun
+               ExecAgg
+               fetch_input_tuple
+               ExecScan
+               |          
+                --1.98%--ColumnarScanNext
+                          columnar_getnextslot
+                          tts_virtual_clear
+
+     2.01%     0.00%  postgres  postgres              [.] index_getnext_slot
+            |
+            ---index_getnext_slot
+               |          
+                --1.33%--index_fetch_heap
+                          |          
+                           --1.26%--heapam_index_fetch_tuple
+
+     1.89%     1.89%  postgres  citus_columnar.so     [.] ExecStoreVirtualTuple@plt
+            |
+            ---0
+               0xffffa97e7df8
+               main
+               PostmasterMain
+               ServerLoop.isra.0
+               postmaster_child_launch
+               check_log_connections
+               PostgresMain
+               exec_simple_query
+               PortalRun
+               PortalRunSelect
+               CitusExecutorRun
+               standard_ExecutorRun
+               ExecAgg
+               fetch_input_tuple
+               ExecScan
+               ColumnarScanNext
+               columnar_getnextslot
+               ExecStoreVirtualTuple@plt
+
+     1.66%     1.66%  postgres  postgres              [.] int24ne
+            |
+            ---0
+               0xffffa97e7df8
+               main
+               PostmasterMain
+               ServerLoop.isra.0
+               postmaster_child_launch
+               check_log_connections
+               PostgresMain
+               exec_simple_query
+               PortalRun
+               PortalRunSelect
+               CitusExecutorRun
+               standard_ExecutorRun
+               ExecAgg
+               fetch_input_tuple
+               ExecScan
+               ExecInterpExpr
+               int24ne
+
+     1.54%     1.54%  postgres  postgres              [.] heap_deform_tuple
+            |
+            ---0
+               0xffffa97e7df8
+               main
+               PostmasterMain
+               ServerLoop.isra.0
+               postmaster_child_launch
+               check_log_connections
+               PostgresMain
+               exec_simple_query
+               PortalRun
+               PortalRunSelect
+               CitusExecutorRun
+               standard_ExecutorRun
+               ExecAgg
+               fetch_input_tuple
+               ExecScan
+               ColumnarScanNext
+               columnar_getnextslot
+               ColumnarReadNextRow
+               BeginStripeRead
+               ReadStripeSkipList
+               heap_deform_tuple
+
+     1.54%     1.54%  postgres  postgres              [.] ExecStoreVirtualTuple
+            |
+            ---0
+               0xffffa97e7df8
+               main
+               PostmasterMain
+               ServerLoop.isra.0
+               postmaster_child_launch
+               check_log_connections
+               PostgresMain
+               exec_simple_query
+               PortalRun
+               PortalRunSelect
+               CitusExecutorRun
+               standard_ExecutorRun
+               ExecAgg
+               fetch_input_tuple
+               ExecScan
+               ColumnarScanNext
+               columnar_getnextslot
+               ExecStoreVirtualTuple
+
+     1.49%     0.37%  postgres  postgres              [.] palloc0
+            |          
+             --1.12%--palloc0
+
+     1.33%     0.07%  postgres  postgres              [.] index_fetch_heap
+            |          
+             --1.26%--index_fetch_heap
+                       heapam_index_fetch_tuple
+
+     1.26%     0.05%  postgres  postgres              [.] heapam_index_fetch_tuple
+            |          
+             --1.21%--heapam_index_fetch_tuple
+
+     1.03%     0.09%  postgres  citus_columnar.so     [.] ByteaToDatum
+     0.86%     0.12%  postgres  citus_columnar.so     [.] CreateEmptyChunkData
+     0.72%     0.23%  postgres  postgres              [.] detoast_attr
+     0.68%     0.07%  postgres  postgres              [.] index_getnext_tid
+     0.63%     0.63%  postgres  libzstd.so.1.5.7      [.] 0x000000000002c578
+     0.63%     0.00%  postgres  libzstd.so.1.5.7      [.] 0x0000ffffa9743578
+     0.61%     0.09%  postgres  postgres              [.] btgettuple
+     0.47%     0.00%  postgres  libzstd.so.1.5.7      [.] 0x0000ffffa9743214
+     0.47%     0.00%  postgres  libzstd.so.1.5.7      [.] 0x0000ffffa9791bfb
+     0.44%     0.28%  postgres  postgres              [.] heap_hot_search_buffer
+     0.44%     0.44%  postgres  ld-musl-aarch64.so.1  [.] memcpy
+     0.40%     0.40%  postgres  libzstd.so.1.5.7      [.] 0x000000000007aff4
+     0.40%     0.40%  postgres  postgres              [.] AllocSetAlloc
+     0.40%     0.00%  postgres  libzstd.so.1.5.7      [.] 0x0000ffffa9791ff4
+     0.37%     0.02%  postgres  postgres              [.] _bt_readpage
+     0.33%     0.05%  postgres  postgres              [.] _bt_next
+     0.33%     0.00%  postgres  citus_columnar.so     [.] ColumnarStorageRead
+     0.33%     0.00%  postgres  citus_columnar.so     [.] ReadFromBlock
+     0.30%     0.00%  postgres  citus_columnar.so     [.] AdvanceStripeRead
+     0.28%     0.00%  postgres  postgres              [.] AllocSetAllocLarge
+     0.28%     0.00%  postgres  postgres              [.] _bt_readnextpage
+     0.26%     0.21%  postgres  postgres              [.] LWLockAcquire
+     0.26%     0.26%  postgres  citus_columnar.so     [.] mem_prim_move
+     0.26%     0.00%  postgres  citus_columnar.so     [.] memcpy_s
+
+
+#
+# (Cannot load tips.txt file, install linux-tools-doc to see tips!)
+#

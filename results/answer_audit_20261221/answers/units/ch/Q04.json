@@ -1,0 +1,1 @@
+{"sql": "SELECT AVG(toInt128(UserID)) FROM check_answers_20261221;", "rows": [["2513100748938099700"]]}

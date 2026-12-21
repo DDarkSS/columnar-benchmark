@@ -1,0 +1,36 @@
+-- SELECT UserID, SearchPhrase, COUNT(*) FROM hits_heap GROUP BY UserID, SearchPhrase LIMIT 10;
+Limit  (cost=1043808.82..1043814.01 rows=10 width=25) (actual time=1575.705..1584.314 rows=10.00 loops=1)
+  Buffers: shared hit=12823 read=876894
+  ->  Finalize GroupAggregate  (cost=1043808.82..1562210.80 rows=998966 width=25) (actual time=1493.830..1502.438 rows=10.00 loops=1)
+        Group Key: userid, searchphrase
+        Buffers: shared hit=12823 read=876894
+        ->  Gather Merge  (cost=1043808.82..1522252.16 rows=3995864 width=25) (actual time=1493.804..1502.410 rows=11.00 loops=1)
+              Workers Planned: 4
+              Workers Launched: 4
+              Buffers: shared hit=12823 read=876894
+              ->  Sort  (cost=1042808.76..1045306.18 rows=998966 width=25) (actual time=1479.003..1479.021 rows=665.40 loops=5)
+                    Sort Key: userid, searchphrase
+                    Sort Method: quicksort  Memory: 43191kB
+                    Buffers: shared hit=12823 read=876894
+                    Worker 0:  Sort Method: quicksort  Memory: 40250kB
+                    Worker 1:  Sort Method: quicksort  Memory: 41363kB
+                    Worker 2:  Sort Method: quicksort  Memory: 40107kB
+                    Worker 3:  Sort Method: quicksort  Memory: 40408kB
+                    ->  Partial HashAggregate  (cost=933271.76..943261.42 rows=998966 width=25) (actual time=1347.706..1384.270 rows=433420.00 loops=5)
+                          Group Key: userid, searchphrase
+                          Batches: 1  Memory Usage: 53273kB
+                          Buffers: shared hit=12759 read=876894
+                          Worker 0:  Batches: 1  Memory Usage: 49177kB
+                          Worker 1:  Batches: 1  Memory Usage: 49177kB
+                          Worker 2:  Batches: 1  Memory Usage: 49177kB
+                          Worker 3:  Batches: 1  Memory Usage: 49177kB
+                          ->  Parallel Seq Scan on hits_heap  (cost=0.00..914541.15 rows=2497415 width=17) (actual time=0.059..691.098 rows=2000000.00 loops=5)
+                                Buffers: shared hit=12673 read=876894
+Planning:
+  Buffers: shared hit=244
+Planning Time: 0.651 ms
+JIT:
+  Functions: 44
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 2.257 ms (Deform 1.301 ms), Inlining 100.808 ms, Optimization 171.665 ms, Emission 201.794 ms, Total 476.523 ms
+Execution Time: 1594.587 ms

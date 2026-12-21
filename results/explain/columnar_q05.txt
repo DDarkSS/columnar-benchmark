@@ -1,0 +1,18 @@
+-- SELECT COUNT(DISTINCT UserID) FROM hits_columnar;
+Aggregate  (cost=1350684.88..1350684.89 rows=1 width=8) (actual time=1365.415..1365.420 rows=1.00 loops=1)
+  Buffers: shared hit=6700, temp read=14681 written=14684
+  ->  Sort  (cost=1300684.88..1325684.88 rows=10000000 width=8) (actual time=920.492..1178.362 rows=10000000.00 loops=1)
+        Sort Key: userid
+        Sort Method: external merge  Disk: 117448kB
+        Buffers: shared hit=6700, temp read=14681 written=14684
+        ->  Custom Scan (ColumnarScan) on hits_columnar  (cost=0.00..1289.54 rows=10000000 width=8) (actual time=31.127..337.929 rows=10000000.00 loops=1)
+              Columnar Projected Columns: userid
+              Buffers: shared hit=6697
+Planning:
+  Buffers: shared hit=531
+Planning Time: 1.414 ms
+JIT:
+  Functions: 4
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 0.088 ms (Deform 0.023 ms), Inlining 20.563 ms, Optimization 4.291 ms, Emission 5.844 ms, Total 30.786 ms
+Execution Time: 1377.369 ms

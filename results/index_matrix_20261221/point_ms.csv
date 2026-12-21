@@ -1,0 +1,501 @@
+ms,answer,access,index,key,config,seq
+0.594,1638,Index Scan,heap_key,1,heap_bt,1
+0.52,1638,Index Scan,heap_key,2,heap_bt,2
+0.503,1368,Index Scan,heap_key,3,heap_bt,3
+0.881,1996,Index Scan,heap_key,4,heap_bt,4
+0.514,1917,Index Scan,heap_key,5,heap_bt,5
+0.293,1603,Index Scan,heap_key,6,heap_bt,6
+0.44,1750,Index Scan,heap_key,7,heap_bt,7
+0.45,1368,Index Scan,heap_key,8,heap_bt,8
+0.073,1087,Index Scan,heap_key,9,heap_bt,9
+0.067,0,Index Scan,heap_key,10,heap_bt,10
+81.165,1638,Index Scan,col_key,1,col_force,11
+48.878,1638,Index Scan,col_key,2,col_force,12
+54.047,1368,Index Scan,col_key,3,col_force,13
+57.721,1996,Index Scan,col_key,4,col_force,14
+43.734,1917,Index Scan,col_key,5,col_force,15
+11.512,1603,Index Scan,col_key,6,col_force,16
+57.697,1750,Index Scan,col_key,7,col_force,17
+82.192,1368,Index Scan,col_key,8,col_force,18
+27.694,1087,Index Scan,col_key,9,col_force,19
+73.274,0,Index Scan,col_key,10,col_force,20
+120.264,1638,ColumnarScan,,1,col_bt,21
+63.117,1638,ColumnarScan,,2,col_bt,22
+15.056,1368,Index Scan,col_key,3,col_bt,23
+11.733,1996,Index Scan,col_key,4,col_bt,24
+61.942,1917,ColumnarScan,,5,col_bt,25
+12.734,1603,Index Scan,col_key,6,col_bt,26
+14.168,1750,Index Scan,col_key,7,col_bt,27
+74.247,1368,ColumnarScan,,8,col_bt,28
+57.041,1087,ColumnarScan,,9,col_bt,29
+21.61,0,ColumnarScan,,10,col_bt,30
+1145.452,1638,Seq Scan,,1,heap_no,31
+879.67,1638,Seq Scan,,2,heap_no,32
+863.326,1368,Seq Scan,,3,heap_no,33
+961.283,1996,Seq Scan,,4,heap_no,34
+868.564,1917,Seq Scan,,5,heap_no,35
+850.856,1603,Seq Scan,,6,heap_no,36
+908.256,1750,Seq Scan,,7,heap_no,37
+849.435,1368,Seq Scan,,8,heap_no,38
+836.316,1087,Seq Scan,,9,heap_no,39
+1060.814,0,Seq Scan,,10,heap_no,40
+76.019,1638,ColumnarScan,,1,col_no,41
+52.89,1638,ColumnarScan,,2,col_no,42
+681.473,1368,ColumnarScan,,3,col_no,43
+329.266,1996,ColumnarScan,,4,col_no,44
+39.831,1917,ColumnarScan,,5,col_no,45
+329.39,1603,ColumnarScan,,6,col_no,46
+333.534,1750,ColumnarScan,,7,col_no,47
+72.149,1368,ColumnarScan,,8,col_no,48
+56.946,1087,ColumnarScan,,9,col_no,49
+23.306,0,ColumnarScan,,10,col_no,50
+0.127,0,Index Scan,heap_key,11,heap_bt,51
+0.608,1638,Index Scan,heap_key,12,heap_bt,52
+0.533,1087,Index Scan,heap_key,13,heap_bt,53
+0.081,1638,Index Scan,heap_key,14,heap_bt,54
+0.59,1418,Index Scan,heap_key,15,heap_bt,55
+0.06,1368,Index Scan,heap_key,16,heap_bt,56
+0.403,1368,Index Scan,heap_key,17,heap_bt,57
+0.443,1444,Index Scan,heap_key,18,heap_bt,58
+0.412,772,Index Scan,heap_key,19,heap_bt,59
+0.063,1777,Index Scan,heap_key,20,heap_bt,60
+23.466,0,ColumnarScan,,11,col_bt,61
+30.142,1638,ColumnarScan,,12,col_bt,62
+37.128,1087,Index Scan,col_key,13,col_bt,63
+53.347,1638,ColumnarScan,,14,col_bt,64
+20.959,1418,ColumnarScan,,15,col_bt,65
+52.778,1368,ColumnarScan,,16,col_bt,66
+36.19,1368,ColumnarScan,,17,col_bt,67
+28.308,1444,ColumnarScan,,18,col_bt,68
+72.5,772,ColumnarScan,,19,col_bt,69
+52.59,1777,ColumnarScan,,20,col_bt,70
+906.738,0,Seq Scan,,11,heap_no,71
+918.53,1638,Seq Scan,,12,heap_no,72
+914.876,1087,Seq Scan,,13,heap_no,73
+873.441,1638,Seq Scan,,14,heap_no,74
+1063.025,1418,Seq Scan,,15,heap_no,75
+1002.878,1368,Seq Scan,,16,heap_no,76
+975.247,1368,Seq Scan,,17,heap_no,77
+877.785,1444,Seq Scan,,18,heap_no,78
+984.426,772,Seq Scan,,19,heap_no,79
+1014.576,1777,Seq Scan,,20,heap_no,80
+29.081,0,ColumnarScan,,11,col_no,81
+23.213,1638,ColumnarScan,,12,col_no,82
+447.693,1087,ColumnarScan,,13,col_no,83
+83.004,1638,ColumnarScan,,14,col_no,84
+21.852,1418,ColumnarScan,,15,col_no,85
+56.598,1368,ColumnarScan,,16,col_no,86
+45.104,1368,ColumnarScan,,17,col_no,87
+23.151,1444,ColumnarScan,,18,col_no,88
+93.447,772,ColumnarScan,,19,col_no,89
+54.24,1777,ColumnarScan,,20,col_no,90
+39.805,0,Index Scan,col_key,11,col_force,91
+64.251,1638,Index Scan,col_key,12,col_force,92
+21.849,1087,Index Scan,col_key,13,col_force,93
+31.147,1638,Index Scan,col_key,14,col_force,94
+57.173,1418,Index Scan,col_key,15,col_force,95
+37.317,1368,Index Scan,col_key,16,col_force,96
+75.389,1368,Index Scan,col_key,17,col_force,97
+68.373,1444,Index Scan,col_key,18,col_force,98
+94.2,772,Index Scan,col_key,19,col_force,99
+20.888,1777,Index Scan,col_key,20,col_force,100
+51.861,1087,ColumnarScan,,21,col_bt,101
+67.243,2038,ColumnarScan,,22,col_bt,102
+71.898,1638,ColumnarScan,,23,col_bt,103
+42.942,1368,Index Scan,col_key,24,col_bt,104
+22.33,1990,Index Scan,col_key,25,col_bt,105
+12.141,1638,Index Scan,col_key,26,col_bt,106
+34.503,1368,ColumnarScan,,27,col_bt,107
+42.785,1638,ColumnarScan,,28,col_bt,108
+13.047,1638,Index Scan,col_key,29,col_bt,109
+52.453,1368,ColumnarScan,,30,col_bt,110
+1246.75,1087,Seq Scan,,21,heap_no,111
+955.207,2038,Seq Scan,,22,heap_no,112
+947.301,1638,Seq Scan,,23,heap_no,113
+991.645,1368,Seq Scan,,24,heap_no,114
+1016.848,1990,Seq Scan,,25,heap_no,115
+895.31,1638,Seq Scan,,26,heap_no,116
+924.323,1368,Seq Scan,,27,heap_no,117
+877.173,1638,Seq Scan,,28,heap_no,118
+876.825,1638,Seq Scan,,29,heap_no,119
+878.985,1368,Seq Scan,,30,heap_no,120
+0.557,1087,Index Scan,heap_key,21,heap_bt,121
+0.531,2038,Index Scan,heap_key,22,heap_bt,122
+0.497,1638,Index Scan,heap_key,23,heap_bt,123
+0.938,1368,Index Scan,heap_key,24,heap_bt,124
+0.43,1990,Index Scan,heap_key,25,heap_bt,125
+0.387,1638,Index Scan,heap_key,26,heap_bt,126
+0.369,1368,Index Scan,heap_key,27,heap_bt,127
+0.388,1638,Index Scan,heap_key,28,heap_bt,128
+0.241,1638,Index Scan,heap_key,29,heap_bt,129
+0.051,1368,Index Scan,heap_key,30,heap_bt,130
+44.802,1087,ColumnarScan,,21,col_no,131
+34.07,2038,ColumnarScan,,22,col_no,132
+74.19,1638,ColumnarScan,,23,col_no,133
+365.123,1368,ColumnarScan,,24,col_no,134
+341.558,1990,ColumnarScan,,25,col_no,135
+335.983,1638,ColumnarScan,,26,col_no,136
+34.191,1368,ColumnarScan,,27,col_no,137
+42.215,1638,ColumnarScan,,28,col_no,138
+328.946,1638,ColumnarScan,,29,col_no,139
+52.773,1368,ColumnarScan,,30,col_no,140
+19.708,1087,Index Scan,col_key,21,col_force,141
+66.277,2038,Index Scan,col_key,22,col_force,142
+71.329,1638,Index Scan,col_key,23,col_force,143
+25.847,1368,Index Scan,col_key,24,col_force,144
+15.204,1990,Index Scan,col_key,25,col_force,145
+12.826,1638,Index Scan,col_key,26,col_force,146
+18.433,1368,Index Scan,col_key,27,col_force,147
+30.698,1638,Index Scan,col_key,28,col_force,148
+12.651,1638,Index Scan,col_key,29,col_force,149
+19.641,1368,Index Scan,col_key,30,col_force,150
+0.636,1828,Index Scan,heap_key,31,heap_bt,151
+0.481,1996,Index Scan,heap_key,32,heap_bt,152
+0.414,1368,Index Scan,heap_key,33,heap_bt,153
+0.465,1638,Index Scan,heap_key,34,heap_bt,154
+0.237,1368,Index Scan,heap_key,35,heap_bt,155
+0.481,1917,Index Scan,heap_key,36,heap_bt,156
+0.388,0,Index Scan,heap_key,37,heap_bt,157
+0.233,1638,Index Scan,heap_key,38,heap_bt,158
+0.387,1917,Index Scan,heap_key,39,heap_bt,159
+0.38,1996,Index Scan,heap_key,40,heap_bt,160
+339.696,1828,ColumnarScan,,31,col_no,161
+38.882,1996,ColumnarScan,,32,col_no,162
+43.688,1368,ColumnarScan,,33,col_no,163
+51.292,1638,ColumnarScan,,34,col_no,164
+37.508,1368,ColumnarScan,,35,col_no,165
+77.42,1917,ColumnarScan,,36,col_no,166
+24.479,0,ColumnarScan,,37,col_no,167
+38.643,1638,ColumnarScan,,38,col_no,168
+335.749,1917,ColumnarScan,,39,col_no,169
+324.485,1996,ColumnarScan,,40,col_no,170
+37.528,1828,Index Scan,col_key,31,col_bt,171
+40.326,1996,ColumnarScan,,32,col_bt,172
+44.213,1368,ColumnarScan,,33,col_bt,173
+30.711,1638,ColumnarScan,,34,col_bt,174
+35.57,1368,ColumnarScan,,35,col_bt,175
+70.905,1917,ColumnarScan,,36,col_bt,176
+22.087,0,ColumnarScan,,37,col_bt,177
+36.808,1638,ColumnarScan,,38,col_bt,178
+38.887,1917,Index Scan,col_key,39,col_bt,179
+32.162,1996,Index Scan,col_key,40,col_bt,180
+12.268,1828,Index Scan,col_key,31,col_force,181
+27.296,1996,Index Scan,col_key,32,col_force,182
+24.235,1368,Index Scan,col_key,33,col_force,183
+50.392,1638,Index Scan,col_key,34,col_force,184
+17.736,1368,Index Scan,col_key,35,col_force,185
+20.127,1917,Index Scan,col_key,36,col_force,186
+61.045,0,Index Scan,col_key,37,col_force,187
+18.593,1638,Index Scan,col_key,38,col_force,188
+11.782,1917,Index Scan,col_key,39,col_force,189
+11.308,1996,Index Scan,col_key,40,col_force,190
+1099.372,1828,Seq Scan,,31,heap_no,191
+1003.573,1996,Seq Scan,,32,heap_no,192
+1076.206,1368,Seq Scan,,33,heap_no,193
+968.11,1638,Seq Scan,,34,heap_no,194
+967.187,1368,Seq Scan,,35,heap_no,195
+969.443,1917,Seq Scan,,36,heap_no,196
+934.719,0,Seq Scan,,37,heap_no,197
+909.231,1638,Seq Scan,,38,heap_no,198
+926.774,1917,Seq Scan,,39,heap_no,199
+958.013,1996,Seq Scan,,40,heap_no,200
+56.243,1996,ColumnarScan,,41,col_bt,201
+36.389,1368,Index Scan,col_key,42,col_bt,202
+32.423,1087,Index Scan,col_key,43,col_bt,203
+46.507,1638,ColumnarScan,,44,col_bt,204
+37.24,1638,ColumnarScan,,45,col_bt,205
+34.614,1638,Index Scan,col_key,46,col_bt,206
+35.461,1917,Index Scan,col_key,47,col_bt,207
+38.568,1917,Index Scan,col_key,48,col_bt,208
+35.61,1750,Index Scan,col_key,49,col_bt,209
+43.957,1250,ColumnarScan,,50,col_bt,210
+938.023,1996,Seq Scan,,41,heap_no,211
+965.204,1368,Seq Scan,,42,heap_no,212
+1042.823,1087,Seq Scan,,43,heap_no,213
+987.178,1638,Seq Scan,,44,heap_no,214
+979.929,1638,Seq Scan,,45,heap_no,215
+969.928,1638,Seq Scan,,46,heap_no,216
+923.571,1917,Seq Scan,,47,heap_no,217
+1056.81,1917,Seq Scan,,48,heap_no,218
+932.858,1750,Seq Scan,,49,heap_no,219
+922.461,1250,Seq Scan,,50,heap_no,220
+59.286,1996,ColumnarScan,,41,col_no,221
+364.486,1368,ColumnarScan,,42,col_no,222
+334.203,1087,ColumnarScan,,43,col_no,223
+45.605,1638,ColumnarScan,,44,col_no,224
+36.55,1638,ColumnarScan,,45,col_no,225
+337.035,1638,ColumnarScan,,46,col_no,226
+335.981,1917,ColumnarScan,,47,col_no,227
+333.262,1917,ColumnarScan,,48,col_no,228
+348.232,1750,ColumnarScan,,49,col_no,229
+50.374,1250,ColumnarScan,,50,col_no,230
+0.167,1996,Index Scan,heap_key,41,heap_bt,231
+0.652,1368,Index Scan,heap_key,42,heap_bt,232
+0.447,1087,Index Scan,heap_key,43,heap_bt,233
+0.383,1638,Index Scan,heap_key,44,heap_bt,234
+0.293,1638,Index Scan,heap_key,45,heap_bt,235
+0.465,1638,Index Scan,heap_key,46,heap_bt,236
+0.539,1917,Index Scan,heap_key,47,heap_bt,237
+0.489,1917,Index Scan,heap_key,48,heap_bt,238
+0.494,1750,Index Scan,heap_key,49,heap_bt,239
+1.987,1250,Index Scan,heap_key,50,heap_bt,240
+40.039,1996,Index Scan,col_key,41,col_force,241
+20.172,1368,Index Scan,col_key,42,col_force,242
+20.251,1087,Index Scan,col_key,43,col_force,243
+21.109,1638,Index Scan,col_key,44,col_force,244
+31.183,1638,Index Scan,col_key,45,col_force,245
+17.147,1638,Index Scan,col_key,46,col_force,246
+18.874,1917,Index Scan,col_key,47,col_force,247
+17.818,1917,Index Scan,col_key,48,col_force,248
+19.001,1750,Index Scan,col_key,49,col_force,249
+33.721,1250,Index Scan,col_key,50,col_force,250
+0.74,1996,Index Scan,heap_key,51,heap_bt,251
+0.483,1368,Index Scan,heap_key,52,heap_bt,252
+0.487,2043,Index Scan,heap_key,53,heap_bt,253
+0.44,1996,Index Scan,heap_key,54,heap_bt,254
+0.254,1368,Index Scan,heap_key,55,heap_bt,255
+0.055,1996,Index Scan,heap_key,56,heap_bt,256
+0.484,1750,Index Scan,heap_key,57,heap_bt,257
+0.074,1996,Index Scan,heap_key,58,heap_bt,258
+0.463,1828,Index Scan,heap_key,59,heap_bt,259
+0.379,1368,Index Scan,heap_key,60,heap_bt,260
+37.606,1996,ColumnarScan,,51,col_bt,261
+34.097,1368,Index Scan,col_key,52,col_bt,262
+34.146,2043,Index Scan,col_key,53,col_bt,263
+12.77,1996,Index Scan,col_key,54,col_bt,264
+18.677,1368,Index Scan,col_key,55,col_bt,265
+34.575,1996,ColumnarScan,,56,col_bt,266
+31.096,1750,Index Scan,col_key,57,col_bt,267
+53.958,1996,ColumnarScan,,58,col_bt,268
+29.715,1828,Index Scan,col_key,59,col_bt,269
+31.146,1368,Index Scan,col_key,60,col_bt,270
+35.981,1996,ColumnarScan,,51,col_no,271
+351.766,1368,ColumnarScan,,52,col_no,272
+338.655,2043,ColumnarScan,,53,col_no,273
+328.165,1996,ColumnarScan,,54,col_no,274
+351.765,1368,ColumnarScan,,55,col_no,275
+35.064,1996,ColumnarScan,,56,col_no,276
+339.232,1750,ColumnarScan,,57,col_no,277
+67.846,1996,ColumnarScan,,58,col_no,278
+357.222,1828,ColumnarScan,,59,col_no,279
+349.14,1368,ColumnarScan,,60,col_no,280
+57.567,1996,Index Scan,col_key,51,col_force,281
+12.209,1368,Index Scan,col_key,52,col_force,282
+12.359,2043,Index Scan,col_key,53,col_force,283
+12.332,1996,Index Scan,col_key,54,col_force,284
+13.244,1368,Index Scan,col_key,55,col_force,285
+16.051,1996,Index Scan,col_key,56,col_force,286
+13.249,1750,Index Scan,col_key,57,col_force,287
+16.053,1996,Index Scan,col_key,58,col_force,288
+12.039,1828,Index Scan,col_key,59,col_force,289
+12.042,1368,Index Scan,col_key,60,col_force,290
+1337.578,1996,Seq Scan,,51,heap_no,291
+916.432,1368,Seq Scan,,52,heap_no,292
+882.398,2043,Seq Scan,,53,heap_no,293
+910.357,1996,Seq Scan,,54,heap_no,294
+949.506,1368,Seq Scan,,55,heap_no,295
+961.032,1996,Seq Scan,,56,heap_no,296
+901.965,1750,Seq Scan,,57,heap_no,297
+944.633,1996,Seq Scan,,58,heap_no,298
+1023.788,1828,Seq Scan,,59,heap_no,299
+1094.765,1368,Seq Scan,,60,heap_no,300
+15.453,1917,Index Scan,col_key,61,col_force,301
+24.582,1368,Index Scan,col_key,62,col_force,302
+13.129,1676,Index Scan,col_key,63,col_force,303
+69.41,1638,Index Scan,col_key,64,col_force,304
+53.424,1368,Index Scan,col_key,65,col_force,305
+59.052,1638,Index Scan,col_key,66,col_force,306
+35.494,1996,Index Scan,col_key,67,col_force,307
+73.828,1638,Index Scan,col_key,68,col_force,308
+16.918,1917,Index Scan,col_key,69,col_force,309
+22.125,1368,Index Scan,col_key,70,col_force,310
+20.608,1917,Index Scan,col_key,61,col_bt,311
+18.294,1368,ColumnarScan,,62,col_bt,312
+17.114,1676,Index Scan,col_key,63,col_bt,313
+15.166,1638,ColumnarScan,,64,col_bt,314
+35.012,1368,ColumnarScan,,65,col_bt,315
+16.822,1638,ColumnarScan,,66,col_bt,316
+12.557,1996,Index Scan,col_key,67,col_bt,317
+94.544,1638,ColumnarScan,,68,col_bt,318
+14.056,1917,Index Scan,col_key,69,col_bt,319
+12.287,1368,Index Scan,col_key,70,col_bt,320
+0.414,1917,Index Scan,heap_key,61,heap_bt,321
+0.487,1368,Index Scan,heap_key,62,heap_bt,322
+0.513,1676,Index Scan,heap_key,63,heap_bt,323
+0.474,1638,Index Scan,heap_key,64,heap_bt,324
+0.44,1368,Index Scan,heap_key,65,heap_bt,325
+0.492,1638,Index Scan,heap_key,66,heap_bt,326
+0.533,1996,Index Scan,heap_key,67,heap_bt,327
+0.383,1638,Index Scan,heap_key,68,heap_bt,328
+0.254,1917,Index Scan,heap_key,69,heap_bt,329
+0.582,1368,Index Scan,heap_key,70,heap_bt,330
+987.608,1917,Seq Scan,,61,heap_no,331
+858.484,1368,Seq Scan,,62,heap_no,332
+874.266,1676,Seq Scan,,63,heap_no,333
+910.492,1638,Seq Scan,,64,heap_no,334
+915.14,1368,Seq Scan,,65,heap_no,335
+948.306,1638,Seq Scan,,66,heap_no,336
+906.491,1996,Seq Scan,,67,heap_no,337
+934.664,1638,Seq Scan,,68,heap_no,338
+942.891,1917,Seq Scan,,69,heap_no,339
+929.934,1368,Seq Scan,,70,heap_no,340
+445.737,1917,ColumnarScan,,61,col_no,341
+15.676,1368,ColumnarScan,,62,col_no,342
+335.602,1676,ColumnarScan,,63,col_no,343
+15.642,1638,ColumnarScan,,64,col_no,344
+36.137,1368,ColumnarScan,,65,col_no,345
+17.478,1638,ColumnarScan,,66,col_no,346
+326.629,1996,ColumnarScan,,67,col_no,347
+71.797,1638,ColumnarScan,,68,col_no,348
+327.568,1917,ColumnarScan,,69,col_no,349
+330.642,1368,ColumnarScan,,70,col_no,350
+0.418,1368,Index Scan,heap_key,71,heap_bt,351
+0.377,1368,Index Scan,heap_key,72,heap_bt,352
+0.39,1917,Index Scan,heap_key,73,heap_bt,353
+0.358,339,Index Scan,heap_key,74,heap_bt,354
+0.333,1368,Index Scan,heap_key,75,heap_bt,355
+0.409,1368,Index Scan,heap_key,76,heap_bt,356
+0.368,1996,Index Scan,heap_key,77,heap_bt,357
+0.318,1990,Index Scan,heap_key,78,heap_bt,358
+0.06,1396,Index Scan,heap_key,79,heap_bt,359
+0.206,1589,Index Scan,heap_key,80,heap_bt,360
+32.045,1368,Index Scan,col_key,71,col_force,361
+29.233,1368,Index Scan,col_key,72,col_force,362
+37.08,1917,Index Scan,col_key,73,col_force,363
+64.468,339,Index Scan,col_key,74,col_force,364
+69.201,1368,Index Scan,col_key,75,col_force,365
+21.762,1368,Index Scan,col_key,76,col_force,366
+58.414,1996,Index Scan,col_key,77,col_force,367
+39.88,1990,Index Scan,col_key,78,col_force,368
+18.555,1396,Index Scan,col_key,79,col_force,369
+11.156,1589,Index Scan,col_key,80,col_force,370
+860.567,1368,Seq Scan,,71,heap_no,371
+915.654,1368,Seq Scan,,72,heap_no,372
+848.876,1917,Seq Scan,,73,heap_no,373
+853.874,339,Seq Scan,,74,heap_no,374
+872.852,1368,Seq Scan,,75,heap_no,375
+896.986,1368,Seq Scan,,76,heap_no,376
+972.543,1996,Seq Scan,,77,heap_no,377
+969.681,1990,Seq Scan,,78,heap_no,378
+972.411,1396,Seq Scan,,79,heap_no,379
+954.664,1589,Seq Scan,,80,heap_no,380
+43.737,1368,ColumnarScan,,71,col_bt,381
+16.679,1368,Index Scan,col_key,72,col_bt,382
+18.907,1917,Index Scan,col_key,73,col_bt,383
+80.781,339,ColumnarScan,,74,col_bt,384
+20.744,1368,Index Scan,col_key,75,col_bt,385
+18.766,1368,Index Scan,col_key,76,col_bt,386
+71.176,1996,ColumnarScan,,77,col_bt,387
+16.14,1990,ColumnarScan,,78,col_bt,388
+47.408,1396,ColumnarScan,,79,col_bt,389
+42.777,1589,ColumnarScan,,80,col_bt,390
+37.87,1368,ColumnarScan,,71,col_no,391
+332.463,1368,ColumnarScan,,72,col_no,392
+332.741,1917,ColumnarScan,,73,col_no,393
+72.523,339,ColumnarScan,,74,col_no,394
+332.953,1368,ColumnarScan,,75,col_no,395
+327.676,1368,ColumnarScan,,76,col_no,396
+71.645,1996,ColumnarScan,,77,col_no,397
+15.749,1990,ColumnarScan,,78,col_no,398
+44.544,1396,ColumnarScan,,79,col_no,399
+47.666,1589,ColumnarScan,,80,col_no,400
+838.441,1638,Seq Scan,,81,heap_no,401
+892.318,1996,Seq Scan,,82,heap_no,402
+877.187,1368,Seq Scan,,83,heap_no,403
+892.646,1638,Seq Scan,,84,heap_no,404
+907.609,1638,Seq Scan,,85,heap_no,405
+883.137,1638,Seq Scan,,86,heap_no,406
+906.416,1638,Seq Scan,,87,heap_no,407
+889.784,1368,Seq Scan,,88,heap_no,408
+838.029,1996,Seq Scan,,89,heap_no,409
+861.117,1917,Seq Scan,,90,heap_no,410
+20.344,1638,ColumnarScan,,81,col_bt,411
+17.752,1996,Index Scan,col_key,82,col_bt,412
+29.671,1368,Index Scan,col_key,83,col_bt,413
+37.385,1638,Index Scan,col_key,84,col_bt,414
+48.817,1638,ColumnarScan,,85,col_bt,415
+34.053,1638,Index Scan,col_key,86,col_bt,416
+34.61,1638,Index Scan,col_key,87,col_bt,417
+46.039,1368,ColumnarScan,,88,col_bt,418
+48.203,1996,ColumnarScan,,89,col_bt,419
+21.994,1917,Index Scan,col_key,90,col_bt,420
+29.424,1638,Index Scan,col_key,81,col_force,421
+14.394,1996,Index Scan,col_key,82,col_force,422
+12.654,1368,Index Scan,col_key,83,col_force,423
+13.05,1638,Index Scan,col_key,84,col_force,424
+18.934,1638,Index Scan,col_key,85,col_force,425
+13.608,1638,Index Scan,col_key,86,col_force,426
+13.095,1638,Index Scan,col_key,87,col_force,427
+19.078,1368,Index Scan,col_key,88,col_force,428
+20.844,1996,Index Scan,col_key,89,col_force,429
+12.839,1917,Index Scan,col_key,90,col_force,430
+19.556,1638,ColumnarScan,,81,col_no,431
+382.728,1996,ColumnarScan,,82,col_no,432
+342.181,1368,ColumnarScan,,83,col_no,433
+342.351,1638,ColumnarScan,,84,col_no,434
+44.248,1638,ColumnarScan,,85,col_no,435
+328.386,1638,ColumnarScan,,86,col_no,436
+334.545,1638,ColumnarScan,,87,col_no,437
+48.255,1368,ColumnarScan,,88,col_no,438
+47.467,1996,ColumnarScan,,89,col_no,439
+346.069,1917,ColumnarScan,,90,col_no,440
+0.488,1638,Index Scan,heap_key,81,heap_bt,441
+0.377,1996,Index Scan,heap_key,82,heap_bt,442
+0.4,1368,Index Scan,heap_key,83,heap_bt,443
+0.433,1638,Index Scan,heap_key,84,heap_bt,444
+0.409,1638,Index Scan,heap_key,85,heap_bt,445
+0.415,1638,Index Scan,heap_key,86,heap_bt,446
+0.449,1638,Index Scan,heap_key,87,heap_bt,447
+0.408,1368,Index Scan,heap_key,88,heap_bt,448
+0.355,1996,Index Scan,heap_key,89,heap_bt,449
+0.492,1917,Index Scan,heap_key,90,heap_bt,450
+925.313,1917,Seq Scan,,91,heap_no,451
+940.849,1638,Seq Scan,,92,heap_no,452
+852.812,1087,Seq Scan,,93,heap_no,453
+873.984,1996,Seq Scan,,94,heap_no,454
+912.669,1750,Seq Scan,,95,heap_no,455
+992.486,1368,Seq Scan,,96,heap_no,456
+1054.314,1917,Seq Scan,,97,heap_no,457
+1039.256,1368,Seq Scan,,98,heap_no,458
+1089.342,1638,Seq Scan,,99,heap_no,459
+797.541,1368,Seq Scan,,100,heap_no,460
+0.369,1917,Index Scan,heap_key,91,heap_bt,461
+0.366,1638,Index Scan,heap_key,92,heap_bt,462
+0.346,1087,Index Scan,heap_key,93,heap_bt,463
+0.557,1996,Index Scan,heap_key,94,heap_bt,464
+0.35,1750,Index Scan,heap_key,95,heap_bt,465
+0.333,1368,Index Scan,heap_key,96,heap_bt,466
+0.334,1917,Index Scan,heap_key,97,heap_bt,467
+0.249,1368,Index Scan,heap_key,98,heap_bt,468
+0.197,1638,Index Scan,heap_key,99,heap_bt,469
+0.195,1368,Index Scan,heap_key,100,heap_bt,470
+113.821,1917,ColumnarScan,,91,col_bt,471
+16.978,1638,ColumnarScan,,92,col_bt,472
+36.999,1087,Index Scan,col_key,93,col_bt,473
+19.972,1996,Index Scan,col_key,94,col_bt,474
+25.379,1750,Index Scan,col_key,95,col_bt,475
+33.522,1368,Index Scan,col_key,96,col_bt,476
+12.534,1917,Index Scan,col_key,97,col_bt,477
+72.793,1368,ColumnarScan,,98,col_bt,478
+72.539,1638,ColumnarScan,,99,col_bt,479
+16.627,1368,Index Scan,col_key,100,col_bt,480
+27.97,1917,Index Scan,col_key,91,col_force,481
+54.151,1638,Index Scan,col_key,92,col_force,482
+12.798,1087,Index Scan,col_key,93,col_force,483
+12.356,1996,Index Scan,col_key,94,col_force,484
+13.203,1750,Index Scan,col_key,95,col_force,485
+12.821,1368,Index Scan,col_key,96,col_force,486
+13.077,1917,Index Scan,col_key,97,col_force,487
+28.207,1368,Index Scan,col_key,98,col_force,488
+27.647,1638,Index Scan,col_key,99,col_force,489
+12.774,1368,Index Scan,col_key,100,col_force,490
+76.158,1917,ColumnarScan,,91,col_no,491
+15.243,1638,ColumnarScan,,92,col_no,492
+369.031,1087,ColumnarScan,,93,col_no,493
+325.014,1996,ColumnarScan,,94,col_no,494
+328.633,1750,ColumnarScan,,95,col_no,495
+330.0,1368,ColumnarScan,,96,col_no,496
+329.142,1917,ColumnarScan,,97,col_no,497
+71.689,1368,ColumnarScan,,98,col_no,498
+71.177,1638,ColumnarScan,,99,col_no,499
+328.074,1368,ColumnarScan,,100,col_no,500

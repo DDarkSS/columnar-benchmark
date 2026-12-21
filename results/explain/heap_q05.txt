@@ -1,0 +1,19 @@
+-- SELECT COUNT(DISTINCT UserID) FROM hits_heap;
+Aggregate  (cost=1740306.70..1740306.71 rows=1 width=8) (actual time=1375.946..1375.946 rows=1.00 loops=1)
+  Buffers: shared hit=60276, temp read=14681 written=14684
+  ->  Sort  (cost=1690358.40..1715332.55 rows=9989659 width=8) (actual time=932.398..1188.856 rows=10000000.00 loops=1)
+        Sort Key: userid
+        Sort Method: external merge  Disk: 117448kB
+        Buffers: shared hit=60276, temp read=14681 written=14684
+        ->  Index Only Scan using hits_heap_pkey on hits_heap  (cost=0.56..392379.95 rows=9989659 width=8) (actual time=29.619..373.739 rows=10000000.00 loops=1)
+              Heap Fetches: 11
+              Index Searches: 1
+              Buffers: shared hit=60273
+Planning:
+  Buffers: shared hit=148 read=3
+Planning Time: 0.724 ms
+JIT:
+  Functions: 4
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 0.100 ms (Deform 0.024 ms), Inlining 19.640 ms, Optimization 4.213 ms, Emission 5.775 ms, Total 29.728 ms
+Execution Time: 1388.235 ms

@@ -1,0 +1,31 @@
+-- SELECT DATE_TRUNC('minute', EventTime) AS M, COUNT(*) AS PageViews FROM hits_heap WHERE CounterID = 62 AND EventDate >= '2013-07-14' AND EventDate <= '2013-07-15' AND IsRefresh = 0 AND DontCountHits = 0 GROUP BY DATE_TRUNC('minute', EventTime) ORDER BY DATE_TRUNC('minute', EventTime) LIMIT 10 OFFSET 1000;
+Limit  (cost=272636.79..272638.60 rows=10 width=16) (actual time=119.199..127.450 rows=10.00 loops=1)
+  Buffers: shared hit=56925
+  ->  GroupAggregate  (cost=272455.94..288098.88 rows=86495 width=16) (actual time=88.111..122.689 rows=1010.00 loops=1)
+        Group Key: (date_trunc('minute'::text, eventtime))
+        Buffers: shared hit=56925
+        ->  Gather Merge  (cost=272455.94..286427.22 rows=118094 width=8) (actual time=88.062..113.148 rows=386347.00 loops=1)
+              Workers Planned: 3
+              Workers Launched: 3
+              Buffers: shared hit=56925
+              ->  Sort  (cost=271455.90..271551.13 rows=38095 width=8) (actual time=79.916..81.832 rows=97829.50 loops=4)
+                    Sort Key: (date_trunc('minute'::text, eventtime))
+                    Sort Method: quicksort  Memory: 6145kB
+                    Buffers: shared hit=56925
+                    Worker 0:  Sort Method: quicksort  Memory: 6145kB
+                    Worker 1:  Sort Method: quicksort  Memory: 6145kB
+                    Worker 2:  Sort Method: quicksort  Memory: 6145kB
+                    ->  Parallel Index Scan using hits_heap_pkey on hits_heap  (cost=0.56..268557.38 rows=38095 width=8) (actual time=3.158..73.468 rows=139526.25 loops=4)
+                          Index Cond: ((counterid = 62) AND (eventdate >= '2013-07-14'::date) AND (eventdate <= '2013-07-15'::date))
+                          Filter: ((isrefresh = 0) AND (dontcounthits = 0))
+                          Rows Removed by Filter: 13846
+                          Index Searches: 1
+                          Buffers: shared hit=56904
+Planning:
+  Buffers: shared hit=243
+Planning Time: 0.830 ms
+JIT:
+  Functions: 29
+  Options: Inlining false, Optimization false, Expressions true, Deforming true
+  Timing: Generation 1.592 ms (Deform 0.928 ms), Inlining 0.000 ms, Optimization 0.874 ms, Emission 16.420 ms, Total 18.886 ms
+Execution Time: 135.914 ms

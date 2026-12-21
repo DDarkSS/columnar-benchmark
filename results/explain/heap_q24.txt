@@ -1,0 +1,23 @@
+-- SELECT * FROM hits_heap WHERE URL LIKE '%google%' ORDER BY EventTime LIMIT 10;
+Limit  (cost=921897.05..921897.08 rows=10 width=620) (actual time=1114.173..1118.504 rows=10.00 loops=1)
+  Buffers: shared hit=22789 read=870846
+  ->  Sort  (cost=921897.05..921899.36 rows=924 width=620) (actual time=1089.462..1093.792 rows=10.00 loops=1)
+        Sort Key: eventtime
+        Sort Method: top-N heapsort  Memory: 45kB
+        Buffers: shared hit=22789 read=870846
+        ->  Gather  (cost=1000.00..921877.08 rows=924 width=620) (actual time=31.153..1093.566 rows=646.00 loops=1)
+              Workers Planned: 4
+              Workers Launched: 4
+              Buffers: shared hit=22786 read=870846
+              ->  Parallel Seq Scan on hits_heap  (cost=0.00..920784.68 rows=231 width=620) (actual time=51.049..1080.038 rows=129.20 loops=5)
+                    Filter: (url ~~ '%google%'::text)
+                    Rows Removed by Filter: 1999871
+                    Buffers: shared hit=22786 read=870846
+Planning:
+  Buffers: shared hit=493 read=6
+Planning Time: 1.295 ms
+JIT:
+  Functions: 11
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 0.750 ms (Deform 0.334 ms), Inlining 102.176 ms, Optimization 18.787 ms, Emission 24.119 ms, Total 145.831 ms
+Execution Time: 1126.188 ms

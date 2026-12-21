@@ -1,0 +1,27 @@
+-- SELECT SearchPhrase, COUNT(DISTINCT UserID) AS u FROM hits_columnar WHERE SearchPhrase <> '' GROUP BY SearchPhrase ORDER BY u DESC LIMIT 10;
+Limit  (cost=152524.85..152524.88 rows=10 width=17) (actual time=2175.807..2175.808 rows=10.00 loops=1)
+  Buffers: shared hit=12147, temp read=13760 written=13762
+  ->  Sort  (cost=152524.85..152536.32 rows=4589 width=17) (actual time=2173.550..2173.550 rows=10.00 loops=1)
+        Sort Key: (count(DISTINCT userid)) DESC
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=12147, temp read=13760 written=13762
+        ->  GroupAggregate  (cost=142112.29..152425.68 rows=4589 width=17) (actual time=1846.410..2142.006 rows=835092.00 loops=1)
+              Group Key: searchphrase
+              Buffers: shared hit=12144, temp read=13760 written=13762
+              ->  Sort  (cost=142112.29..145534.79 rows=1369000 width=17) (actual time=1846.383..1995.264 rows=1374133.00 loops=1)
+                    Sort Key: searchphrase, userid
+                    Sort Method: external merge  Disk: 110080kB
+                    Buffers: shared hit=12144, temp read=13760 written=13762
+                    ->  Custom Scan (ColumnarScan) on hits_columnar  (cost=0.00..2579.08 rows=1369000 width=17) (actual time=0.617..486.571 rows=1374133.00 loops=1)
+                          Filter: (searchphrase <> ''::text)
+                          Rows Removed by Filter: 8625867
+                          Columnar Projected Columns: userid, searchphrase
+                          Buffers: shared hit=12141
+Planning:
+  Buffers: shared hit=627
+Planning Time: 1.485 ms
+JIT:
+  Functions: 8
+  Options: Inlining false, Optimization false, Expressions true, Deforming true
+  Timing: Generation 0.166 ms (Deform 0.042 ms), Inlining 0.000 ms, Optimization 0.104 ms, Emission 2.173 ms, Total 2.442 ms
+Execution Time: 2188.942 ms

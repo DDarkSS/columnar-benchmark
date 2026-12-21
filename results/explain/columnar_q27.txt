@@ -1,0 +1,16 @@
+-- SELECT SearchPhrase FROM hits_columnar WHERE SearchPhrase <> '' ORDER BY EventTime, SearchPhrase LIMIT 10;
+Limit  (cost=32162.68..32162.71 rows=10 width=17) (actual time=550.659..550.661 rows=10.00 loops=1)
+  Buffers: shared hit=14821
+  ->  Sort  (cost=32162.68..35585.18 rows=1369000 width=17) (actual time=550.658..550.659 rows=10.00 loops=1)
+        Sort Key: eventtime, searchphrase
+        Sort Method: top-N heapsort  Memory: 27kB
+        Buffers: shared hit=14821
+        ->  Custom Scan (ColumnarScan) on hits_columnar  (cost=0.00..2579.08 rows=1369000 width=17) (actual time=0.693..496.238 rows=1374133.00 loops=1)
+              Filter: (searchphrase <> ''::text)
+              Rows Removed by Filter: 8625867
+              Columnar Projected Columns: eventtime, searchphrase
+              Buffers: shared hit=14815
+Planning:
+  Buffers: shared hit=563
+Planning Time: 1.438 ms
+Execution Time: 550.678 ms

@@ -1,0 +1,21 @@
+-- SELECT COUNT(*) FROM hits_heap;
+Finalize Aggregate  (cost=324701.46..324701.47 rows=1 width=8) (actual time=268.400..274.125 rows=1.00 loops=1)
+  Buffers: shared hit=60385
+  ->  Gather  (cost=324701.04..324701.45 rows=4 width=8) (actual time=268.064..274.118 rows=5.00 loops=1)
+        Workers Planned: 4
+        Workers Launched: 4
+        Buffers: shared hit=60385
+        ->  Partial Aggregate  (cost=323701.04..323701.05 rows=1 width=8) (actual time=260.007..260.007 rows=1.00 loops=5)
+              Buffers: shared hit=60385
+              ->  Parallel Index Only Scan using hits_heap_pkey on hits_heap  (cost=0.56..317457.50 rows=2497415 width=0) (actual time=0.018..215.078 rows=2000000.00 loops=5)
+                    Heap Fetches: 11
+                    Index Searches: 1
+                    Buffers: shared hit=60385
+Planning:
+  Buffers: shared hit=129
+Planning Time: 0.527 ms
+JIT:
+  Functions: 12
+  Options: Inlining false, Optimization false, Expressions true, Deforming true
+  Timing: Generation 0.295 ms (Deform 0.000 ms), Inlining 0.000 ms, Optimization 0.314 ms, Emission 6.473 ms, Total 7.083 ms
+Execution Time: 281.353 ms

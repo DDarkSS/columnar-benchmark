@@ -1,0 +1,1 @@
+{"sql": "SELECT SUM(AdvEngineID), COUNT(*), AVG(ResolutionWidth) FROM verify_20261221.heap;", "rows": [["3152344", "10000000", "1508.8046441000000000"]]}

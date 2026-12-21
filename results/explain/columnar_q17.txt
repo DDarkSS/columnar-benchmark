@@ -1,0 +1,22 @@
+-- SELECT UserID, SearchPhrase, COUNT(*) FROM hits_columnar GROUP BY UserID, SearchPhrase ORDER BY COUNT(*) DESC LIMIT 10;
+Limit  (cost=109188.72..109188.75 rows=10 width=25) (actual time=2252.242..2252.244 rows=10.00 loops=1)
+  Buffers: shared hit=12144, temp read=24573 written=42919
+  ->  Sort  (cost=109188.72..111688.72 rows=1000000 width=25) (actual time=2249.657..2249.659 rows=10.00 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 26kB
+        Buffers: shared hit=12144, temp read=24573 written=42919
+        ->  HashAggregate  (cost=77579.08..87579.08 rows=1000000 width=25) (actual time=1546.625..2162.840 rows=2124907.00 loops=1)
+              Group Key: userid, searchphrase
+              Batches: 5  Memory Usage: 131129kB  Disk Usage: 196808kB
+              Buffers: shared hit=12141, temp read=24573 written=42919
+              ->  Custom Scan (ColumnarScan) on hits_columnar  (cost=0.00..2579.08 rows=10000000 width=17) (actual time=0.629..522.040 rows=10000000.00 loops=1)
+                    Columnar Projected Columns: userid, searchphrase
+                    Buffers: shared hit=12141
+Planning:
+  Buffers: shared hit=607
+Planning Time: 1.456 ms
+JIT:
+  Functions: 11
+  Options: Inlining false, Optimization false, Expressions true, Deforming true
+  Timing: Generation 0.342 ms (Deform 0.064 ms), Inlining 0.000 ms, Optimization 0.199 ms, Emission 3.745 ms, Total 4.286 ms
+Execution Time: 2268.389 ms

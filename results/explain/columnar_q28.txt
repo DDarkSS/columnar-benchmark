@@ -1,0 +1,26 @@
+-- SELECT CounterID, AVG(length(URL)) AS l, COUNT(*) AS c FROM hits_columnar WHERE URL <> '' GROUP BY CounterID HAVING COUNT(*) > 100000 ORDER BY l DESC LIMIT 25;
+Limit  (cost=102580.06..102580.12 rows=25 width=44) (actual time=2318.265..2318.266 rows=12.00 loops=1)
+  Buffers: shared hit=24522
+  ->  Sort  (cost=102580.06..102580.12 rows=26 width=44) (actual time=2315.527..2315.528 rows=12.00 loops=1)
+        Sort Key: (avg(length(url))) DESC
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=24522
+        ->  HashAggregate  (cost=102578.26..102579.45 rows=26 width=44) (actual time=2315.495..2315.505 rows=12.00 loops=1)
+              Group Key: counterid
+              Filter: (count(*) > 100000)
+              Batches: 1  Memory Usage: 40kB
+              Rows Removed by Filter: 100
+              Buffers: shared hit=24519
+              ->  Custom Scan (ColumnarScan) on hits_columnar  (cost=0.00..2579.08 rows=9999918 width=91) (actual time=1.139..1016.309 rows=9999356.00 loops=1)
+                    Filter: (url <> ''::text)
+                    Rows Removed by Filter: 644
+                    Columnar Projected Columns: counterid, url
+                    Buffers: shared hit=24519
+Planning:
+  Buffers: shared hit=661 read=2
+Planning Time: 1.659 ms
+JIT:
+  Functions: 11
+  Options: Inlining false, Optimization false, Expressions true, Deforming true
+  Timing: Generation 0.225 ms (Deform 0.036 ms), Inlining 0.000 ms, Optimization 0.102 ms, Emission 2.657 ms, Total 2.985 ms
+Execution Time: 2325.855 ms

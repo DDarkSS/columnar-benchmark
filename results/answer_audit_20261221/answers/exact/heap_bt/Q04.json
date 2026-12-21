@@ -1,0 +1,1 @@
+{"sql": "SELECT sum(UserID), count(*) FROM verify_20261221.heap;", "rows": [["25131007489380998843148972", "10000000"]]}

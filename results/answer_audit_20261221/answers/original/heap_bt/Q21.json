@@ -1,0 +1,1 @@
+{"sql": "SELECT COUNT(*) FROM verify_20261221.heap WHERE URL LIKE '%google%';", "rows": [["646"]]}

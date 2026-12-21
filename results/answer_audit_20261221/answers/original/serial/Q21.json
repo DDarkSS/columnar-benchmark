@@ -1,0 +1,1 @@
+{"sql": "SELECT COUNT(*) FROM public.hits_heap WHERE URL LIKE '%google%';", "rows": [["646"]]}

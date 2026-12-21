@@ -1,0 +1,38 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 4K of event 'cpu-clock:u'
+# Event count (approx.): 5361700176
+#
+# Overhead  Command   Shared Object         Symbol                                   
+# ........  ........  ....................  .........................................
+#
+    24.46%  postgres  postgres              [.] ExecInterpExpr
+    12.75%  postgres  citus_columnar.so     [.] ReadChunkGroupNextRow.part.0
+     8.66%  postgres  citus_columnar.so     [.] BeginChunkGroupRead
+     8.15%  postgres  citus_columnar.so     [.] ColumnarReadNextRow
+     7.68%  postgres  citus_columnar.so     [.] columnar_getnextslot
+     5.35%  postgres  citus_columnar.so     [.] ColumnarScanNext
+     5.18%  postgres  postgres              [.] ExecScan
+     4.41%  postgres  citus_columnar.so     [.] row_number_to_tid
+     3.27%  postgres  ld-musl-aarch64.so.1  [.] memset
+     3.10%  postgres  postgres              [.] MemoryContextReset
+     2.01%  postgres  postgres              [.] tts_virtual_clear
+     1.89%  postgres  citus_columnar.so     [.] ExecStoreVirtualTuple@plt
+     1.66%  postgres  postgres              [.] int24ne
+     1.54%  postgres  postgres              [.] ExecStoreVirtualTuple
+     1.54%  postgres  postgres              [.] heap_deform_tuple
+     0.63%  postgres  libzstd.so.1.5.7      [.] 0x000000000002c578
+     0.44%  postgres  ld-musl-aarch64.so.1  [.] memcpy
+     0.40%  postgres  libzstd.so.1.5.7      [.] 0x000000000007aff4
+     0.40%  postgres  postgres              [.] AllocSetAlloc
+     0.37%  postgres  postgres              [.] palloc0
+     0.28%  postgres  postgres              [.] heap_hot_search_buffer
+     0.26%  postgres  citus_columnar.so     [.] mem_prim_move
+
+
+#
+# (Cannot load tips.txt file, install linux-tools-doc to see tips!)
+#

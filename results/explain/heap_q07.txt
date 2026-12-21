@@ -1,0 +1,21 @@
+-- SELECT MIN(EventDate), MAX(EventDate) FROM hits_heap;
+Finalize Aggregate  (cost=330945.01..330945.02 rows=1 width=8) (actual time=243.175..248.463 rows=1.00 loops=1)
+  Buffers: shared hit=60385
+  ->  Gather  (cost=330944.58..330944.99 rows=4 width=8) (actual time=243.120..248.457 rows=5.00 loops=1)
+        Workers Planned: 4
+        Workers Launched: 4
+        Buffers: shared hit=60385
+        ->  Partial Aggregate  (cost=329944.58..329944.59 rows=1 width=8) (actual time=234.714..234.715 rows=1.00 loops=5)
+              Buffers: shared hit=60385
+              ->  Parallel Index Only Scan using hits_heap_pkey on hits_heap  (cost=0.56..317457.50 rows=2497415 width=4) (actual time=0.009..184.698 rows=2000000.00 loops=5)
+                    Heap Fetches: 11
+                    Index Searches: 1
+                    Buffers: shared hit=60385
+Planning:
+  Buffers: shared hit=159 read=1
+Planning Time: 0.605 ms
+JIT:
+  Functions: 12
+  Options: Inlining false, Optimization false, Expressions true, Deforming true
+  Timing: Generation 0.453 ms (Deform 0.000 ms), Inlining 0.000 ms, Optimization 0.370 ms, Emission 7.651 ms, Total 8.474 ms
+Execution Time: 256.092 ms

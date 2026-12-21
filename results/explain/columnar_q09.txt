@@ -1,0 +1,25 @@
+-- SELECT RegionID, COUNT(DISTINCT UserID) AS u FROM hits_columnar GROUP BY RegionID ORDER BY u DESC LIMIT 10;
+Limit  (cost=1411180.45..1411180.48 rows=10 width=12) (actual time=2571.602..2571.604 rows=10.00 loops=1)
+  Buffers: shared hit=8703 read=597, temp read=31805 written=31813
+  ->  Sort  (cost=1411180.45..1411182.43 rows=792 width=12) (actual time=2536.051..2536.052 rows=10.00 loops=1)
+        Sort Key: (count(DISTINCT userid)) DESC
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=8703 read=597, temp read=31805 written=31813
+        ->  GroupAggregate  (cost=1336155.42..1411163.34 rows=792 width=12) (actual time=1887.977..2535.907 rows=3586.00 loops=1)
+              Group Key: regionid
+              Buffers: shared hit=8700 read=597, temp read=31805 written=31813
+              ->  Sort  (cost=1336155.42..1361155.42 rows=10000000 width=12) (actual time=1880.591..2292.743 rows=10000000.00 loops=1)
+                    Sort Key: regionid, userid
+                    Sort Method: external merge  Disk: 254440kB
+                    Buffers: shared hit=8700 read=597, temp read=31805 written=31813
+                    ->  Custom Scan (ColumnarScan) on hits_columnar  (cost=0.00..2579.08 rows=10000000 width=12) (actual time=0.567..410.573 rows=10000000.00 loops=1)
+                          Columnar Projected Columns: regionid, userid
+                          Buffers: shared hit=8697 read=597
+Planning:
+  Buffers: shared hit=601
+Planning Time: 1.541 ms
+JIT:
+  Functions: 7
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 0.146 ms (Deform 0.036 ms), Inlining 18.113 ms, Optimization 7.674 ms, Emission 9.782 ms, Total 35.715 ms
+Execution Time: 2588.523 ms

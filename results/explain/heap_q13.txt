@@ -1,0 +1,42 @@
+-- SELECT SearchPhrase, COUNT(*) AS c FROM hits_heap WHERE SearchPhrase <> '' GROUP BY SearchPhrase ORDER BY c DESC LIMIT 10;
+Limit  (cost=926194.27..926194.29 rows=10 width=17) (actual time=1634.106..1636.571 rows=10.00 loops=1)
+  Buffers: shared hit=8295 read=881502
+  ->  Sort  (cost=926194.27..926205.46 rows=4478 width=17) (actual time=1550.325..1552.789 rows=10.00 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 26kB
+        Buffers: shared hit=8295 read=881502
+        ->  Finalize GroupAggregate  (cost=923818.47..926097.50 rows=4478 width=17) (actual time=1250.367..1510.056 rows=835092.00 loops=1)
+              Group Key: searchphrase
+              Buffers: shared hit=8292 read=881502
+              ->  Gather Merge  (cost=923818.47..925963.16 rows=17912 width=17) (actual time=1250.338..1429.449 rows=932136.00 loops=1)
+                    Workers Planned: 4
+                    Workers Launched: 4
+                    Buffers: shared hit=8292 read=881502
+                    ->  Sort  (cost=922818.41..922829.61 rows=4478 width=17) (actual time=1230.203..1236.530 rows=186427.20 loops=5)
+                          Sort Key: searchphrase
+                          Sort Method: quicksort  Memory: 23302kB
+                          Buffers: shared hit=8271 read=881502
+                          Worker 0:  Sort Method: quicksort  Memory: 22455kB
+                          Worker 1:  Sort Method: quicksort  Memory: 22532kB
+                          Worker 2:  Sort Method: quicksort  Memory: 22646kB
+                          Worker 3:  Sort Method: quicksort  Memory: 22133kB
+                          ->  Partial HashAggregate  (cost=922502.07..922546.85 rows=4478 width=17) (actual time=998.172..1009.165 rows=186427.20 loops=5)
+                                Group Key: searchphrase
+                                Batches: 1  Memory Usage: 24601kB
+                                Buffers: shared hit=8134 read=881502
+                                Worker 0:  Batches: 1  Memory Usage: 24601kB
+                                Worker 1:  Batches: 1  Memory Usage: 24601kB
+                                Worker 2:  Batches: 1  Memory Usage: 24601kB
+                                Worker 3:  Batches: 1  Memory Usage: 24601kB
+                                ->  Parallel Seq Scan on hits_heap  (cost=0.00..920784.68 rows=343478 width=9) (actual time=73.947..917.164 rows=274826.60 loops=5)
+                                      Filter: (searchphrase <> ''::text)
+                                      Rows Removed by Filter: 1725173
+                                      Buffers: shared hit=8065 read=881502
+Planning:
+  Buffers: shared hit=243
+Planning Time: 0.764 ms
+JIT:
+  Functions: 54
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 2.741 ms (Deform 1.813 ms), Inlining 103.700 ms, Optimization 179.539 ms, Emission 168.290 ms, Total 454.269 ms
+Execution Time: 1645.475 ms

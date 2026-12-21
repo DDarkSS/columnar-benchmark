@@ -1,0 +1,4 @@
+BEGIN;
+DROP TABLE verify_20261221.heap, verify_20261221.col;
+DROP SCHEMA verify_20261221;
+COMMIT;

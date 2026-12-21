@@ -1,0 +1,1 @@
+{"sql": "SELECT sum(UserID), count(*) FROM public.hits_columnar;", "rows": [["25131007489380998843148972", "10000000"]]}

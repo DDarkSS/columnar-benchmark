@@ -1,0 +1,3 @@
+engine	source	rows	avg_userid	sum_userid_wide	avg_userid_wide
+PostgreSQL 18.4	hits_columnar	10000000	2513100748938099884	25131007489380998843148972	
+ClickHouse 26.8.44.3	clickhouse local; original hits.tsv field 10 as Int64	10000000	-653315757734.8666	25131007489380998843148972	2513100748938099700

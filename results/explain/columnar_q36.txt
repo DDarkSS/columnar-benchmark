@@ -1,0 +1,22 @@
+-- SELECT ClientIP, ClientIP - 1, ClientIP - 2, ClientIP - 3, COUNT(*) AS c FROM hits_columnar GROUP BY ClientIP, ClientIP - 1, ClientIP - 2, ClientIP - 3 ORDER BY c DESC LIMIT 10;
+Limit  (cost=206323.93..206323.96 rows=10 width=24) (actual time=1743.395..1743.397 rows=10.00 loops=1)
+  Buffers: shared hit=6102
+  ->  Sort  (cost=206323.93..206645.74 rows=128725 width=24) (actual time=1739.436..1739.437 rows=10.00 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 26kB
+        Buffers: shared hit=6102
+        ->  HashAggregate  (cost=201289.54..203542.23 rows=128725 width=24) (actual time=1628.012..1702.736 rows=1020483.00 loops=1)
+              Group Key: clientip, (clientip - 1), (clientip - 2), (clientip - 3)
+              Batches: 1  Memory Usage: 81953kB
+              Buffers: shared hit=6099
+              ->  Custom Scan (ColumnarScan) on hits_columnar  (cost=0.00..76289.54 rows=10000000 width=16) (actual time=0.381..463.130 rows=10000000.00 loops=1)
+                    Columnar Projected Columns: clientip
+                    Buffers: shared hit=6099
+Planning:
+  Buffers: shared hit=596
+Planning Time: 1.447 ms
+JIT:
+  Functions: 9
+  Options: Inlining false, Optimization false, Expressions true, Deforming true
+  Timing: Generation 0.249 ms (Deform 0.074 ms), Inlining 0.000 ms, Optimization 0.118 ms, Emission 3.858 ms, Total 4.225 ms
+Execution Time: 1752.752 ms

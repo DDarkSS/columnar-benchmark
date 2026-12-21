@@ -1,0 +1,159 @@
+{
+  "q": 33,
+  "config": "heap_bt",
+  "query": "SELECT WatchID, ClientIP, COUNT(*) AS c, SUM(IsRefresh), AVG(ResolutionWidth) FROM bench_idx_20261221.heap GROUP BY WatchID, ClientIP ORDER BY c DESC LIMIT 10;",
+  "plan": {
+    "Plan": {
+      "Node Type": "Limit",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 2143943.65,
+      "Total Cost": 2143943.68,
+      "Plan Rows": 10,
+      "Plan Width": 60,
+      "Actual Rows": 10.0,
+      "Actual Loops": 1,
+      "Disabled": false,
+      "Shared Hit Blocks": 91210,
+      "Shared Read Blocks": 798359,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 58946,
+      "Temp Written Blocks": 117887,
+      "Plans": [
+        {
+          "Node Type": "Sort",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 2143943.65,
+          "Total Cost": 2168943.65,
+          "Plan Rows": 10000000,
+          "Plan Width": 60,
+          "Actual Rows": 10.0,
+          "Actual Loops": 1,
+          "Disabled": false,
+          "Sort Key": [
+            "(count(*)) DESC"
+          ],
+          "Sort Method": "top-N heapsort",
+          "Sort Space Used": 25,
+          "Sort Space Type": "Memory",
+          "Shared Hit Blocks": 91210,
+          "Shared Read Blocks": 798359,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 58946,
+          "Temp Written Blocks": 117887,
+          "Plans": [
+            {
+              "Node Type": "Aggregate",
+              "Strategy": "Hashed",
+              "Partial Mode": "Simple",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 1705191.0,
+              "Total Cost": 1927847.25,
+              "Plan Rows": 10000000,
+              "Plan Width": 60,
+              "Actual Rows": 10000000.0,
+              "Actual Loops": 1,
+              "Disabled": false,
+              "Group Key": [
+                "watchid",
+                "clientip"
+              ],
+              "Planned Partitions": 32,
+              "HashAgg Batches": 33,
+              "Peak Memory Usage": 131345,
+              "Disk Usage": 488840,
+              "Shared Hit Blocks": 91207,
+              "Shared Read Blocks": 798359,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 58946,
+              "Temp Written Blocks": 117887,
+              "Plans": [
+                {
+                  "Node Type": "Seq Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Relation Name": "heap",
+                  "Alias": "heap",
+                  "Startup Cost": 0.0,
+                  "Total Cost": 989566.0,
+                  "Plan Rows": 10000000,
+                  "Plan Width": 16,
+                  "Actual Rows": 10000000.0,
+                  "Actual Loops": 1,
+                  "Disabled": false,
+                  "Shared Hit Blocks": 91207,
+                  "Shared Read Blocks": 798359,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Planning": {
+      "Shared Hit Blocks": 185,
+      "Shared Read Blocks": 1,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    },
+    "Planning Time": 5.995,
+    "Triggers": [],
+    "JIT": {
+      "Functions": 14,
+      "Options": {
+        "Inlining": true,
+        "Optimization": true,
+        "Expressions": true,
+        "Deforming": true
+      }
+    },
+    "Execution Time": 10039.559
+  },
+  "rows": [
+    10,
+    10
+  ],
+  "index": [],
+  "samples_ms": [
+    10015.862,
+    10958.335
+  ],
+  "checks": null,
+  "seq": 139,
+  "start": "2026-12-21T10:38:41+03:00",
+  "end": "2026-12-21T10:39:12+03:00"
+}

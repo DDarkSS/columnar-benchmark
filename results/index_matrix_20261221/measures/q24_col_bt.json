@@ -1,0 +1,128 @@
+{
+  "q": 24,
+  "config": "col_bt",
+  "query": "SELECT * FROM bench_idx_20261221.col WHERE URL LIKE '%google%' ORDER BY EventTime LIMIT 10;",
+  "plan": {
+    "Plan": {
+      "Node Type": "Limit",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 135421.95,
+      "Total Cost": 135421.97,
+      "Plan Rows": 10,
+      "Plan Width": 620,
+      "Actual Rows": 10.0,
+      "Actual Loops": 1,
+      "Disabled": false,
+      "Shared Hit Blocks": 233355,
+      "Shared Read Blocks": 115428,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 9675,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0,
+      "Plans": [
+        {
+          "Node Type": "Sort",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 135421.95,
+          "Total Cost": 135424.27,
+          "Plan Rows": 928,
+          "Plan Width": 620,
+          "Actual Rows": 10.0,
+          "Actual Loops": 1,
+          "Disabled": false,
+          "Sort Key": [
+            "eventtime"
+          ],
+          "Sort Method": "top-N heapsort",
+          "Sort Space Used": 42,
+          "Sort Space Type": "Memory",
+          "Shared Hit Blocks": 233355,
+          "Shared Read Blocks": 115428,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 9675,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Custom Scan",
+              "Parent Relationship": "Outer",
+              "Custom Plan Provider": "ColumnarScan",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "col",
+              "Alias": "col",
+              "Startup Cost": 0.0,
+              "Total Cost": 135401.89,
+              "Plan Rows": 928,
+              "Plan Width": 620,
+              "Actual Rows": 646.0,
+              "Actual Loops": 1,
+              "Disabled": false,
+              "Filter": "(url ~~ '%google%'::text)",
+              "Rows Removed by Filter": 9999354,
+              "Columnar Projected Columns": "watchid, javaenable, title, goodevent, eventtime, eventdate, counterid, clientip, regionid, userid, counterclass, os, useragent, url, referer, isrefresh, referercategoryid, refererregionid, urlcategoryid, urlregionid, resolutionwidth, resolutionheight, resolutiondepth, flashmajor, flashminor, flashminor2, netmajor, netminor, useragentmajor, useragentminor, cookieenable, javascriptenable, ismobile, mobilephone, mobilephonemodel, params, ipnetworkid, traficsourceid, searchengineid, searchphrase, advengineid, isartifical, windowclientwidth, windowclientheight, clienttimezone, clienteventtime, silverlightversion1, silverlightversion2, silverlightversion3, silverlightversion4, pagecharset, codeversion, islink, isdownload, isnotbounce, funiqid, originalurl, hid, isoldcounter, isevent, isparameter, dontcounthits, withhash, hitcolor, localeventtime, age, sex, income, interests, robotness, remoteip, windowname, openername, historylength, browserlanguage, browsercountry, socialnetwork, socialaction, httperror, sendtiming, dnstiming, connecttiming, responsestarttiming, responseendtiming, fetchtiming, socialsourcenetworkid, socialsourcepage, paramprice, paramorderid, paramcurrency, paramcurrencyid, openstatservicename, openstatcampaignid, openstatadid, openstatsourceid, utmsource, utmmedium, utmcampaign, utmcontent, utmterm, fromtag, hasgclid, refererhash, urlhash, clid",
+              "Shared Hit Blocks": 233352,
+              "Shared Read Blocks": 115428,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 9675,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            }
+          ]
+        }
+      ]
+    },
+    "Planning": {
+      "Shared Hit Blocks": 577,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    },
+    "Planning Time": 1.207,
+    "Triggers": [],
+    "JIT": {
+      "Functions": 2,
+      "Options": {
+        "Inlining": false,
+        "Optimization": false,
+        "Expressions": true,
+        "Deforming": true
+      }
+    },
+    "Execution Time": 12148.432
+  },
+  "rows": [
+    10,
+    10
+  ],
+  "index": [],
+  "samples_ms": [
+    10120.015,
+    9841.601
+  ],
+  "checks": null,
+  "seq": 17,
+  "start": "2026-12-21T10:20:17+03:00",
+  "end": "2026-12-21T10:20:49+03:00"
+}

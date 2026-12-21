@@ -1,0 +1,10 @@
+-- SELECT UserID FROM hits_heap WHERE UserID = 435090932899640449;
+Index Only Scan using hits_heap_pkey on hits_heap  (cost=0.56..3777.22 rows=219 width=8) (actual time=1.298..1.298 rows=0.00 loops=1)
+  Index Cond: (userid = '435090932899640449'::bigint)
+  Heap Fetches: 0
+  Index Searches: 313
+  Buffers: shared hit=1236 read=66
+Planning:
+  Buffers: shared hit=139
+Planning Time: 0.596 ms
+Execution Time: 1.323 ms

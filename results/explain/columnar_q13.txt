@@ -1,0 +1,20 @@
+-- SELECT SearchPhrase, COUNT(*) AS c FROM hits_columnar WHERE SearchPhrase <> '' GROUP BY SearchPhrase ORDER BY c DESC LIMIT 10;
+Limit  (cost=8279.60..8279.62 rows=10 width=17) (actual time=631.544..631.546 rows=10.00 loops=1)
+  Buffers: shared hit=8486
+  ->  Sort  (cost=8279.60..8291.07 rows=4589 width=17) (actual time=631.544..631.545 rows=10.00 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 26kB
+        Buffers: shared hit=8486
+        ->  HashAggregate  (cost=8134.54..8180.43 rows=4589 width=17) (actual time=543.225..598.964 rows=835092.00 loops=1)
+              Group Key: searchphrase
+              Batches: 1  Memory Usage: 114713kB
+              Buffers: shared hit=8483
+              ->  Custom Scan (ColumnarScan) on hits_columnar  (cost=0.00..1289.54 rows=1369000 width=9) (actual time=0.488..349.009 rows=1374133.00 loops=1)
+                    Filter: (searchphrase <> ''::text)
+                    Rows Removed by Filter: 8625867
+                    Columnar Projected Columns: searchphrase
+                    Buffers: shared hit=8483
+Planning:
+  Buffers: shared hit=622
+Planning Time: 1.519 ms
+Execution Time: 633.048 ms

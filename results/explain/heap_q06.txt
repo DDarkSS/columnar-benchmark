@@ -1,0 +1,17 @@
+-- SELECT COUNT(DISTINCT SearchPhrase) FROM hits_heap;
+Aggregate  (cost=2371532.84..2371532.85 rows=1 width=8) (actual time=3646.229..3646.229 rows=1.00 loops=1)
+  Buffers: shared hit=3054 read=886692, temp read=16091 written=16094
+  ->  Sort  (cost=2321584.55..2346558.69 rows=9989659 width=9) (actual time=2933.983..3420.709 rows=10000000.00 loops=1)
+        Sort Key: searchphrase
+        Sort Method: external merge  Disk: 128728kB
+        Buffers: shared hit=3054 read=886692, temp read=16091 written=16094
+        ->  Seq Scan on hits_heap  (cost=0.00..989463.59 rows=9989659 width=9) (actual time=39.037..1385.630 rows=10000000.00 loops=1)
+              Buffers: shared hit=2881 read=886686
+Planning:
+  Buffers: shared hit=173 read=2
+Planning Time: 0.662 ms
+JIT:
+  Functions: 5
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 0.192 ms (Deform 0.129 ms), Inlining 17.408 ms, Optimization 10.434 ms, Emission 11.193 ms, Total 39.227 ms
+Execution Time: 3655.555 ms

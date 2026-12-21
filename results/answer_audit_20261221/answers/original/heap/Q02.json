@@ -1,0 +1,1 @@
+{"sql": "SELECT COUNT(*) FROM public.hits_heap WHERE AdvEngineID <> 0;", "rows": [["202134"]]}

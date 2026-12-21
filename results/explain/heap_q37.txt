@@ -1,0 +1,25 @@
+-- SELECT URL, COUNT(*) AS PageViews FROM hits_heap WHERE CounterID = 62 AND EventDate >= '2013-07-01' AND EventDate <= '2013-07-31' AND DontCountHits = 0 AND IsRefresh = 0 AND URL <> '' GROUP BY URL ORDER BY PageViews DESC LIMIT 10;
+Limit  (cost=875051.81..875051.84 rows=10 width=95) (actual time=395.646..395.647 rows=10.00 loops=1)
+  Buffers: shared hit=4391 read=49962
+  ->  Sort  (cost=875051.81..875242.36 rows=76217 width=95) (actual time=326.679..326.680 rows=10.00 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 26kB
+        Buffers: shared hit=4391 read=49962
+        ->  HashAggregate  (cost=872642.62..873404.79 rows=76217 width=95) (actual time=296.091..313.430 rows=249190.00 loops=1)
+              Group Key: url
+              Batches: 1  Memory Usage: 49177kB
+              Buffers: shared hit=4388 read=49962
+              ->  Index Scan using hits_heap_pkey on hits_heap  (cost=0.56..870320.71 rows=464383 width=87) (actual time=0.076..210.601 rows=558097.00 loops=1)
+                    Index Cond: ((counterid = 62) AND (eventdate >= '2013-07-01'::date) AND (eventdate <= '2013-07-31'::date))
+                    Filter: ((url <> ''::text) AND (dontcounthits = 0) AND (isrefresh = 0))
+                    Rows Removed by Filter: 55393
+                    Index Searches: 1
+                    Buffers: shared hit=3699 read=49962
+Planning:
+  Buffers: shared hit=287
+Planning Time: 0.853 ms
+JIT:
+  Functions: 13
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 0.494 ms (Deform 0.306 ms), Inlining 18.654 ms, Optimization 26.172 ms, Emission 24.162 ms, Total 69.482 ms
+Execution Time: 404.660 ms

@@ -1,0 +1,1 @@
+{"sql": "SELECT COUNT(DISTINCT SearchPhrase) FROM check_answers_20261221;", "rows": [["835093"]]}

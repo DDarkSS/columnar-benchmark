@@ -1,0 +1,18 @@
+-- SELECT 1, URL, COUNT(*) AS c FROM hits_columnar GROUP BY 1, URL ORDER BY c DESC LIMIT 10;
+Limit  (cost=54862.60..54862.63 rows=10 width=99) (actual time=3327.727..3327.729 rows=10.00 loops=1)
+  Buffers: shared hit=22367, temp read=103315 written=180438
+  ->  Sort  (cost=54862.60..55145.19 rows=113037 width=99) (actual time=3327.726..3327.728 rows=10.00 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 26kB
+        Buffers: shared hit=22367, temp read=103315 written=180438
+        ->  HashAggregate  (cost=51289.54..52419.91 rows=113037 width=99) (actual time=2065.117..3187.169 rows=2620109.00 loops=1)
+              Group Key: url
+              Batches: 5  Memory Usage: 131129kB  Disk Usage: 828184kB
+              Buffers: shared hit=22364, temp read=103315 written=180438
+              ->  Custom Scan (ColumnarScan) on hits_columnar  (cost=0.00..1289.54 rows=10000000 width=87) (actual time=1.042..744.101 rows=10000000.00 loops=1)
+                    Columnar Projected Columns: url
+                    Buffers: shared hit=22364
+Planning:
+  Buffers: shared hit=611
+Planning Time: 1.426 ms
+Execution Time: 3354.587 ms

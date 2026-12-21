@@ -1,0 +1,4 @@
+event_time_microseconds	server_us	read_rows	read_bytes	result_rows	query_cache_usage	selected_marks	condition_cache_hits	condition_cache_misses
+2026-11-23 12:18:29.139220	7515	875819	7006552	0	None	109	0	6
+2026-11-23 12:18:29.223934	899	0	0	0	None	0	6	0
+2026-11-23 12:18:29.304509	925	0	0	0	None	0	6	0

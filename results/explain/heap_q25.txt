@@ -1,0 +1,27 @@
+-- SELECT SearchPhrase FROM hits_heap WHERE SearchPhrase <> '' ORDER BY EventTime LIMIT 10;
+Limit  (cost=929207.18..929208.38 rows=10 width=17) (actual time=955.753..960.101 rows=10.00 loops=1)
+  Buffers: shared hit=20309 read=869406
+  ->  Gather Merge  (cost=929207.18..1093712.04 rows=1373912 width=17) (actual time=909.941..914.288 rows=10.00 loops=1)
+        Workers Planned: 4
+        Workers Launched: 4
+        Buffers: shared hit=20309 read=869406
+        ->  Sort  (cost=928207.12..929065.82 rows=343478 width=17) (actual time=901.105..901.105 rows=8.60 loops=5)
+              Sort Key: eventtime
+              Sort Method: top-N heapsort  Memory: 26kB
+              Buffers: shared hit=20309 read=869406
+              Worker 0:  Sort Method: top-N heapsort  Memory: 26kB
+              Worker 1:  Sort Method: top-N heapsort  Memory: 26kB
+              Worker 2:  Sort Method: top-N heapsort  Memory: 27kB
+              Worker 3:  Sort Method: top-N heapsort  Memory: 26kB
+              ->  Parallel Seq Scan on hits_heap  (cost=0.00..920784.68 rows=343478 width=17) (actual time=41.445..884.185 rows=274826.60 loops=5)
+                    Filter: (searchphrase <> ''::text)
+                    Rows Removed by Filter: 1725173
+                    Buffers: shared hit=20161 read=869406
+Planning:
+  Buffers: shared hit=176
+Planning Time: 0.768 ms
+JIT:
+  Functions: 21
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 1.731 ms (Deform 1.276 ms), Inlining 108.053 ms, Optimization 71.362 ms, Emission 73.010 ms, Total 254.155 ms
+Execution Time: 968.205 ms

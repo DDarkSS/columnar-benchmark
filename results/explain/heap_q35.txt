@@ -1,0 +1,33 @@
+-- SELECT 1, URL, COUNT(*) AS c FROM hits_heap GROUP BY 1, URL ORDER BY c DESC LIMIT 10;
+Limit  (cost=963280.43..963280.45 rows=10 width=99) (actual time=3071.672..3071.745 rows=10.00 loops=1)
+  Buffers: shared hit=40441 read=858462, temp read=39081 written=68448
+  ->  Sort  (cost=963280.43..963471.35 rows=76368 width=99) (actual time=3013.670..3013.743 rows=10.00 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 27kB
+        Buffers: shared hit=40441 read=858462, temp read=39081 written=68448
+        ->  Finalize HashAggregate  (cost=960866.46..961630.14 rows=76368 width=99) (actual time=2325.423..2871.832 rows=2620109.00 loops=1)
+              Group Key: url
+              Batches: 5  Memory Usage: 135225kB  Disk Usage: 314408kB
+              Buffers: shared hit=40438 read=858462, temp read=39081 written=68448
+              ->  Gather  (cost=928028.22..959339.10 rows=305472 width=95) (actual time=1357.625..1517.843 rows=3432597.00 loops=1)
+                    Workers Planned: 4
+                    Workers Launched: 4
+                    Buffers: shared hit=38008 read=858462
+                    ->  Partial HashAggregate  (cost=927028.22..927791.90 rows=76368 width=95) (actual time=1348.661..1392.369 rows=686519.40 loops=5)
+                          Group Key: url
+                          Batches: 1  Memory Usage: 118809kB
+                          Buffers: shared hit=38008 read=858462
+                          Worker 0:  Batches: 1  Memory Usage: 110617kB
+                          Worker 1:  Batches: 1  Memory Usage: 114713kB
+                          Worker 2:  Batches: 1  Memory Usage: 114713kB
+                          Worker 3:  Batches: 1  Memory Usage: 114713kB
+                          ->  Parallel Seq Scan on hits_heap  (cost=0.00..914541.15 rows=2497415 width=87) (actual time=0.320..524.963 rows=2000000.00 loops=5)
+                                Buffers: shared hit=31105 read=858462
+Planning:
+  Buffers: shared hit=242
+Planning Time: 0.670 ms
+JIT:
+  Functions: 51
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 1.633 ms (Deform 0.727 ms), Inlining 105.996 ms, Optimization 93.702 ms, Emission 88.286 ms, Total 289.617 ms
+Execution Time: 3093.458 ms

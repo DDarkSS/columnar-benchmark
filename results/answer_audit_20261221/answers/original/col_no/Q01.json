@@ -1,0 +1,1 @@
+{"sql": "SELECT COUNT(*) FROM verify_20261221.col;", "rows": [["10000000"]]}

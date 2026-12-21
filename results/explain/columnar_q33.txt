@@ -1,0 +1,22 @@
+-- SELECT WatchID, ClientIP, COUNT(*) AS c, SUM(IsRefresh), AVG(ResolutionWidth) FROM hits_columnar GROUP BY WatchID, ClientIP ORDER BY c DESC LIMIT 10;
+Limit  (cost=1159535.82..1159535.85 rows=10 width=60) (actual time=5517.616..5517.618 rows=10.00 loops=1)
+  Buffers: shared hit=22828, temp read=40816 written=83327
+  ->  Sort  (cost=1159535.82..1184535.82 rows=10000000 width=60) (actual time=5468.517..5468.519 rows=10.00 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=22828, temp read=40816 written=83327
+        ->  HashAggregate  (cost=720783.17..943439.42 rows=10000000 width=60) (actual time=1818.694..5057.074 rows=10000000.00 loops=1)
+              Group Key: watchid, clientip
+              Planned Partitions: 32  Batches: 33  Memory Usage: 131345kB  Disk Usage: 352264kB
+              Buffers: shared hit=22825, temp read=40816 written=83327
+              ->  Custom Scan (ColumnarScan) on hits_columnar  (cost=0.00..5158.17 rows=10000000 width=16) (actual time=1.080..542.110 rows=10000000.00 loops=1)
+                    Columnar Projected Columns: watchid, clientip, isrefresh, resolutionwidth
+                    Buffers: shared hit=22825
+Planning:
+  Buffers: shared hit=613
+Planning Time: 1.500 ms
+JIT:
+  Functions: 12
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 0.421 ms (Deform 0.083 ms), Inlining 28.422 ms, Optimization 28.400 ms, Emission 29.184 ms, Total 86.427 ms
+Execution Time: 5535.617 ms

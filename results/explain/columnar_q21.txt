@@ -1,0 +1,12 @@
+-- SELECT COUNT(*) FROM hits_columnar WHERE URL LIKE '%google%';
+Aggregate  (cost=1291.86..1291.87 rows=1 width=8) (actual time=1443.875..1443.875 rows=1.00 loops=1)
+  Buffers: shared hit=4972 read=17392
+  ->  Custom Scan (ColumnarScan) on hits_columnar  (cost=0.00..1289.54 rows=927 width=0) (actual time=17.730..1443.824 rows=646.00 loops=1)
+        Filter: (url ~~ '%google%'::text)
+        Rows Removed by Filter: 9999354
+        Columnar Projected Columns: url
+        Buffers: shared hit=4972 read=17392
+Planning:
+  Buffers: shared hit=572
+Planning Time: 1.518 ms
+Execution Time: 1443.896 ms

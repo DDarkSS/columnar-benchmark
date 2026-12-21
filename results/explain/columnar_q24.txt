@@ -1,0 +1,20 @@
+-- SELECT * FROM hits_columnar WHERE URL LIKE '%google%' ORDER BY EventTime LIMIT 10;
+Limit  (cost=135421.93..135421.95 rows=10 width=619) (actual time=9032.721..9032.722 rows=10.00 loops=1)
+  Buffers: shared hit=253101 read=95683
+  ->  Sort  (cost=135421.93..135424.24 rows=927 width=619) (actual time=9031.603..9031.604 rows=10.00 loops=1)
+        Sort Key: eventtime
+        Sort Method: top-N heapsort  Memory: 42kB
+        Buffers: shared hit=253101 read=95683
+        ->  Custom Scan (ColumnarScan) on hits_columnar  (cost=0.00..135401.89 rows=927 width=619) (actual time=128.565..9030.779 rows=646.00 loops=1)
+              Filter: (url ~~ '%google%'::text)
+              Rows Removed by Filter: 9999354
+              Columnar Projected Columns: watchid, javaenable, title, goodevent, eventtime, eventdate, counterid, clientip, regionid, userid, counterclass, os, useragent, url, referer, isrefresh, referercategoryid, refererregionid, urlcategoryid, urlregionid, resolutionwidth, resolutionheight, resolutiondepth, flashmajor, flashminor, flashminor2, netmajor, netminor, useragentmajor, useragentminor, cookieenable, javascriptenable, ismobile, mobilephone, mobilephonemodel, params, ipnetworkid, traficsourceid, searchengineid, searchphrase, advengineid, isartifical, windowclientwidth, windowclientheight, clienttimezone, clienteventtime, silverlightversion1, silverlightversion2, silverlightversion3, silverlightversion4, pagecharset, codeversion, islink, isdownload, isnotbounce, funiqid, originalurl, hid, isoldcounter, isevent, isparameter, dontcounthits, withhash, hitcolor, localeventtime, age, sex, income, interests, robotness, remoteip, windowname, openername, historylength, browserlanguage, browsercountry, socialnetwork, socialaction, httperror, sendtiming, dnstiming, connecttiming, responsestarttiming, responseendtiming, fetchtiming, socialsourcenetworkid, socialsourcepage, paramprice, paramorderid, paramcurrency, paramcurrencyid, openstatservicename, openstatcampaignid, openstatadid, openstatsourceid, utmsource, utmmedium, utmcampaign, utmcontent, utmterm, fromtag, hasgclid, refererhash, urlhash, clid
+              Buffers: shared hit=253098 read=95683
+Planning:
+  Buffers: shared hit=581
+Planning Time: 1.541 ms
+JIT:
+  Functions: 2
+  Options: Inlining false, Optimization false, Expressions true, Deforming true
+  Timing: Generation 0.047 ms (Deform 0.000 ms), Inlining 0.000 ms, Optimization 0.065 ms, Emission 1.058 ms, Total 1.170 ms
+Execution Time: 9040.613 ms

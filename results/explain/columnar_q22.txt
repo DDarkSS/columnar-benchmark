@@ -1,0 +1,23 @@
+-- SELECT SearchPhrase, MIN(URL), COUNT(*) AS c FROM hits_columnar WHERE URL LIKE '%google%' AND SearchPhrase <> '' GROUP BY SearchPhrase ORDER BY c DESC LIMIT 10;
+Limit  (cost=2588.74..2588.77 rows=10 width=49) (actual time=1543.015..1543.016 rows=10.00 loops=1)
+  Buffers: shared hit=22662 read=5152
+  ->  Sort  (cost=2588.74..2589.06 rows=125 width=49) (actual time=1543.014..1543.015 rows=10.00 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 28kB
+        Buffers: shared hit=22662 read=5152
+        ->  GroupAggregate  (cost=2583.52..2586.04 rows=125 width=49) (actual time=1542.987..1542.994 rows=39.00 loops=1)
+              Group Key: searchphrase
+              Buffers: shared hit=22659 read=5152
+              ->  Sort  (cost=2583.52..2583.84 rows=127 width=96) (actual time=1542.981..1542.983 rows=44.00 loops=1)
+                    Sort Key: searchphrase
+                    Sort Method: quicksort  Memory: 32kB
+                    Buffers: shared hit=22659 read=5152
+                    ->  Custom Scan (ColumnarScan) on hits_columnar  (cost=0.00..2579.08 rows=127 width=96) (actual time=56.783..1542.943 rows=44.00 loops=1)
+                          Filter: ((url ~~ '%google%'::text) AND (searchphrase <> ''::text))
+                          Rows Removed by Filter: 9999956
+                          Columnar Projected Columns: url, searchphrase
+                          Buffers: shared hit=22656 read=5152
+Planning:
+  Buffers: shared hit=642
+Planning Time: 1.466 ms
+Execution Time: 1543.039 ms

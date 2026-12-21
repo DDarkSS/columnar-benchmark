@@ -1,0 +1,22 @@
+-- SELECT WindowClientWidth, WindowClientHeight, COUNT(*) AS PageViews FROM hits_columnar WHERE CounterID = 62 AND EventDate >= '2013-07-01' AND EventDate <= '2013-07-31' AND IsRefresh = 0 AND DontCountHits = 0 AND URLHash = 2868770270353813622 GROUP BY WindowClientWidth, WindowClientHeight ORDER BY PageViews DESC LIMIT 10 OFFSET 10000;
+Limit  (cost=924.47..924.47 rows=1 width=12) (actual time=65.107..65.108 rows=0.00 loops=1)
+  Buffers: shared hit=10499
+  ->  Sort  (cost=913.48..924.47 rows=4396 width=12) (actual time=64.795..64.961 rows=9536.00 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: quicksort  Memory: 757kB
+        Buffers: shared hit=10499
+        ->  HashAggregate  (cost=603.52..647.48 rows=4396 width=12) (actual time=63.870..64.357 rows=9536.00 loops=1)
+              Group Key: windowclientwidth, windowclientheight
+              Batches: 1  Memory Usage: 793kB
+              Buffers: shared hit=10496
+              ->  Custom Scan (ColumnarScan) on hits_columnar  (cost=0.00..570.48 rows=4405 width=4) (actual time=1.735..58.181 rows=85938.00 loops=1)
+                    Filter: ((eventdate >= '2013-07-01'::date) AND (eventdate <= '2013-07-31'::date) AND (counterid = 62) AND (isrefresh = 0) AND (dontcounthits = 0) AND (urlhash = '2868770270353813622'::bigint))
+                    Rows Removed by Filter: 534062
+                    Columnar Projected Columns: eventdate, counterid, isrefresh, windowclientwidth, windowclientheight, dontcounthits, urlhash
+                    Columnar Chunk Group Filters: ((counterid = 62) AND (dontcounthits = 0))
+                    Columnar Chunk Groups Removed by Filter: 938
+                    Buffers: shared hit=10496
+Planning:
+  Buffers: shared hit=742
+Planning Time: 1.560 ms
+Execution Time: 65.168 ms

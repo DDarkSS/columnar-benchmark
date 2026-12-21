@@ -1,0 +1,35 @@
+-- SELECT UserID, COUNT(*) FROM hits_heap GROUP BY UserID ORDER BY COUNT(*) DESC LIMIT 10;
+Limit  (cost=351910.89..351910.91 rows=10 width=16) (actual time=801.727..801.791 rows=10.00 loops=1)
+  Buffers: shared hit=60388
+  ->  Sort  (cost=351910.89..352024.44 rows=45420 width=16) (actual time=796.226..796.289 rows=10.00 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=60388
+        ->  Finalize HashAggregate  (cost=350475.18..350929.38 rows=45420 width=16) (actual time=642.270..757.016 rows=1530334.00 loops=1)
+              Group Key: userid
+              Batches: 1  Memory Usage: 127001kB
+              Buffers: shared hit=60385
+              ->  Gather  (cost=330944.58..349566.78 rows=181680 width=16) (actual time=320.802..386.400 rows=1639391.00 loops=1)
+                    Workers Planned: 4
+                    Workers Launched: 4
+                    Buffers: shared hit=60385
+                    ->  Partial HashAggregate  (cost=329944.58..330398.78 rows=45420 width=16) (actual time=312.127..330.965 rows=327878.20 loops=5)
+                          Group Key: userid
+                          Batches: 1  Memory Usage: 24601kB
+                          Buffers: shared hit=60385
+                          Worker 0:  Batches: 1  Memory Usage: 24601kB
+                          Worker 1:  Batches: 1  Memory Usage: 24601kB
+                          Worker 2:  Batches: 1  Memory Usage: 24601kB
+                          Worker 3:  Batches: 1  Memory Usage: 24601kB
+                          ->  Parallel Index Only Scan using hits_heap_pkey on hits_heap  (cost=0.56..317457.50 rows=2497415 width=8) (actual time=0.016..153.400 rows=2000000.00 loops=5)
+                                Heap Fetches: 11
+                                Index Searches: 1
+                                Buffers: shared hit=60385
+Planning:
+  Buffers: shared hit=210
+Planning Time: 0.610 ms
+JIT:
+  Functions: 43
+  Options: Inlining false, Optimization false, Expressions true, Deforming true
+  Timing: Generation 1.112 ms (Deform 0.262 ms), Inlining 0.000 ms, Optimization 0.483 ms, Emission 13.494 ms, Total 15.090 ms
+Execution Time: 811.650 ms

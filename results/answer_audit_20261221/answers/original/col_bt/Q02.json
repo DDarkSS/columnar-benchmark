@@ -1,0 +1,1 @@
+{"sql": "SELECT COUNT(*) FROM verify_20261221.col WHERE AdvEngineID <> 0;", "rows": [["202134"]]}

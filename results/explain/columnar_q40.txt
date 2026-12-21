@@ -1,0 +1,22 @@
+-- SELECT TraficSourceID, SearchEngineID, AdvEngineID, CASE WHEN (SearchEngineID = 0 AND AdvEngineID = 0) THEN Referer ELSE '' END AS Src, URL AS Dst, COUNT(*) AS PageViews FROM hits_columnar WHERE CounterID = 62 AND EventDate >= '2013-07-01' AND EventDate <= '2013-07-31' AND IsRefresh = 0 GROUP BY TraficSourceID, SearchEngineID, AdvEngineID, Src, Dst ORDER BY PageViews DESC LIMIT 10 OFFSET 1000;
+Limit  (cost=38020.21..38020.23 rows=10 width=133) (actual time=317.540..317.541 rows=10.00 loops=1)
+  Buffers: shared hit=9995
+  ->  Sort  (cost=38017.71..39003.81 rows=394442 width=133) (actual time=317.505..317.525 rows=1010.00 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 324kB
+        Buffers: shared hit=9995
+        ->  HashAggregate  (cost=10445.94..16362.57 rows=394442 width=133) (actual time=259.202..287.796 rows=354662.00 loops=1)
+              Group Key: traficsourceid, searchengineid, advengineid, CASE WHEN ((searchengineid = 0) AND (advengineid = 0)) THEN referer ELSE ''::text END, url
+              Batches: 1  Memory Usage: 102425kB
+              Buffers: shared hit=9992
+              ->  Custom Scan (ColumnarScan) on hits_columnar  (cost=0.00..3107.44 rows=489233 width=125) (actual time=2.429..134.877 rows=600288.00 loops=1)
+                    Filter: ((eventdate >= '2013-07-01'::date) AND (eventdate <= '2013-07-31'::date) AND (counterid = 62) AND (isrefresh = 0))
+                    Rows Removed by Filter: 19712
+                    Columnar Projected Columns: eventdate, counterid, url, referer, isrefresh, traficsourceid, searchengineid, advengineid
+                    Columnar Chunk Group Filters: (counterid = 62)
+                    Columnar Chunk Groups Removed by Filter: 938
+                    Buffers: shared hit=9992
+Planning:
+  Buffers: shared hit=724
+Planning Time: 1.639 ms
+Execution Time: 319.465 ms

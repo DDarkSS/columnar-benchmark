@@ -1,0 +1,10 @@
+-- SELECT UserID FROM hits_columnar WHERE UserID = 435090932899640449;
+Custom Scan (ColumnarScan) on hits_columnar  (cost=0.00..1289.54 rows=47 width=8) (actual time=204.824..204.825 rows=0.00 loops=1)
+  Filter: (userid = '435090932899640449'::bigint)
+  Rows Removed by Filter: 10000000
+  Columnar Projected Columns: userid
+  Buffers: shared hit=6697
+Planning:
+  Buffers: shared hit=566
+Planning Time: 1.404 ms
+Execution Time: 204.842 ms

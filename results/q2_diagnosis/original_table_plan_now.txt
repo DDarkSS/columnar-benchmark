@@ -1,0 +1,6 @@
+Output: count()
+
+MergingAggregated
+│  Keys:
+│  Aggregates: count()
+└──ReadFromPreparedSource (Optimized trivial count with sparsity filter)

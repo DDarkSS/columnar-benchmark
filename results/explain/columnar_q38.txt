@@ -1,0 +1,22 @@
+-- SELECT Title, COUNT(*) AS PageViews FROM hits_columnar WHERE CounterID = 62 AND EventDate >= '2013-07-01' AND EventDate <= '2013-07-31' AND DontCountHits = 0 AND IsRefresh = 0 AND Title <> '' GROUP BY Title ORDER BY PageViews DESC LIMIT 10;
+Limit  (cost=3162.94..3162.96 rows=10 width=119) (actual time=118.880..118.881 rows=10.00 loops=1)
+  Buffers: shared hit=10180
+  ->  Sort  (cost=3162.94..3244.98 rows=32819 width=119) (actual time=118.879..118.880 rows=10.00 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 27kB
+        Buffers: shared hit=10180
+        ->  HashAggregate  (cost=2125.54..2453.73 rows=32819 width=119) (actual time=115.425..117.396 rows=36179.00 loops=1)
+              Group Key: title
+              Batches: 1  Memory Usage: 5145kB
+              Buffers: shared hit=10177
+              ->  Custom Scan (ColumnarScan) on hits_columnar  (cost=0.00..407.48 rows=343611 width=111) (actual time=1.694..70.176 rows=548873.00 loops=1)
+                    Filter: ((eventdate >= '2013-07-01'::date) AND (eventdate <= '2013-07-31'::date) AND (title <> ''::text) AND (counterid = 62) AND (dontcounthits = 0) AND (isrefresh = 0))
+                    Rows Removed by Filter: 71127
+                    Columnar Projected Columns: title, eventdate, counterid, isrefresh, dontcounthits
+                    Columnar Chunk Group Filters: ((counterid = 62) AND (dontcounthits = 0))
+                    Columnar Chunk Groups Removed by Filter: 938
+                    Buffers: shared hit=10177
+Planning:
+  Buffers: shared hit=776
+Planning Time: 1.632 ms
+Execution Time: 119.056 ms

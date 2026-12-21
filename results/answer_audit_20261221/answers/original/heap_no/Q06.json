@@ -1,0 +1,1 @@
+{"sql": "SELECT COUNT(DISTINCT SearchPhrase) FROM verify_20261221.heap;", "rows": [["835093"]]}

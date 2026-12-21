@@ -1,0 +1,21 @@
+-- SELECT UserID, SearchPhrase, COUNT(*) FROM hits_heap GROUP BY UserID, SearchPhrase ORDER BY COUNT(*) DESC LIMIT 10;
+Limit  (cost=1095962.99..1095963.01 rows=10 width=25) (actual time=5173.734..5173.736 rows=10.00 loops=1)
+  Buffers: shared hit=12417 read=877182, temp read=35792 written=62546
+  ->  Sort  (cost=1095962.99..1098460.40 rows=998966 width=25) (actual time=5098.246..5098.247 rows=10.00 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 26kB
+        Buffers: shared hit=12417 read=877182, temp read=35792 written=62546
+        ->  HashAggregate  (cost=1064386.03..1074375.69 rows=998966 width=25) (actual time=4377.162..5015.152 rows=2124907.00 loops=1)
+              Group Key: userid, searchphrase
+              Batches: 5  Memory Usage: 131129kB  Disk Usage: 287064kB
+              Buffers: shared hit=12414 read=877182, temp read=35792 written=62546
+              ->  Seq Scan on hits_heap  (cost=0.00..989463.59 rows=9989659 width=17) (actual time=0.100..668.348 rows=10000000.00 loops=1)
+                    Buffers: shared hit=12385 read=877182
+Planning:
+  Buffers: shared hit=248
+Planning Time: 0.645 ms
+JIT:
+  Functions: 11
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 0.526 ms (Deform 0.230 ms), Inlining 19.604 ms, Optimization 31.779 ms, Emission 32.701 ms, Total 84.610 ms
+Execution Time: 5187.747 ms

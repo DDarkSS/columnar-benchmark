@@ -1,0 +1,23 @@
+-- SELECT MobilePhoneModel, COUNT(DISTINCT UserID) AS u FROM hits_columnar WHERE MobilePhoneModel <> '' GROUP BY MobilePhoneModel ORDER BY u DESC LIMIT 10;
+Limit  (cost=37327.59..37327.62 rows=10 width=9) (actual time=481.124..481.125 rows=10.00 loops=1)
+  Buffers: shared hit=8636 read=275
+  ->  Sort  (cost=37327.59..37327.64 rows=18 width=9) (actual time=481.123..481.124 rows=10.00 loops=1)
+        Sort Key: (count(DISTINCT userid)) DESC
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=8636 read=275
+        ->  GroupAggregate  (cost=34709.54..37327.22 rows=18 width=9) (actual time=463.334..481.105 rows=90.00 loops=1)
+              Group Key: mobilephonemodel
+              Buffers: shared hit=8633 read=275
+              ->  Sort  (cost=34709.54..35582.04 rows=349000 width=9) (actual time=463.326..469.761 rows=349834.00 loops=1)
+                    Sort Key: mobilephonemodel, userid
+                    Sort Method: quicksort  Memory: 23266kB
+                    Buffers: shared hit=8633 read=275
+                    ->  Custom Scan (ColumnarScan) on hits_columnar  (cost=0.00..2579.08 rows=349000 width=9) (actual time=0.600..348.538 rows=349834.00 loops=1)
+                          Filter: (mobilephonemodel <> ''::text)
+                          Rows Removed by Filter: 9650166
+                          Columnar Projected Columns: userid, mobilephonemodel
+                          Buffers: shared hit=8630 read=275
+Planning:
+  Buffers: shared hit=627
+Planning Time: 1.460 ms
+Execution Time: 481.462 ms

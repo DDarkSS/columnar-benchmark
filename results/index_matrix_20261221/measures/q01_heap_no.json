@@ -1,0 +1,155 @@
+{
+  "q": 1,
+  "config": "heap_no",
+  "query": "SELECT COUNT(*) FROM bench_idx_20261221.heap;",
+  "plan": {
+    "Plan": {
+      "Node Type": "Aggregate",
+      "Strategy": "Plain",
+      "Partial Mode": "Finalize",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 921816.42,
+      "Total Cost": 921816.43,
+      "Plan Rows": 1,
+      "Plan Width": 8,
+      "Actual Rows": 1.0,
+      "Actual Loops": 1,
+      "Disabled": false,
+      "Shared Hit Blocks": 8640,
+      "Shared Read Blocks": 880926,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0,
+      "Plans": [
+        {
+          "Node Type": "Gather",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 921816.0,
+          "Total Cost": 921816.41,
+          "Plan Rows": 4,
+          "Plan Width": 8,
+          "Actual Rows": 5.0,
+          "Actual Loops": 1,
+          "Disabled": false,
+          "Workers Planned": 4,
+          "Workers Launched": 4,
+          "Single Copy": false,
+          "Shared Hit Blocks": 8640,
+          "Shared Read Blocks": 880926,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Aggregate",
+              "Strategy": "Plain",
+              "Partial Mode": "Partial",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 920816.0,
+              "Total Cost": 920816.01,
+              "Plan Rows": 1,
+              "Plan Width": 8,
+              "Actual Rows": 1.0,
+              "Actual Loops": 5,
+              "Disabled": false,
+              "Shared Hit Blocks": 8640,
+              "Shared Read Blocks": 880926,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Workers": [],
+              "Plans": [
+                {
+                  "Node Type": "Seq Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": true,
+                  "Async Capable": false,
+                  "Relation Name": "heap",
+                  "Alias": "heap",
+                  "Startup Cost": 0.0,
+                  "Total Cost": 914566.0,
+                  "Plan Rows": 2500000,
+                  "Plan Width": 0,
+                  "Actual Rows": 2000000.0,
+                  "Actual Loops": 5,
+                  "Disabled": false,
+                  "Shared Hit Blocks": 8640,
+                  "Shared Read Blocks": 880926,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Workers": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Planning": {
+      "Shared Hit Blocks": 8,
+      "Shared Read Blocks": 1,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    },
+    "Planning Time": 0.093,
+    "Triggers": [],
+    "JIT": {
+      "Functions": 12,
+      "Options": {
+        "Inlining": true,
+        "Optimization": true,
+        "Expressions": true,
+        "Deforming": true
+      }
+    },
+    "Execution Time": 958.835
+  },
+  "rows": [
+    1,
+    1
+  ],
+  "index": [],
+  "samples_ms": [
+    864.979,
+    856.777
+  ],
+  "checks": [
+    "10000000",
+    "10000000"
+  ],
+  "seq": 21,
+  "start": "2026-12-21T10:21:25+03:00",
+  "end": "2026-12-21T10:21:28+03:00"
+}

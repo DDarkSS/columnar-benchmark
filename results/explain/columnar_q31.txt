@@ -1,0 +1,20 @@
+-- SELECT SearchEngineID, ClientIP, COUNT(*) AS c, SUM(IsRefresh), AVG(ResolutionWidth) FROM hits_columnar WHERE SearchPhrase <> '' GROUP BY SearchEngineID, ClientIP ORDER BY c DESC LIMIT 10;
+Limit  (cost=49844.79..49844.82 rows=10 width=54) (actual time=1027.812..1027.814 rows=10.00 loops=1)
+  Buffers: shared hit=18602 read=111
+  ->  Sort  (cost=49844.79..51771.27 rows=770591 width=54) (actual time=1027.812..1027.812 rows=10.00 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=18602 read=111
+        ->  HashAggregate  (cost=23560.21..33192.60 rows=770591 width=54) (actual time=813.489..998.862 rows=747905.00 loops=1)
+              Group Key: searchengineid, clientip
+              Batches: 1  Memory Usage: 122897kB
+              Buffers: shared hit=18599 read=111
+              ->  Custom Scan (ColumnarScan) on hits_columnar  (cost=0.00..6447.71 rows=1369000 width=10) (actual time=0.732..590.122 rows=1374133.00 loops=1)
+                    Filter: (searchphrase <> ''::text)
+                    Rows Removed by Filter: 8625867
+                    Columnar Projected Columns: clientip, isrefresh, resolutionwidth, searchengineid, searchphrase
+                    Buffers: shared hit=18599 read=111
+Planning:
+  Buffers: shared hit=673
+Planning Time: 1.556 ms
+Execution Time: 1029.679 ms

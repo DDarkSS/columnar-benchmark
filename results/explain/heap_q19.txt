@@ -1,0 +1,21 @@
+-- SELECT UserID, extract(minute FROM EventTime) AS m, SearchPhrase, COUNT(*) FROM hits_heap GROUP BY UserID, m, SearchPhrase ORDER BY COUNT(*) DESC LIMIT 10;
+Limit  (cost=1148408.70..1148408.72 rows=10 width=57) (actual time=4950.227..4950.229 rows=10.00 loops=1)
+  Buffers: shared hit=14145 read=875454, temp read=38797 written=67778
+  ->  Sort  (cost=1148408.70..1150906.11 rows=998966 width=57) (actual time=4878.699..4878.700 rows=10.00 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=14145 read=875454, temp read=38797 written=67778
+        ->  HashAggregate  (cost=1114334.33..1126821.40 rows=998966 width=57) (actual time=3416.553..4661.556 rows=4905642.00 loops=1)
+              Group Key: userid, EXTRACT(minute FROM eventtime), searchphrase
+              Batches: 5  Memory Usage: 114745kB  Disk Usage: 310744kB
+              Buffers: shared hit=14142 read=875454, temp read=38797 written=67778
+              ->  Seq Scan on hits_heap  (cost=0.00..1014437.74 rows=9989659 width=49) (actual time=0.110..1628.542 rows=10000000.00 loops=1)
+                    Buffers: shared hit=14113 read=875454
+Planning:
+  Buffers: shared hit=263
+Planning Time: 0.678 ms
+JIT:
+  Functions: 12
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 0.567 ms (Deform 0.204 ms), Inlining 24.861 ms, Optimization 26.156 ms, Emission 29.174 ms, Total 80.759 ms
+Execution Time: 4964.107 ms

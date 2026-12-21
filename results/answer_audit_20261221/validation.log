@@ -1,0 +1,8 @@
+['heap', 'serial', 'citus', 'ch'] Counter({'same': 31, 'different': 10, 'order': 2}) ['4:different', '18:different', '22:different', '23:order', '25:order', '28:different', '29:different', '32:different', '33:different', '39:different', '40:different', '41:different']
+['heap_no', 'heap_bt', 'col_no', 'col_bt'] Counter({'same': 39, 'different': 3, 'order': 1}) ['18:different', '25:order', '39:different', '41:different']
+['heap', 'serial', 'citus', 'ch', 'heap_no', 'heap_bt', 'col_no', 'col_bt'] Counter({'same': 31, 'different': 10, 'order': 2}) ['4:different', '18:different', '22:different', '23:order', '25:order', '28:different', '29:different', '32:different', '33:different', '39:different', '40:different', '41:different']
+controlled [18, 22, 23, 25, 32, 33, 39, 40, 41]
+after Counter({'same': 43})
+review []
+original queries 43 outputs 344 pairs 1204
+Additional comparisons: [{'n': 43, 'excluded': '', 'heap': Decimal('79.623733'), 'serial': Decimal('130.186500'), 'citus': Decimal('107.698215'), 'ch': Decimal('2.083000')}, {'n': 42, 'excluded': '4', 'heap': Decimal('79.389346'), 'serial': Decimal('129.853425'), 'citus': Decimal('107.366350'), 'ch': Decimal('2.077000')}, {'n': 40, 'excluded': '4,28,29', 'heap': Decimal('60.190977'), 'serial': Decimal('78.814084'), 'citus': Decimal('56.625499'), 'ch': Decimal('1.811000')}, {'n': 33, 'excluded': '4,18,22,28,29,32,33,39,40,41', 'heap': Decimal('45.902412'), 'serial': Decimal('61.330973'), 'citus': Decimal('47.314350'), 'ch': Decimal('1.518000')}]

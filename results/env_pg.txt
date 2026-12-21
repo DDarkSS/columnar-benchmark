@@ -1,0 +1,18 @@
+2026-11-23 15:25:27
+docker server 29.8.2 linux/arm64
+VM: 14 CPU, 16818278400 B RAM, OrbStack, kernel 7.2.9-orbstack-00391-g2b298d05fbd4
+image citusdata/citus:alpine@sha256:b195c2e32cf69ec821a823bbc5f8bc7d574b6d243e43f5f3c0504ccc2d697a6a (sha256:b195c2e32cf69ec821a823bbc5f8bc7d574b6d243e43f5f3c0504ccc2d697a6a); NanoCpus=4000000000 Memory=4294967296
+PostgreSQL 18.4 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+citus 14.2-1
+citus_columnar 14.2-1
+plpgsql 1.0
+effective_cache_size = 3GB
+jit = on
+maintenance_work_mem = 512MB
+max_parallel_workers = 4
+max_parallel_workers_per_gather = 4
+max_wal_size = 8GB
+max_worker_processes = 8
+shared_buffers = 1GB
+shared_preload_libraries = citus
+work_mem = 64MB

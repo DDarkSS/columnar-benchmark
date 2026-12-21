@@ -1,0 +1,1 @@
+{"sql": "SELECT AVG(UserID) FROM public.hits_heap;", "rows": [["2513100748938099884"]]}

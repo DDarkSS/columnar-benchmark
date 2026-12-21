@@ -1,0 +1,186 @@
+{
+  "q": 9,
+  "config": "heap_no",
+  "query": "SELECT RegionID, COUNT(DISTINCT UserID) AS u FROM bench_idx_20261221.heap GROUP BY RegionID ORDER BY u DESC LIMIT 10;",
+  "plan": {
+    "Plan": {
+      "Node Type": "Limit",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 2398165.57,
+      "Total Cost": 2398165.59,
+      "Plan Rows": 10,
+      "Plan Width": 12,
+      "Actual Rows": 10.0,
+      "Actual Loops": 1,
+      "Disabled": false,
+      "Shared Hit Blocks": 42342,
+      "Shared Read Blocks": 847230,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 31805,
+      "Temp Written Blocks": 31813,
+      "Plans": [
+        {
+          "Node Type": "Sort",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 2398165.57,
+          "Total Cost": 2398167.4,
+          "Plan Rows": 735,
+          "Plan Width": 12,
+          "Actual Rows": 10.0,
+          "Actual Loops": 1,
+          "Disabled": false,
+          "Sort Key": [
+            "(count(DISTINCT userid)) DESC"
+          ],
+          "Sort Method": "top-N heapsort",
+          "Sort Space Used": 25,
+          "Sort Space Type": "Memory",
+          "Shared Hit Blocks": 42342,
+          "Shared Read Blocks": 847230,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 31805,
+          "Temp Written Blocks": 31813,
+          "Plans": [
+            {
+              "Node Type": "Aggregate",
+              "Strategy": "Sorted",
+              "Partial Mode": "Simple",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 2323142.33,
+              "Total Cost": 2398149.68,
+              "Plan Rows": 735,
+              "Plan Width": 12,
+              "Actual Rows": 3586.0,
+              "Actual Loops": 1,
+              "Disabled": false,
+              "Group Key": [
+                "regionid"
+              ],
+              "Shared Hit Blocks": 42339,
+              "Shared Read Blocks": 847230,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 31805,
+              "Temp Written Blocks": 31813,
+              "Plans": [
+                {
+                  "Node Type": "Sort",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 2323142.33,
+                  "Total Cost": 2348142.33,
+                  "Plan Rows": 10000000,
+                  "Plan Width": 12,
+                  "Actual Rows": 10000000.0,
+                  "Actual Loops": 1,
+                  "Disabled": false,
+                  "Sort Key": [
+                    "regionid",
+                    "userid"
+                  ],
+                  "Sort Method": "external merge",
+                  "Sort Space Used": 254440,
+                  "Sort Space Type": "Disk",
+                  "Shared Hit Blocks": 42339,
+                  "Shared Read Blocks": 847230,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 31805,
+                  "Temp Written Blocks": 31813,
+                  "Plans": [
+                    {
+                      "Node Type": "Seq Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Relation Name": "heap",
+                      "Alias": "heap",
+                      "Startup Cost": 0.0,
+                      "Total Cost": 989566.0,
+                      "Plan Rows": 10000000,
+                      "Plan Width": 12,
+                      "Actual Rows": 10000000.0,
+                      "Actual Loops": 1,
+                      "Disabled": false,
+                      "Shared Hit Blocks": 42336,
+                      "Shared Read Blocks": 847230,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Planning": {
+      "Shared Hit Blocks": 95,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    },
+    "Planning Time": 0.084,
+    "Triggers": [],
+    "JIT": {
+      "Functions": 8,
+      "Options": {
+        "Inlining": true,
+        "Optimization": true,
+        "Expressions": true,
+        "Deforming": true
+      }
+    },
+    "Execution Time": 3613.637
+  },
+  "rows": [
+    10,
+    10
+  ],
+  "index": [],
+  "samples_ms": [
+    2994.01,
+    3185.862
+  ],
+  "checks": null,
+  "seq": 52,
+  "start": "2026-12-21T10:23:18+03:00",
+  "end": "2026-12-21T10:23:27+03:00"
+}

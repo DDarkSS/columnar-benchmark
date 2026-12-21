@@ -1,0 +1,4 @@
+BEGIN;
+DROP TABLE bench_idx_20261221.heap, bench_idx_20261221.col;
+DROP SCHEMA bench_idx_20261221;
+COMMIT;

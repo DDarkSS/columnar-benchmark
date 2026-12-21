@@ -1,0 +1,13 @@
+system,metric,value
+tsv,size_bytes,7493330544
+heap,copy_s,65.804675
+heap,pkey_s,6.411668
+heap,vacuum_analyze_s,0.794340
+heap,index_bytes,496680960
+heap,size_bytes,7795449856
+columnar,copy_s,62.381199
+columnar,vacuum_analyze_s,8.846454
+columnar,size_bytes,1112735744
+clickhouse,insert_s,14.305000
+clickhouse,merge_wait_s,0
+clickhouse,size_bytes,1477907877

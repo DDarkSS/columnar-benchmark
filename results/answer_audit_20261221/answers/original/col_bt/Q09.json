@@ -1,0 +1,1 @@
+{"sql": "SELECT RegionID, COUNT(DISTINCT UserID) AS u FROM verify_20261221.col GROUP BY RegionID ORDER BY u DESC LIMIT 10;", "rows": [["229", "238734"], ["2", "110580"], ["208", "74491"], ["158", "41364"], ["34", "33519"], ["169", "32199"], ["55", "30880"], ["42", "28675"], ["107", "25750"], ["51", "22482"]]}

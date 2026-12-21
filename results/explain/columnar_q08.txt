@@ -1,0 +1,18 @@
+-- SELECT AdvEngineID, COUNT(*) FROM hits_columnar WHERE AdvEngineID <> 0 GROUP BY AdvEngineID ORDER BY COUNT(*) DESC;
+Sort  (cost=2226.31..2226.33 rows=5 width=10) (actual time=217.075..217.076 rows=8.00 loops=1)
+  Sort Key: (count(*)) DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=5227
+  ->  HashAggregate  (cost=2226.21..2226.26 rows=5 width=10) (actual time=217.065..217.066 rows=8.00 loops=1)
+        Group Key: advengineid
+        Batches: 1  Memory Usage: 32kB
+        Buffers: shared hit=5224
+        ->  Custom Scan (ColumnarScan) on hits_columnar  (cost=0.00..1289.54 rows=187333 width=2) (actual time=0.354..208.948 rows=202134.00 loops=1)
+              Filter: (advengineid <> 0)
+              Rows Removed by Filter: 9797866
+              Columnar Projected Columns: advengineid
+              Buffers: shared hit=5224
+Planning:
+  Buffers: shared hit=616
+Planning Time: 1.462 ms
+Execution Time: 217.105 ms

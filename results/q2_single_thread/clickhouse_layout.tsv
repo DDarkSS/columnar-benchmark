@@ -1,0 +1,6 @@
+table	serialization_kind	parts	rows	marks	compressed_bytes
+dense	Default	9	10000000	1230	569136
+mixed	Sparse	8	8085455	995	66317
+mixed	Default	1	1914545	235	347954
+wide	Default	1	1914545	237	338889
+wide	Sparse	8	8085455	1012	76734

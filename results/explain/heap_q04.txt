@@ -1,0 +1,21 @@
+-- SELECT AVG(UserID) FROM hits_heap;
+Finalize Aggregate  (cost=324701.48..324701.49 rows=1 width=32) (actual time=245.348..248.759 rows=1.00 loops=1)
+  Buffers: shared hit=60385
+  ->  Gather  (cost=324701.04..324701.45 rows=4 width=32) (actual time=241.063..248.744 rows=5.00 loops=1)
+        Workers Planned: 4
+        Workers Launched: 4
+        Buffers: shared hit=60385
+        ->  Partial Aggregate  (cost=323701.04..323701.05 rows=1 width=32) (actual time=233.164..233.164 rows=1.00 loops=5)
+              Buffers: shared hit=60385
+              ->  Parallel Index Only Scan using hits_heap_pkey on hits_heap  (cost=0.56..317457.50 rows=2497415 width=8) (actual time=0.015..189.027 rows=2000000.00 loops=5)
+                    Heap Fetches: 11
+                    Index Searches: 1
+                    Buffers: shared hit=60385
+Planning:
+  Buffers: shared hit=146 read=1
+Planning Time: 0.608 ms
+JIT:
+  Functions: 12
+  Options: Inlining false, Optimization false, Expressions true, Deforming true
+  Timing: Generation 0.316 ms (Deform 0.000 ms), Inlining 0.000 ms, Optimization 0.354 ms, Emission 6.703 ms, Total 7.374 ms
+Execution Time: 256.403 ms

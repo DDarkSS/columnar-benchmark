@@ -1,0 +1,18 @@
+-- SELECT UserID, COUNT(*) FROM hits_columnar GROUP BY UserID ORDER BY COUNT(*) DESC LIMIT 10;
+Limit  (cost=57980.67..57980.70 rows=10 width=16) (actual time=1046.153..1046.154 rows=10.00 loops=1)
+  Buffers: shared hit=6700
+  ->  Sort  (cost=57980.67..58509.87 rows=211680 width=16) (actual time=1046.151..1046.153 rows=10.00 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=6700
+        ->  HashAggregate  (cost=51289.54..53406.34 rows=211680 width=16) (actual time=904.171..1004.321 rows=1530334.00 loops=1)
+              Group Key: userid
+              Batches: 1  Memory Usage: 127001kB
+              Buffers: shared hit=6697
+              ->  Custom Scan (ColumnarScan) on hits_columnar  (cost=0.00..1289.54 rows=10000000 width=8) (actual time=0.423..327.613 rows=10000000.00 loops=1)
+                    Columnar Projected Columns: userid
+                    Buffers: shared hit=6697
+Planning:
+  Buffers: shared hit=592
+Planning Time: 1.446 ms
+Execution Time: 1047.963 ms

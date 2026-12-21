@@ -1,0 +1,24 @@
+-- SELECT WatchID, ClientIP, COUNT(*) AS c, SUM(IsRefresh), AVG(ResolutionWidth) FROM hits_columnar WHERE SearchPhrase <> '' GROUP BY WatchID, ClientIP ORDER BY c DESC LIMIT 10;
+Limit  (cost=164482.01..164482.04 rows=10 width=60) (actual time=1311.020..1311.022 rows=10.00 loops=1)
+  Buffers: shared hit=25808 read=2464, temp read=2820 written=5078
+  ->  Sort  (cost=164482.01..167904.51 rows=1369000 width=60) (actual time=1308.028..1308.029 rows=10.00 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=25808 read=2464, temp read=2820 written=5078
+        ->  HashAggregate  (cost=104416.77..134898.41 rows=1369000 width=60) (actual time=870.015..1250.617 rows=1374133.00 loops=1)
+              Group Key: watchid, clientip
+              Planned Partitions: 4  Batches: 5  Memory Usage: 131121kB  Disk Usage: 23856kB
+              Buffers: shared hit=25805 read=2464, temp read=2820 written=5078
+              ->  Custom Scan (ColumnarScan) on hits_columnar  (cost=0.00..6447.71 rows=1369000 width=16) (actual time=1.822..652.481 rows=1374133.00 loops=1)
+                    Filter: (searchphrase <> ''::text)
+                    Rows Removed by Filter: 8625867
+                    Columnar Projected Columns: watchid, clientip, isrefresh, resolutionwidth, searchphrase
+                    Buffers: shared hit=25805 read=2464
+Planning:
+  Buffers: shared hit=669
+Planning Time: 1.533 ms
+JIT:
+  Functions: 13
+  Options: Inlining false, Optimization false, Expressions true, Deforming true
+  Timing: Generation 0.428 ms (Deform 0.074 ms), Inlining 0.000 ms, Optimization 0.232 ms, Emission 5.013 ms, Total 5.673 ms
+Execution Time: 1320.366 ms

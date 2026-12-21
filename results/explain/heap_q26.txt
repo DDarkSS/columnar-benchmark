@@ -1,0 +1,23 @@
+-- SELECT SearchPhrase FROM hits_heap WHERE SearchPhrase <> '' ORDER BY SearchPhrase LIMIT 10;
+Limit  (cost=929207.18..929208.38 rows=10 width=9) (actual time=1002.042..1006.223 rows=10.00 loops=1)
+  Buffers: shared hit=21839 read=867966
+  ->  Gather Merge  (cost=929207.18..1093712.04 rows=1373912 width=9) (actual time=959.207..963.387 rows=10.00 loops=1)
+        Workers Planned: 4
+        Workers Launched: 4
+        Buffers: shared hit=21839 read=867966
+        ->  Sort  (cost=928207.12..929065.82 rows=343478 width=9) (actual time=950.590..950.590 rows=8.20 loops=5)
+              Sort Key: searchphrase
+              Sort Method: still in progress  Memory: 0kB
+              Buffers: shared hit=21839 read=867966
+              ->  Parallel Seq Scan on hits_heap  (cost=0.00..920784.68 rows=343478 width=9) (actual time=43.478..932.640 rows=274826.60 loops=5)
+                    Filter: (searchphrase <> ''::text)
+                    Rows Removed by Filter: 1725173
+                    Buffers: shared hit=21601 read=867966
+Planning:
+  Buffers: shared hit=175
+Planning Time: 0.759 ms
+JIT:
+  Functions: 21
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 1.843 ms (Deform 1.342 ms), Inlining 109.838 ms, Optimization 71.583 ms, Emission 76.260 ms, Total 259.524 ms
+Execution Time: 1013.986 ms

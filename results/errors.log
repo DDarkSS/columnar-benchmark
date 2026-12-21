@@ -1,0 +1,48 @@
+2026-11-23 14:45:41 columnar update_1 run=1
+ERROR:  UPDATE and CTID scans not supported for ColumnarScan
+Time: 2.414 ms
+
+2026-11-23 14:45:41 columnar update_1 run=2
+ERROR:  UPDATE and CTID scans not supported for ColumnarScan
+Time: 2.143 ms
+
+2026-11-23 14:45:41 columnar update_1 run=3
+ERROR:  UPDATE and CTID scans not supported for ColumnarScan
+Time: 1.754 ms
+
+2026-11-23 14:45:42 columnar delete_1 run=1
+ERROR:  UPDATE and CTID scans not supported for ColumnarScan
+Time: 2.628 ms
+
+2026-11-23 14:45:42 columnar delete_1 run=2
+Time: 1.925 ms
+ERROR:  UPDATE and CTID scans not supported for ColumnarScan
+
+2026-11-23 14:45:42 columnar delete_1 run=3
+ERROR:  UPDATE and CTID scans not supported for ColumnarScan
+Time: 1.898 ms
+
+2026-11-23 15:13:00 columnar update_1 run=1
+Time: 2.683 ms
+ERROR:  UPDATE and CTID scans not supported for ColumnarScan
+
+2026-11-23 15:13:00 columnar update_1 run=2
+Time: 2.016 ms
+ERROR:  UPDATE and CTID scans not supported for ColumnarScan
+
+2026-11-23 15:13:01 columnar update_1 run=3
+ERROR:  UPDATE and CTID scans not supported for ColumnarScan
+Time: 1.991 ms
+
+2026-11-23 15:13:01 columnar delete_1 run=1
+ERROR:  UPDATE and CTID scans not supported for ColumnarScan
+Time: 2.931 ms
+
+2026-11-23 15:13:01 columnar delete_1 run=2
+ERROR:  UPDATE and CTID scans not supported for ColumnarScan
+Time: 2.478 ms
+
+2026-11-23 15:13:01 columnar delete_1 run=3
+Time: 1.965 ms
+ERROR:  UPDATE and CTID scans not supported for ColumnarScan
+

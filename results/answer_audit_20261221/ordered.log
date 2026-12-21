@@ -1,0 +1,81 @@
+Ties or missing order [18, 22, 23, 25, 32, 33, 39, 40, 41]
+2026-12-21T11:03:18 ordered heap 18
+2026-12-21T11:03:28 ordered serial 18
+2026-12-21T11:03:33 ordered citus 18
+2026-12-21T11:03:36 ordered heap_no 18
+2026-12-21T11:03:48 ordered heap_bt 18
+2026-12-21T11:03:50 ordered col_no 18
+2026-12-21T11:03:52 ordered col_bt 18
+comparison 18 same
+2026-12-21T11:03:54 ordered heap 22
+2026-12-21T11:04:01 ordered serial 22
+2026-12-21T11:04:06 ordered citus 22
+2026-12-21T11:04:08 ordered heap_no 22
+2026-12-21T11:04:17 ordered heap_bt 22
+2026-12-21T11:04:19 ordered col_no 22
+2026-12-21T11:04:21 ordered col_bt 22
+comparison 22 same
+2026-12-21T11:04:22 ordered heap 23
+2026-12-21T11:04:31 ordered serial 23
+2026-12-21T11:04:35 ordered citus 23
+2026-12-21T11:04:38 ordered heap_no 23
+2026-12-21T11:04:48 ordered heap_bt 23
+2026-12-21T11:04:50 ordered col_no 23
+2026-12-21T11:04:54 ordered col_bt 23
+comparison 23 same
+2026-12-21T11:04:57 ordered heap 25
+2026-12-21T11:05:04 ordered serial 25
+2026-12-21T11:05:07 ordered citus 25
+2026-12-21T11:05:09 ordered heap_no 25
+2026-12-21T11:05:15 ordered heap_bt 25
+2026-12-21T11:05:16 ordered col_no 25
+2026-12-21T11:05:18 ordered col_bt 25
+comparison 25 same
+2026-12-21T11:05:18 ordered heap 32
+2026-12-21T11:05:31 ordered serial 32
+2026-12-21T11:05:37 ordered citus 32
+2026-12-21T11:05:39 ordered heap_no 32
+2026-12-21T11:05:52 ordered heap_bt 32
+2026-12-21T11:05:56 ordered col_no 32
+2026-12-21T11:05:58 ordered col_bt 32
+comparison 32 same
+2026-12-21T11:05:59 ordered heap 33
+2026-12-21T11:06:19 ordered serial 33
+2026-12-21T11:06:32 ordered citus 33
+2026-12-21T11:06:38 ordered heap_no 33
+2026-12-21T11:07:00 ordered heap_bt 33
+2026-12-21T11:07:11 ordered col_no 33
+2026-12-21T11:07:16 ordered col_bt 33
+comparison 33 same
+2026-12-21T11:07:22 ordered heap 39
+2026-12-21T11:07:23 ordered serial 39
+2026-12-21T11:07:23 ordered citus 39
+2026-12-21T11:07:23 ordered heap_no 39
+2026-12-21T11:07:25 ordered heap_bt 39
+2026-12-21T11:07:25 ordered col_no 39
+2026-12-21T11:07:25 ordered col_bt 39
+comparison 39 same
+2026-12-21T11:07:25 ordered heap 40
+2026-12-21T11:07:26 ordered serial 40
+2026-12-21T11:07:26 ordered citus 40
+2026-12-21T11:07:27 ordered heap_no 40
+2026-12-21T11:07:28 ordered heap_bt 40
+2026-12-21T11:07:29 ordered col_no 40
+2026-12-21T11:07:30 ordered col_bt 40
+comparison 40 same
+2026-12-21T11:07:30 ordered heap 41
+2026-12-21T11:07:30 ordered serial 41
+2026-12-21T11:07:30 ordered citus 41
+2026-12-21T11:07:31 ordered heap_no 41
+2026-12-21T11:07:32 ordered heap_bt 41
+2026-12-21T11:07:32 ordered col_no 41
+2026-12-21T11:07:32 ordered col_bt 41
+comparison 41 same
+2026-12-21T11:07:33 exact heap 4
+2026-12-21T11:07:34 exact serial 4
+2026-12-21T11:07:34 exact citus 4
+2026-12-21T11:07:35 exact heap_no 4
+2026-12-21T11:07:36 exact heap_bt 4
+2026-12-21T11:07:37 exact col_no 4
+2026-12-21T11:07:38 exact col_bt 4
+COMPLETE

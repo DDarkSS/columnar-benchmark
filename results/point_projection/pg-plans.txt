@@ -1,0 +1,69 @@
+heap PLAN one
+Index Scan using hits_heap_pkey on hits_heap  (cost=0.56..8.59 rows=1 width=2) (actual time=0.008..0.008 rows=1.00 loops=1)
+  Index Cond: ((counterid = 4263) AND (eventdate = '2013-07-22'::date) AND (userid = '92167385380867747'::bigint) AND (eventtime = '2013-07-22 15:44:20'::timestamp without time zone) AND (watchid = '7365193530347883502'::bigint))
+  Index Searches: 1
+  Buffers: shared hit=5
+Planning:
+  Buffers: shared hit=169
+Planning Time: 0.594 ms
+Execution Time: 0.037 ms
+PLAN all
+Index Scan using hits_heap_pkey on hits_heap  (cost=0.56..8.59 rows=1 width=620) (actual time=0.003..0.004 rows=1.00 loops=1)
+  Index Cond: ((counterid = 4263) AND (eventdate = '2013-07-22'::date) AND (userid = '92167385380867747'::bigint) AND (eventtime = '2013-07-22 15:44:20'::timestamp without time zone) AND (watchid = '7365193530347883502'::bigint))
+  Index Searches: 1
+  Buffers: shared hit=5
+Planning:
+  Buffers: shared hit=327 read=13
+Planning Time: 0.592 ms
+Execution Time: 0.026 ms
+
+Citus PLAN one
+Custom Scan (ColumnarScan) on hits_columnar  (cost=0.00..115.48 rows=1 width=2) (actual time=13.853..14.307 rows=1.00 loops=1)
+  Filter: ((counterid = 4263) AND (eventdate = '2013-07-22'::date) AND (userid = '92167385380867747'::bigint) AND (eventtime = '2013-07-22 15:44:20'::timestamp without time zone) AND (watchid = '7365193530347883502'::bigint))
+  Rows Removed by Filter: 9999
+  Columnar Projected Columns: watchid, eventtime, eventdate, counterid, userid, resolutionwidth
+  Columnar Chunk Group Filters: (counterid = 4263)
+  Columnar Chunk Groups Removed by Filter: 999
+  Buffers: shared hit=6134
+Planning:
+  Buffers: shared hit=722
+Planning Time: 1.820 ms
+Execution Time: 14.332 ms
+PLAN all
+Custom Scan (ColumnarScan) on hits_columnar  (cost=0.00..2020.92 rows=1 width=619) (actual time=35.495..36.649 rows=1.00 loops=1)
+  Filter: ((counterid = 4263) AND (eventdate = '2013-07-22'::date) AND (userid = '92167385380867747'::bigint) AND (eventtime = '2013-07-22 15:44:20'::timestamp without time zone) AND (watchid = '7365193530347883502'::bigint))
+  Rows Removed by Filter: 9999
+  Columnar Projected Columns: watchid, javaenable, title, goodevent, eventtime, eventdate, counterid, clientip, regionid, userid, counterclass, os, useragent, url, referer, isrefresh, referercategoryid, refererregionid, urlcategoryid, urlregionid, resolutionwidth, resolutionheight, resolutiondepth, flashmajor, flashminor, flashminor2, netmajor, netminor, useragentmajor, useragentminor, cookieenable, javascriptenable, ismobile, mobilephone, mobilephonemodel, params, ipnetworkid, traficsourceid, searchengineid, searchphrase, advengineid, isartifical, windowclientwidth, windowclientheight, clienttimezone, clienteventtime, silverlightversion1, silverlightversion2, silverlightversion3, silverlightversion4, pagecharset, codeversion, islink, isdownload, isnotbounce, funiqid, originalurl, hid, isoldcounter, isevent, isparameter, dontcounthits, withhash, hitcolor, localeventtime, age, sex, income, interests, robotness, remoteip, windowname, openername, historylength, browserlanguage, browsercountry, socialnetwork, socialaction, httperror, sendtiming, dnstiming, connecttiming, responsestarttiming, responseendtiming, fetchtiming, socialsourcenetworkid, socialsourcepage, paramprice, paramorderid, paramcurrency, paramcurrencyid, openstatservicename, openstatcampaignid, openstatadid, openstatsourceid, utmsource, utmmedium, utmcampaign, utmcontent, utmterm, fromtag, hasgclid, refererhash, urlhash, clid
+  Columnar Chunk Group Filters: (counterid = 4263)
+  Columnar Chunk Groups Removed by Filter: 999
+  Buffers: shared hit=6063 read=289
+Planning:
+  Buffers: shared hit=96
+Planning Time: 0.165 ms
+Execution Time: 36.671 ms
+
+Citus B-tree PLAN one
+Custom Scan (ColumnarScan) on hits_columnar  (cost=0.00..115.48 rows=1 width=2) (actual time=14.137..14.577 rows=1.00 loops=1)
+  Filter: ((counterid = 4263) AND (eventdate = '2013-07-22'::date) AND (userid = '92167385380867747'::bigint) AND (eventtime = '2013-07-22 15:44:20'::timestamp without time zone) AND (watchid = '7365193530347883502'::bigint))
+  Rows Removed by Filter: 9999
+  Columnar Projected Columns: watchid, eventtime, eventdate, counterid, userid, resolutionwidth
+  Columnar Chunk Group Filters: (counterid = 4263)
+  Columnar Chunk Groups Removed by Filter: 999
+  Buffers: shared hit=6065
+Planning:
+  Buffers: shared hit=504 read=1
+Planning Time: 0.876 ms
+Execution Time: 14.602 ms
+PLAN all
+Custom Scan (ColumnarScan) on hits_columnar  (cost=0.00..2020.92 rows=1 width=619) (actual time=20.493..21.682 rows=1.00 loops=1)
+  Filter: ((counterid = 4263) AND (eventdate = '2013-07-22'::date) AND (userid = '92167385380867747'::bigint) AND (eventtime = '2013-07-22 15:44:20'::timestamp without time zone) AND (watchid = '7365193530347883502'::bigint))
+  Rows Removed by Filter: 9999
+  Columnar Projected Columns: watchid, javaenable, title, goodevent, eventtime, eventdate, counterid, clientip, regionid, userid, counterclass, os, useragent, url, referer, isrefresh, referercategoryid, refererregionid, urlcategoryid, urlregionid, resolutionwidth, resolutionheight, resolutiondepth, flashmajor, flashminor, flashminor2, netmajor, netminor, useragentmajor, useragentminor, cookieenable, javascriptenable, ismobile, mobilephone, mobilephonemodel, params, ipnetworkid, traficsourceid, searchengineid, searchphrase, advengineid, isartifical, windowclientwidth, windowclientheight, clienttimezone, clienteventtime, silverlightversion1, silverlightversion2, silverlightversion3, silverlightversion4, pagecharset, codeversion, islink, isdownload, isnotbounce, funiqid, originalurl, hid, isoldcounter, isevent, isparameter, dontcounthits, withhash, hitcolor, localeventtime, age, sex, income, interests, robotness, remoteip, windowname, openername, historylength, browserlanguage, browsercountry, socialnetwork, socialaction, httperror, sendtiming, dnstiming, connecttiming, responsestarttiming, responseendtiming, fetchtiming, socialsourcenetworkid, socialsourcepage, paramprice, paramorderid, paramcurrency, paramcurrencyid, openstatservicename, openstatcampaignid, openstatadid, openstatsourceid, utmsource, utmmedium, utmcampaign, utmcontent, utmterm, fromtag, hasgclid, refererhash, urlhash, clid
+  Columnar Chunk Group Filters: (counterid = 4263)
+  Columnar Chunk Groups Removed by Filter: 999
+  Buffers: shared hit=6352
+Planning:
+  Buffers: shared hit=99
+Planning Time: 0.200 ms
+Execution Time: 21.716 ms
+

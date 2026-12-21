@@ -1,0 +1,1 @@
+{"sql": "SELECT MIN(EventDate), MAX(EventDate) FROM public.hits_heap;", "rows": [["2013-07-02", "2013-07-31"]]}

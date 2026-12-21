@@ -1,0 +1,181 @@
+{
+  "q": 11,
+  "config": "col_bt",
+  "query": "SELECT MobilePhoneModel, COUNT(DISTINCT UserID) AS u FROM bench_idx_20261221.col WHERE MobilePhoneModel <> '' GROUP BY MobilePhoneModel ORDER BY u DESC LIMIT 10;",
+  "plan": {
+    "Plan": {
+      "Node Type": "Limit",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 36971.85,
+      "Total Cost": 36971.88,
+      "Plan Rows": 10,
+      "Plan Width": 9,
+      "Actual Rows": 10.0,
+      "Actual Loops": 1,
+      "Disabled": false,
+      "Shared Hit Blocks": 8757,
+      "Shared Read Blocks": 153,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0,
+      "Plans": [
+        {
+          "Node Type": "Sort",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 36971.85,
+          "Total Cost": 36971.91,
+          "Plan Rows": 22,
+          "Plan Width": 9,
+          "Actual Rows": 10.0,
+          "Actual Loops": 1,
+          "Disabled": false,
+          "Sort Key": [
+            "(count(DISTINCT userid)) DESC"
+          ],
+          "Sort Method": "top-N heapsort",
+          "Sort Space Used": 25,
+          "Sort Space Type": "Memory",
+          "Shared Hit Blocks": 8757,
+          "Shared Read Blocks": 153,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Aggregate",
+              "Strategy": "Sorted",
+              "Partial Mode": "Simple",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 34378.66,
+              "Total Cost": 36971.38,
+              "Plan Rows": 22,
+              "Plan Width": 9,
+              "Actual Rows": 90.0,
+              "Actual Loops": 1,
+              "Disabled": false,
+              "Group Key": [
+                "mobilephonemodel"
+              ],
+              "Shared Hit Blocks": 8754,
+              "Shared Read Blocks": 153,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Plans": [
+                {
+                  "Node Type": "Sort",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 34378.66,
+                  "Total Cost": 35242.83,
+                  "Plan Rows": 345666,
+                  "Plan Width": 9,
+                  "Actual Rows": 349834.0,
+                  "Actual Loops": 1,
+                  "Disabled": false,
+                  "Sort Key": [
+                    "mobilephonemodel",
+                    "userid"
+                  ],
+                  "Sort Method": "quicksort",
+                  "Sort Space Used": 23266,
+                  "Sort Space Type": "Memory",
+                  "Shared Hit Blocks": 8754,
+                  "Shared Read Blocks": 153,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Plans": [
+                    {
+                      "Node Type": "Custom Scan",
+                      "Parent Relationship": "Outer",
+                      "Custom Plan Provider": "ColumnarScan",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Relation Name": "col",
+                      "Alias": "col",
+                      "Startup Cost": 0.0,
+                      "Total Cost": 2579.08,
+                      "Plan Rows": 345666,
+                      "Plan Width": 9,
+                      "Actual Rows": 349834.0,
+                      "Actual Loops": 1,
+                      "Disabled": false,
+                      "Filter": "(mobilephonemodel <> ''::text)",
+                      "Rows Removed by Filter": 9650166,
+                      "Columnar Projected Columns": "userid, mobilephonemodel",
+                      "Shared Hit Blocks": 8751,
+                      "Shared Read Blocks": 153,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Planning": {
+      "Shared Hit Blocks": 621,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    },
+    "Planning Time": 1.514,
+    "Triggers": [],
+    "Execution Time": 483.344
+  },
+  "rows": [
+    10,
+    10
+  ],
+  "index": [],
+  "samples_ms": [
+    484.306,
+    484.849
+  ],
+  "checks": null,
+  "seq": 58,
+  "start": "2026-12-21T10:24:07+03:00",
+  "end": "2026-12-21T10:24:09+03:00"
+}

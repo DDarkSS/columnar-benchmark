@@ -1,0 +1,25 @@
+-- SELECT Title, COUNT(*) AS PageViews FROM hits_heap WHERE CounterID = 62 AND EventDate >= '2013-07-01' AND EventDate <= '2013-07-31' AND DontCountHits = 0 AND IsRefresh = 0 AND Title <> '' GROUP BY Title ORDER BY PageViews DESC LIMIT 10;
+Limit  (cost=872885.01..872885.04 rows=10 width=119) (actual time=210.208..210.210 rows=10.00 loops=1)
+  Buffers: shared hit=53664
+  ->  Sort  (cost=872885.01..872958.14 rows=29249 width=119) (actual time=149.223..149.223 rows=10.00 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 27kB
+        Buffers: shared hit=53664
+        ->  HashAggregate  (cost=871960.46..872252.95 rows=29249 width=119) (actual time=145.369..147.649 rows=36179.00 loops=1)
+              Group Key: title
+              Batches: 1  Memory Usage: 5145kB
+              Buffers: shared hit=53661
+              ->  Index Scan using hits_heap_pkey on hits_heap  (cost=0.56..870320.71 rows=327951 width=111) (actual time=0.028..98.790 rows=548873.00 loops=1)
+                    Index Cond: ((counterid = 62) AND (eventdate >= '2013-07-01'::date) AND (eventdate <= '2013-07-31'::date))
+                    Filter: ((title <> ''::text) AND (dontcounthits = 0) AND (isrefresh = 0))
+                    Rows Removed by Filter: 64617
+                    Index Searches: 1
+                    Buffers: shared hit=53661
+Planning:
+  Buffers: shared hit=288
+Planning Time: 0.874 ms
+JIT:
+  Functions: 13
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 0.448 ms (Deform 0.275 ms), Inlining 18.730 ms, Optimization 22.090 ms, Emission 20.183 ms, Total 61.451 ms
+Execution Time: 218.467 ms

@@ -1,0 +1,10 @@
+-- SELECT SUM(AdvEngineID), COUNT(*), AVG(ResolutionWidth) FROM hits_columnar;
+Aggregate  (cost=77579.09..77579.10 rows=1 width=48) (actual time=604.323..604.323 rows=1.00 loops=1)
+  Buffers: shared hit=7157 read=499
+  ->  Custom Scan (ColumnarScan) on hits_columnar  (cost=0.00..2579.08 rows=10000000 width=4) (actual time=0.532..357.820 rows=10000000.00 loops=1)
+        Columnar Projected Columns: resolutionwidth, advengineid
+        Buffers: shared hit=7157 read=499
+Planning:
+  Buffers: shared hit=528
+Planning Time: 1.322 ms
+Execution Time: 604.345 ms

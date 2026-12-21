@@ -1,0 +1,21 @@
+-- SELECT COUNT(*) FROM hits_heap WHERE AdvEngineID <> 0;
+Finalize Aggregate  (cost=921911.01..921911.02 rows=1 width=8) (actual time=815.302..819.210 rows=1.00 loops=1)
+  Buffers: shared hit=1 read=889566
+  ->  Gather  (cost=921910.59..921911.00 rows=4 width=8) (actual time=815.217..819.200 rows=5.00 loops=1)
+        Workers Planned: 4
+        Workers Launched: 4
+        Buffers: shared hit=1 read=889566
+        ->  Partial Aggregate  (cost=920910.59..920910.60 rows=1 width=8) (actual time=806.899..806.900 rows=1.00 loops=5)
+              Buffers: shared hit=1 read=889566
+              ->  Parallel Seq Scan on hits_heap  (cost=0.00..920784.68 rows=50364 width=0) (actual time=37.940..805.892 rows=40426.80 loops=5)
+                    Filter: (advengineid <> 0)
+                    Rows Removed by Filter: 1959573
+                    Buffers: shared hit=1 read=889566
+Planning:
+  Buffers: shared hit=129 read=2
+Planning Time: 0.575 ms
+JIT:
+  Functions: 22
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 1.203 ms (Deform 0.643 ms), Inlining 89.207 ms, Optimization 45.540 ms, Emission 54.123 ms, Total 190.073 ms
+Execution Time: 826.737 ms

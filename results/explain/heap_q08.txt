@@ -1,0 +1,35 @@
+-- SELECT AdvEngineID, COUNT(*) FROM hits_heap WHERE AdvEngineID <> 0 GROUP BY AdvEngineID ORDER BY COUNT(*) DESC;
+Sort  (cost=926098.57..926098.58 rows=5 width=10) (actual time=894.843..898.401 rows=8.00 loops=1)
+  Sort Key: (count(*)) DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=3320 read=886398
+  ->  Finalize GroupAggregate  (cost=925718.20..926098.51 rows=5 width=10) (actual time=893.931..898.392 rows=8.00 loops=1)
+        Group Key: advengineid
+        Buffers: shared hit=3317 read=886398
+        ->  Gather Merge  (cost=925718.20..926098.36 rows=20 width=10) (actual time=893.920..898.380 rows=33.00 loops=1)
+              Workers Planned: 4
+              Workers Launched: 4
+              Buffers: shared hit=3317 read=886398
+              ->  Partial GroupAggregate  (cost=924718.14..925095.92 rows=5 width=10) (actual time=884.447..885.360 rows=6.60 loops=5)
+                    Group Key: advengineid
+                    Buffers: shared hit=3317 read=886398
+                    ->  Sort  (cost=924718.14..924844.05 rows=50364 width=2) (actual time=883.703..884.427 rows=40426.80 loops=5)
+                          Sort Key: advengineid
+                          Sort Method: quicksort  Memory: 1537kB
+                          Buffers: shared hit=3317 read=886398
+                          Worker 0:  Sort Method: quicksort  Memory: 1537kB
+                          Worker 1:  Sort Method: quicksort  Memory: 1537kB
+                          Worker 2:  Sort Method: quicksort  Memory: 1537kB
+                          Worker 3:  Sort Method: quicksort  Memory: 1537kB
+                          ->  Parallel Seq Scan on hits_heap  (cost=0.00..920784.68 rows=50364 width=2) (actual time=53.583..881.375 rows=40426.80 loops=5)
+                                Filter: (advengineid <> 0)
+                                Rows Removed by Filter: 1959573
+                                Buffers: shared hit=3169 read=886398
+Planning:
+  Buffers: shared hit=211
+Planning Time: 0.708 ms
+JIT:
+  Functions: 43
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 2.035 ms (Deform 1.315 ms), Inlining 81.858 ms, Optimization 89.457 ms, Emission 95.976 ms, Total 269.325 ms
+Execution Time: 906.229 ms

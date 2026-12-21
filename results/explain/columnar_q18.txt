@@ -1,0 +1,14 @@
+-- SELECT UserID, SearchPhrase, COUNT(*) FROM hits_columnar GROUP BY UserID, SearchPhrase LIMIT 10;
+Limit  (cost=77579.08..77579.18 rows=10 width=25) (actual time=1441.410..1441.413 rows=10.00 loops=1)
+  Buffers: shared hit=12141, temp written=42918
+  ->  HashAggregate  (cost=77579.08..87579.08 rows=1000000 width=25) (actual time=1441.409..1441.412 rows=10.00 loops=1)
+        Group Key: userid, searchphrase
+        Batches: 5  Memory Usage: 131129kB  Disk Usage: 196808kB
+        Buffers: shared hit=12141, temp written=42918
+        ->  Custom Scan (ColumnarScan) on hits_columnar  (cost=0.00..2579.08 rows=10000000 width=17) (actual time=0.595..512.388 rows=10000000.00 loops=1)
+              Columnar Projected Columns: userid, searchphrase
+              Buffers: shared hit=12141
+Planning:
+  Buffers: shared hit=603
+Planning Time: 1.404 ms
+Execution Time: 1450.597 ms

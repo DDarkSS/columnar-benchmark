@@ -1,0 +1,1 @@
+{"sql": "SELECT MIN(EventDate), MAX(EventDate) FROM check_answers_20261221;", "rows": [["2013-07-02", "2013-07-31"]]}

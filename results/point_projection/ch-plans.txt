@@ -1,0 +1,62 @@
+Output: ResolutionWidth
+
+ReadFromMergeTree (default.hits)
+   Read type: Default
+   Parts: 1 | Granules: 1
+   Output: ResolutionWidth
+   Prewhere filter
+   Prewhere filter column:  CounterID = 4263 AND EventDate = \'2013-07-22\' AND UserID = 92167385380867747 AND EventTime = \'2013-07-22 15:44:20\' AND WatchID = 7365193530347883502
+   Indexes:
+     Statistics
+       Keys:
+         CounterID
+         EventDate
+         EventTime
+         UserID
+         WatchID
+       Parts: 1/5
+       Granules: 200/1240
+     PrimaryKey
+       Keys:
+         CounterID
+         EventDate
+         UserID
+         EventTime
+         WatchID
+       Condition: and((WatchID in [7365193530347883502, 7365193530347883502]), and((EventTime in [1374507860, 1374507860]), and((UserID in [92167385380867747, 92167385380867747]), and((EventDate in [15908, 15908]), (CounterID in [4263, 4263])))))
+       Parts: 1/1
+       Granules: 1/200
+       Search Algorithm: binary search
+     Ranges: 1
+
+Output: WatchID, JavaEnable, Title, GoodEvent, EventTime, EventDate, CounterID, ClientIP, RegionID, UserID, CounterClass, OS, UserAgent, URL, Referer, IsRefresh, RefererCategoryID, RefererRegionID, URLCategoryID, URLRegionID, ResolutionWidth, ResolutionHeight, ResolutionDepth, FlashMajor, FlashMinor, FlashMinor2, NetMajor, NetMinor, UserAgentMajor, UserAgentMinor, CookieEnable, JavascriptEnable, IsMobile, MobilePhone, MobilePhoneModel, Params, IPNetworkID, TraficSourceID, SearchEngineID, SearchPhrase, AdvEngineID, IsArtifical, WindowClientWidth, WindowClientHeight, ClientTimeZone, ClientEventTime, SilverlightVersion1, SilverlightVersion2, SilverlightVersion3, SilverlightVersion4, PageCharset, CodeVersion, IsLink, IsDownload, IsNotBounce, FUniqID, OriginalURL, HID, IsOldCounter, IsEvent, IsParameter, DontCountHits, WithHash, HitColor, LocalEventTime, Age, Sex, Income, Interests, Robotness, RemoteIP, WindowName, OpenerName, HistoryLength, BrowserLanguage, BrowserCountry, SocialNetwork, SocialAction, HTTPError, SendTiming, DNSTiming, ConnectTiming, ResponseStartTiming, ResponseEndTiming, FetchTiming, SocialSourceNetworkID, SocialSourcePage, ParamPrice, ParamOrderID, ParamCurrency, ParamCurrencyID, OpenstatServiceName, OpenstatCampaignID, OpenstatAdID, OpenstatSourceID, UTMSource, UTMMedium, UTMCampaign, UTMContent, UTMTerm, FromTag, HasGCLID, RefererHash, URLHash, CLID
+
+ReadFromMergeTree (default.hits)
+   Read type: Default
+   Parts: 1 | Granules: 1
+   Output: WatchID, EventTime, EventDate, CounterID, UserID, JavaEnable, Title, GoodEvent, ClientIP, RegionID, CounterClass, OS, UserAgent, URL, Referer, IsRefresh, RefererCategoryID, RefererRegionID, URLCategoryID, URLRegionID, ResolutionWidth, ResolutionHeight, ResolutionDepth, FlashMajor, FlashMinor, FlashMinor2, NetMajor, NetMinor, UserAgentMajor, UserAgentMinor, CookieEnable, JavascriptEnable, IsMobile, MobilePhone, MobilePhoneModel, Params, IPNetworkID, TraficSourceID, SearchEngineID, SearchPhrase, AdvEngineID, IsArtifical, WindowClientWidth, WindowClientHeight, ClientTimeZone, ClientEventTime, SilverlightVersion1, SilverlightVersion2, SilverlightVersion3, SilverlightVersion4, PageCharset, CodeVersion, IsLink, IsDownload, IsNotBounce, FUniqID, OriginalURL, HID, IsOldCounter, IsEvent, IsParameter, DontCountHits, WithHash, HitColor, LocalEventTime, Age, Sex, Income, Interests, Robotness, RemoteIP, WindowName, OpenerName, HistoryLength, BrowserLanguage, BrowserCountry, SocialNetwork, SocialAction, HTTPError, SendTiming, DNSTiming, ConnectTiming, ResponseStartTiming, ResponseEndTiming, FetchTiming, SocialSourceNetworkID, SocialSourcePage, ParamPrice, ParamOrderID, ParamCurrency, ParamCurrencyID, OpenstatServiceName, OpenstatCampaignID, OpenstatAdID, OpenstatSourceID, UTMSource, UTMMedium, UTMCampaign, UTMContent, UTMTerm, FromTag, HasGCLID, RefererHash, URLHash, CLID
+   Prewhere filter
+   Prewhere filter column:  CounterID = 4263 AND EventDate = \'2013-07-22\' AND UserID = 92167385380867747 AND EventTime = \'2013-07-22 15:44:20\' AND WatchID = 7365193530347883502
+   Indexes:
+     Statistics
+       Keys:
+         CounterID
+         EventDate
+         EventTime
+         UserID
+         WatchID
+       Parts: 1/5
+       Granules: 200/1240
+     PrimaryKey
+       Keys:
+         CounterID
+         EventDate
+         UserID
+         EventTime
+         WatchID
+       Condition: and((WatchID in [7365193530347883502, 7365193530347883502]), and((EventTime in [1374507860, 1374507860]), and((UserID in [92167385380867747, 92167385380867747]), and((EventDate in [15908, 15908]), (CounterID in [4263, 4263])))))
+       Parts: 1/1
+       Granules: 1/200
+       Search Algorithm: binary search
+     Ranges: 1
+

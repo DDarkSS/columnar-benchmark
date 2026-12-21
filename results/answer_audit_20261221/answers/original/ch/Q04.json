@@ -1,0 +1,1 @@
+{"sql": "SELECT AVG(UserID) FROM check_answers_20261221;", "rows": [["-653315757734.8666"]]}
