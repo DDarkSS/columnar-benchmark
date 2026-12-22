@@ -1,6 +1,6 @@
 # Строковое и колоночное хранение в PostgreSQL, Citus и ClickHouse
 
-**[Видео · 40 секунд](demo/benchmark.mp4)** · [Курсовая работа в PDF](report/report.pdf) · [Интерактивная демонстрация](demo/benchmark.html?raw=true) · [Замеры и код эксперимента](report/materials.zip?raw=true)
+**[Видео · 40 секунд](report/benchmark.mp4)** · [Курсовая работа в PDF](report/report.pdf) · [Интерактивная демонстрация](demo/benchmark.html?raw=true) · [Замеры и код эксперимента](report/materials.zip?raw=true)
 
 Какие запросы ускоряются при переходе со строкового хранения на колоночное? В работе сопоставлены 43 запроса [ClickBench](https://github.com/ClickHouse/ClickBench) на первых 10 млн событий таблицы `hits`. Стенд одноузловой, каждая СУБД ограничена четырьмя ядрами и 4 ГиБ оперативной памяти.
 
